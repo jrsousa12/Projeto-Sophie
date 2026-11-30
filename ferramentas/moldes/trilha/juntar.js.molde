@@ -1,0 +1,15 @@
+// Trilha __TITULO__. As partes ficam em js/content/__ID__/.
+// Criada pelo molde (npm run nova-trilha): troque os exemplos marcados [MODELO].
+import { criarSessao } from './sessao.js';
+import { BASICO, INTERMEDIARIO } from './__ID__/exercicios-base.js';
+import { DIFICIL } from './__ID__/exercicios-dificil.js';
+
+export { LICOES } from './__ID__/licoes.js';
+
+export const SKILLS = {
+  '__P__-exemplo': '[MODELO] Habilidade de exemplo',
+};
+
+export const GERADORES = { basico: BASICO, intermediario: INTERMEDIARIO, dificil: DIFICIL };
+
+export const sessao = criarSessao(GERADORES, '__ID__');

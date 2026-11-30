@@ -14,9 +14,10 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
   - Antes de publicar: `npm run preparar` (comando único: lista offline, catálogo, motor de teoria e todos os testes, inclusive o navegador; cerca de 1 minuto). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
-  - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG a partir do SVG)
+  - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG a partir do SVG; `npm run preparar` avisa se o SVG mudou)
+  - Trilha nova: `npm run nova-trilha -- <id> "Título"` (cria os arquivos a partir de `ferramentas/moldes/trilha/`, com exemplos `[MODELO]`, o teste e a entrada no mapa)
   - Build e lint: não há
-- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png`, `relatorios/`. Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
+- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png` e `icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
 - **Próximas tarefas**: ver "Planejamento por fases" (Fase 3) e as decisões pendentes em `NOTAS.md`.
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
@@ -127,13 +128,13 @@ sw.js, manifest.json, icons/
 
 ## 8. Motores e Automações
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Propor ao dono antes, registrar em "Comandos úteis" (seção 0) e manter pequeno (seção 1).
-- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados; **comando único** `npm run preparar`; **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
+- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados (com conferência); **molde de trilha nova** (`ferramentas/nova-trilha.js` + `ferramentas/moldes/trilha/`); **trava dos gerados**; **comando único** `npm run preparar`; **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
 - **Não precisa (por ora)**: motor de item único e trava de leitura, porque não há dados em linhas enormes.
 - **Tipos que valem a pena**: comando único de build; validador/auditor; gerador de conteúdo; motor de teoria e de cálculo com uma ficha por área (`motor-teoria.md`); moldes e kit de peças; catálogo/índice; extrator de dados; motor de item único (`motor-questao.md`); correção em lote; gerados automáticos (nunca editar à mão); revisão em lote (capturas de muitas telas de uma vez); memória do projeto (`NOTAS.md`; acima de ~150 linhas, mover o que já foi feito para um histórico).
 - **Testes guardados**: todo teste criado numa tarefa vira arquivo permanente, um por assunto (ex.: `tests/<assunto>.test.js`). Antes de criar, procurar um teste existente e ampliá-lo.
 - **Testes seletivos**: um mapa "arquivo alterado → testes ligados"; suíte completa só no fim da tarefa ou antes de publicar.
 - **Ajudantes comuns de teste**: abrir navegador, simular serviço externo etc. num só módulo usado por todos os testes.
-- **Travas e barra**: `.claude/settings.json` + `.claude/hooks/` (receita: `travas-e-barra.md`).
+- **Travas e barra**: `.claude/settings.json` + `.claude/hooks/` (barra de contexto e trava dos gerados; receita: `travas-e-barra.md`).
 
 ## 9. Recursos de Apoio (criar quando o projeto pedir)
 - **Modelos e exemplos**: esqueletos e uma pasta `exemplos/`; começar copiando, nunca do zero.

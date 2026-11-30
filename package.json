@@ -12,6 +12,7 @@
     "offline": "node ferramentas/offline.js",
     "catalogo": "node ferramentas/catalogo.js",
     "icones": "node ferramentas/icones.cjs",
+    "nova-trilha": "node ferramentas/nova-trilha.js",
     "preparar": "node ferramentas/preparar.js"
   }
 }

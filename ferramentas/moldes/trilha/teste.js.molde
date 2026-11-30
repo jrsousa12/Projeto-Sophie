@@ -1,0 +1,31 @@
+// Trilha __TITULO__: formato, lições, sessões e conferência independente das respostas.
+import assert from 'node:assert/strict';
+import { GERADORES, LICOES, sessao } from '../js/content/__ID__.js';
+import { getTrilha } from '../js/content/index.js';
+import { verificaGeradores, verificaLicoes, verificaSessoes, plain } from './ajudantes/questoes.js';
+
+const total = verificaGeradores(GERADORES);
+verificaLicoes(LICOES);
+verificaSessoes(sessao);
+
+// Conferência independente: refazer a conta de outro jeito (força bruta, outra fórmula).
+// Troque os exemplos [MODELO] pelas conferências das questões reais.
+let conferidas = 0;
+const confere = (a, b, t) => { assert.equal(String(a), String(b), t); conferidas++; };
+for (let i = 0; i < 300; i++) {
+  for (const q of [...sessao('basico', 1), ...sessao('intermediario', 1), ...sessao('dificil', 1)]) {
+    const t = plain(q.prompt);
+    let m;
+    if ((m = t.match(/^\[MODELO\] Quanto é (\d+) \+ (\d+)\?$/))) confere(q.answer, +m[1] + +m[2], t);
+    if ((m = t.match(/^\[MODELO\] Quanto é \((\d+) \+ (\d+)\) · (\d+)\?$/))) confere(q.answer, (+m[1] + +m[2]) * +m[3], t);
+  }
+}
+assert.ok(conferidas > 500, `poucas conferências independentes (${conferidas}): algum enunciado mudou?`);
+
+// Trilha ativa no app não pode ter exemplos do molde.
+if (getTrilha('__ID__')?.ativa) {
+  const textos = JSON.stringify([LICOES, Object.values(GERADORES).flat().map((g) => g())]);
+  assert.ok(!textos.includes('[MODELO]'), 'a trilha está ativa, mas ainda tem exemplos [MODELO] do molde');
+}
+
+console.log(`OK __TITULO_MIN__: ${total} questões e ${conferidas} conferências independentes.`);

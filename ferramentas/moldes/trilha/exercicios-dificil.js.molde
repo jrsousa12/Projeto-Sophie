@@ -1,0 +1,15 @@
+// __TITULO__ — geradores do nível difícil.
+import { rnd, fmt } from '../../util.js';
+
+function exemploDificil() {
+  const a = rnd(2, 12), b = rnd(2, 12), c = rnd(2, 9);
+  const v = (a + b) * c;
+  return {
+    skill: '__P__-exemplo', type: 'num',
+    prompt: `[MODELO] Quanto é (${a} + ${b}) · ${c}?`,
+    answer: v,
+    solution: `Primeiro o parêntese: ${a + b} · ${c} = <b>${fmt(v)}</b>`,
+  };
+}
+
+export const DIFICIL = [exemploDificil];

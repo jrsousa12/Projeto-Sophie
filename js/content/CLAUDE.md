@@ -22,6 +22,7 @@ O `html` segue sempre a mesma estrutura: explicação → `.formula` → `.exemp
 - Texto em PT-BR, tom leve e encorajador.
 
 ## Trilha nova
+0. **Começar pelo molde**: `npm run nova-trilha -- <id> "Título"` faz os passos 1 e 6 com exemplos `[MODELO]` (o teste falha se a trilha for ativada com eles).
 1. Criar a pasta `js/content/<trilha>/` com `licoes.js`, `exercicios-base.js` (básico e intermediário) e `exercicios-dificil.js`, cada um abaixo de 200 linhas. O arquivo `js/content/<trilha>.js` só junta as partes: `SKILLS`, `GERADORES` e `sessao = criarSessao(GERADORES, '<id>')`.
 2. Ativá-la em `index.js`, com `ativa`, `licoes`, `sessao` e `niveis` (descrição de cada nível).
 3. Adicionar as medalhas em `js/store.js`. As regras de leitura e de 7+ acertos por nível são geradas automaticamente para cada trilha ativa.

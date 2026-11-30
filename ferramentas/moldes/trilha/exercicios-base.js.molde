@@ -1,0 +1,33 @@
+// __TITULO__ — geradores dos níveis básico e intermediário.
+// Cada gerador sorteia números e devolve uma questão (formato em js/content/CLAUDE.md).
+import { rnd, shuffle, fmt } from '../../util.js';
+
+// ---------- BÁSICO ----------
+
+function exemploNum() {
+  const a = rnd(2, 40), b = rnd(2, 40);
+  return {
+    skill: '__P__-exemplo', type: 'num',
+    prompt: `[MODELO] Quanto é ${a} + ${b}?`,
+    answer: a + b,
+    solution: `${a} + ${b} = <b>${fmt(a + b)}</b>`,
+  };
+}
+
+// ---------- INTERMEDIÁRIO ----------
+
+// Múltipla escolha: as erradas são ERROS TÍPICOS do caso, não números sorteados.
+function exemploMc() {
+  const a = rnd(3, 30), b = rnd(3, 30);
+  const certa = a + b;
+  return {
+    skill: '__P__-exemplo', type: 'mc',
+    prompt: `[MODELO] Quanto é ${a} + ${b}?`,
+    answer: String(certa),
+    options: shuffle([String(certa), String(a * b), String(Math.abs(a - b)), `${a}${b}`]),
+    solution: `Somar, não multiplicar: ${a} + ${b} = <b>${certa}</b>`,
+  };
+}
+
+export const BASICO = [exemploNum];
+export const INTERMEDIARIO = [exemploMc];

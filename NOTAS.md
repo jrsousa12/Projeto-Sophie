@@ -10,6 +10,7 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - 30/11/2026: o dono aprovou dividir os 4 arquivos acima de 300 linhas (feito: conteúdo por pasta de trilha, `js/telas/`, CSS em 3 arquivos).
 - 30/11/2026: o dono aprovou os testes guardados (feito: um teste por assunto, teste de navegador, mapa de testes seletivos).
 - 30/11/2026: o dono pediu o motor de teoria (conferência automática das alternativas) e a barra de contexto (feitos), e os motores que faltavam: lista offline, catálogo, ícones e comando único `npm run preparar` (feitos).
+- 30/11/2026: o dono pediu mais 3 motores (feitos): molde de trilha nova (`npm run nova-trilha`), conferência dos ícones no `npm run preparar` e trava dos arquivos gerados.
 - 30/11/2026: motor de item único e trava de leitura não se aplicam (não há dados em linhas enormes).
 
 ## Para revisar com o dono

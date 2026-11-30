@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 const ETAPAS = [
   ['Lista offline', ['ferramentas/offline.js']],
   ['Catálogo', ['ferramentas/catalogo.js']],
+  ['Ícones', ['ferramentas/icones.cjs', '--conferir']],
   ['Motor de teoria', ['ferramentas/teoria.js']],
   ['Todos os testes', ['tests/rodar.js', '--tudo']],
 ];
