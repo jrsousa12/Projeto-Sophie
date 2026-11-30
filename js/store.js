@@ -1,0 +1,212 @@
+// Estado do aluno, salvo no próprio aparelho (localStorage).
+import { hoje, ontem, plain, fmt } from './util.js';
+export { plain };
+import { NIVEIS, TRILHAS } from './content/index.js';
+
+const KEY = 'conta-comigo-v1';
+
+const base = () => ({
+  name: '',
+  xp: 0,
+  streak: { n: 0, last: null },
+  days: {},            // { 'AAAA-MM-DD': { a: respondidas, c: certas, m: minutos } }
+  lessons: {},         // { fatorial: { f1: true } }
+  best: {},            // { fatorial: { basico: 8 } }
+  skills: {},          // { 'f-calculo': [certas, total] }
+  levels: {},          // { basico: [certas, total] }
+  errors: [],          // [{ q, dada, at, hits }]
+  hadErrors: false,
+  games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 } },
+  medals: {},
+  run: 0,
+  bestRun: 0,
+  created: hoje(),
+});
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return { ...base(), ...JSON.parse(raw) };
+  } catch { /* sem armazenamento disponível */ }
+  return base();
+}
+
+export const S = load();
+
+export function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ignora */ }
+}
+
+export function reset() {
+  const nome = S.name;
+  Object.keys(S).forEach((k) => delete S[k]);
+  Object.assign(S, base(), { name: nome });
+  save();
+}
+
+export const nivelJogador = () => Math.floor(S.xp / 200) + 1;
+export const xpNoNivel = () => S.xp % 200;
+
+function dia() {
+  const d = hoje();
+  if (!S.days[d]) S.days[d] = { a: 0, c: 0, m: 0 };
+  if (S.streak.last !== d) {
+    S.streak.n = S.streak.last === ontem() ? S.streak.n + 1 : 1;
+    S.streak.last = d;
+  }
+  return S.days[d];
+}
+
+export function marcarAtividade() { dia(); save(); }
+
+export function addMinuto() { dia().m++; save(); }
+
+export function streakAtual() {
+  return S.streak.last === hoje() || S.streak.last === ontem() ? S.streak.n : 0;
+}
+
+export function ganharXP(x) { S.xp += x; save(); return x; }
+
+const inc = (obj, k, ok) => {
+  const v = obj[k] || [0, 0];
+  obj[k] = [v[0] + (ok ? 1 : 0), v[1] + 1];
+};
+
+const chaveQ = (q) => q.skill + '|' + q.prompt;
+
+// Registra uma resposta e devolve o XP ganho.
+export function registrarResposta(q, ok, dada) {
+  const d = dia();
+  d.a++;
+  if (ok) d.c++;
+  inc(S.skills, q.skill, ok);
+  if (q.level && NIVEIS[q.level]) inc(S.levels, q.level, ok);
+  S.run = ok ? S.run + 1 : 0;
+  S.bestRun = Math.max(S.bestRun, S.run);
+
+  const k = chaveQ(q);
+  const idx = S.errors.findIndex((e) => chaveQ(e.q) === k);
+  if (!ok) {
+    const { review, ...limpa } = q;
+    const reg = { q: limpa, dada: String(dada ?? ''), at: Date.now(), hits: 0 };
+    if (idx >= 0) S.errors.splice(idx, 1);
+    S.errors.unshift(reg);
+    S.errors = S.errors.slice(0, 60);
+    S.hadErrors = true;
+  } else if (idx >= 0) {
+    S.errors[idx].hits++;
+    if (S.errors[idx].hits >= 2) S.errors.splice(idx, 1);
+  }
+
+  let xp = 0;
+  if (ok) xp = Math.round((NIVEIS[q.level]?.xp ?? 10) * (q.review ? 0.5 : 1));
+  S.xp += xp;
+  save();
+  return xp;
+}
+
+export function concluirLicao(tid, lid) {
+  S.lessons[tid] = S.lessons[tid] || {};
+  const nova = !S.lessons[tid][lid];
+  S.lessons[tid][lid] = true;
+  dia();
+  if (nova) S.xp += 20;
+  save();
+  return nova ? 20 : 0;
+}
+
+export function registrarMelhor(tid, nivel, acertos) {
+  S.best[tid] = S.best[tid] || {};
+  S.best[tid][nivel] = Math.max(S.best[tid][nivel] || 0, acertos);
+  save();
+}
+
+export function progressoTrilha(t) {
+  if (!t.ativa) return 0;
+  const lidas = t.licoes.filter((l) => S.lessons[t.id]?.[l.id]).length;
+  const niveis = Object.keys(NIVEIS).filter((n) => (S.best[t.id]?.[n] || 0) >= 7).length;
+  return Math.round(50 * (lidas / t.licoes.length) + 50 * (niveis / 3));
+}
+
+/* ---------------------------- MEDALHAS ---------------------------- */
+
+export const MEDALHAS = [
+  { id: 'primeira-licao', icon: '📖', nome: 'Primeira lição', desc: 'Concluiu uma lição' },
+  { id: 'fatorial-leitora', icon: '📚', nome: 'Leitora dedicada', desc: 'Concluiu todas as lições de Fatorial' },
+  { id: 'fatorial-basico', icon: '🥉', nome: 'Básico no bolso', desc: '7+ acertos no Básico de Fatorial' },
+  { id: 'fatorial-intermediario', icon: '🥈', nome: 'Subindo de nível', desc: '7+ acertos no Intermediário de Fatorial' },
+  { id: 'fatorial-dificil', icon: '🥇', nome: 'Fatorial dominado', desc: '7+ acertos no Difícil de Fatorial' },
+  { id: 'sequencia10', icon: '🔥', nome: 'Em chamas', desc: '10 acertos seguidos' },
+  { id: 'relampago15', icon: '⚡', nome: 'Raio', desc: '15+ pontos no Fatorial Relâmpago' },
+  { id: 'memoria', icon: '🧠', nome: 'Memória de elefante', desc: 'Jogo da Memória em até 12 jogadas' },
+  { id: 'faxina', icon: '🧹', nome: 'Faxina', desc: 'Zerou o caderno de erros' },
+  { id: 'streak3', icon: '📅', nome: 'Constância', desc: 'Estudou 3 dias seguidos' },
+];
+
+const REGRAS = {
+  'primeira-licao': () => Object.values(S.lessons).some((t) => Object.keys(t).length > 0),
+  'fatorial-leitora': () => TRILHAS[0].licoes.every((l) => S.lessons.fatorial?.[l.id]),
+  'fatorial-basico': () => (S.best.fatorial?.basico || 0) >= 7,
+  'fatorial-intermediario': () => (S.best.fatorial?.intermediario || 0) >= 7,
+  'fatorial-dificil': () => (S.best.fatorial?.dificil || 0) >= 7,
+  sequencia10: () => S.bestRun >= 10,
+  relampago15: () => S.games.relampago.best >= 15,
+  memoria: () => S.games.memoria.best != null && S.games.memoria.best <= 12,
+  faxina: () => S.hadErrors && S.errors.length === 0,
+  streak3: () => S.streak.n >= 3,
+};
+
+// Concede medalhas novas e as devolve.
+export function verificarMedalhas() {
+  const novas = [];
+  for (const m of MEDALHAS) {
+    if (!S.medals[m.id] && REGRAS[m.id]?.()) {
+      S.medals[m.id] = hoje();
+      novas.push(m);
+    }
+  }
+  if (novas.length) save();
+  return novas;
+}
+
+/* --------------------------- RELATÓRIO ---------------------------- */
+
+export function montarRelatorio() {
+  // últimos 30 dias com atividade
+  const dias = {};
+  Object.keys(S.days).sort().slice(-30).forEach((k) => {
+    const v = S.days[k];
+    dias[k] = [v.a, v.c, v.m];
+  });
+
+  const ls = {};
+  for (const [t, l] of Object.entries(S.lessons)) ls[t] = Object.keys(l);
+
+  return {
+    v: 1,
+    n: S.name,
+    t: Date.now(),
+    xp: S.xp,
+    st: streakAtual(),
+    br: S.bestRun,
+    ls,
+    b: S.best,
+    sk: S.skills,
+    lv: S.levels,
+    d: dias,
+    g: {
+      r: S.games.relampago.best, rp: S.games.relampago.plays,
+      m: S.games.memoria.best, mp: S.games.memoria.plays,
+    },
+    md: Object.keys(S.medals),
+    ne: S.errors.length,
+    e: S.errors.slice(0, 8).map((e) => ({
+      s: e.q.skill,
+      l: e.q.level,
+      p: plain(e.q.prompt).slice(0, 140),
+      a: e.q.answerText ?? (typeof e.q.answer === 'number' ? fmt(e.q.answer) : e.q.answer),
+      g: e.dada.slice(0, 30),
+      t: e.at,
+    })),
+  };
+}
