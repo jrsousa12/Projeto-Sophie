@@ -1,31 +1,30 @@
 # Conta Comigo — planejamento e guia do projeto
 
-## Contexto
+Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obrigatório. Comando: `/protocolo-token`.
 
-- App de matemática para uma aluna da **2ª série do ensino médio**. Quem acompanha é o **professor de reforço** dela.
-- Temas que estão caindo na escola:
-  - **Fatorial e combinações simples**
-  - **Probabilidade (espaço amostral)**
-- Objetivos:
-  - atividades em 3 níveis: **básico, intermediário e difícil**;
-  - **explicações em texto**, que são fundamentais;
-  - **joguinhos** que ajudem na memorização;
-  - um **painel para o professor** acompanhar o desempenho.
-- Todo o texto do app é em **português do Brasil**. O tom é leve e encorajador, com o mascote Pipoca 🐶.
+## 0. Contexto do Projeto
 
-## Decisões de arquitetura
+- **O que é**: app de matemática para uma aluna da **2ª série do ensino médio**. Quem acompanha é o **professor de reforço** dela.
+- **Temas da escola**: fatorial e combinações simples; probabilidade (espaço amostral).
+- **Objetivos**: atividades em 3 níveis (**básico, intermediário, difícil**); **explicações em texto** (fundamentais); **joguinhos** para memorização; **painel do professor**.
+- **Stack**: app web estático (PWA) em HTML, CSS e JavaScript puro, com módulos ES. Não tem build, framework nem backend. Publicação prevista no GitHub Pages (o professor publica).
+- **Comandos úteis**:
+  - Servidor local: `npm start` (http://localhost:8080)
+  - Testes: `npm test` gera e confere milhares de questões em menos de 1 segundo
+  - Telas: Playwright com `devices['Pixel 7']`; conferir o console sem erros, a ausência de rolagem horizontal e o painel aberto pelo link do relatório
+  - Build e lint: não há
+- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. Ícones PNG gerados a partir de `icons/icon.svg`.
+- **Próximas tarefas**: ver "Planejamento por fases" (Fase 3) e as decisões pendentes em `NOTAS.md`.
+- **Público**: o dono é professor e não programa; explicar em português simples.
+- **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
-- **App web estático (PWA)** em HTML, CSS e JavaScript puro, com módulos ES. Não tem build, framework nem backend.
-- Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro". Pode ser instalado na tela inicial do celular.
-- O **progresso** fica no `localStorage` do aparelho da aluna (chave `conta-comigo-v1`). Os campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
-- **Painel do professor sem servidor**:
-  - a aluna gera um link `painel.html#r=<relatório em base64url>` e envia pelo WhatsApp;
-  - o painel lê esse link e guarda o histórico no `localStorage` do professor (chave `conta-comigo-painel-v1`). Aceita vários alunos.
-- **Exercícios gerados por funções** com números sorteados, para evitar que a aluna decore respostas. Toda questão tem resolução comentada.
-- **Hospedagem prevista:** GitHub Pages. O professor vai publicar.
+### Arquitetura
+- Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro".
+- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
+- **Painel sem servidor**: a aluna envia pelo WhatsApp o link `painel.html#r=<relatório em base64url>`. O painel guarda o histórico no `localStorage` do professor (chave `conta-comigo-painel-v1`) e aceita vários alunos.
+- **Exercícios gerados por funções**, com números sorteados, para evitar que a aluna decore respostas.
 
-## Estrutura
-
+### Estrutura
 ```
 index.html / painel.html     app da aluna / painel do professor
 css/style.css, css/painel.css
@@ -33,51 +32,11 @@ js/app.js                    rotas (hash) e telas
 js/quiz.js                   componente de questão (mc, num, steps)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
-js/content/index.js          catálogo de TRILHAS, NIVEIS e SKILLS
-js/content/sessao.js         monta sessões de 10 questões variadas
-js/content/<trilha>.js       SKILLS, LICOES, GERADORES e sessao de cada trilha
+js/content/                  trilhas: index.js, sessao.js, <trilha>.js (+ CLAUDE.md)
 js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
 tests/conteudo.test.js       valida os geradores (npm test)
 sw.js, manifest.json, icons/
 ```
-
-## Convenções de conteúdo
-
-- **Questão:**
-  ```js
-  {
-    skill, type: 'num' | 'mc' | 'steps', prompt (HTML),
-    answer, options?, steps?, answerText?, solution (HTML)
-  }
-  ```
-  `level` e `trilha` são preenchidos pela sessão.
-- **Múltipla escolha:** 4 alternativas distintas, que precisam incluir a resposta. A única exceção é "a ordem importa?", com 2.
-- **Lição:**
-  ```js
-  { id, titulo, resumo, html, check }
-  ```
-  O `html` segue sempre a mesma estrutura:
-  - explicação;
-  - `.formula`;
-  - `.exemplo`, com exemplo resolvido;
-  - `.armadilha`, com o erro comum.
-- **Frações:** usar `frac(num, den)` de `util.js`. Separar com `·` para multiplicação e `−` para subtração.
-- **Ao criar uma trilha nova:**
-  1. Ativá-la em `content/index.js`, com `ativa`, `licoes`, `sessao` e `niveis` (descrição de cada nível).
-  2. Adicionar as medalhas em `store.js`. As regras de leitura e de 7+ acertos por nível são geradas automaticamente para cada trilha ativa.
-  3. Incluir os arquivos novos na lista do `sw.js` e mudar a versão do cache.
-  4. Cobrir os geradores em `tests/conteudo.test.js`, de preferência com uma conferência independente da resposta (força bruta ou outra fórmula).
-- **XP:** básico 10, intermediário 20, difícil 35. Lição concluída vale 20. Na revisão do caderno de erros vale metade. Cada nível do jogador tem 200 XP.
-- **Caderno de erros:** a questão errada entra no caderno e sai depois de 2 acertos na revisão.
-
-## Como testar
-
-```bash
-npm start     # servidor em http://localhost:8080
-npm test      # gera e confere milhares de questões
-```
-
-Para conferir as telas, use Playwright com a emulação `devices['Pixel 7']`. Verifique o console sem erros, a ausência de rolagem horizontal e o painel aberto pelo link do relatório.
 
 ## Planejamento por fases
 
@@ -121,3 +80,67 @@ Para conferir as telas, use Playwright com a emulação `devices['Pixel 7']`. Ve
 - Jogo da Memória também com pares de combinações, por exemplo C(6,2) ↔ 15.
 - Professor criar listas de exercícios específicas ou definir a próxima meta da aluna.
 - Sincronização em tempo real do painel, o que exigiria um backend.
+
+---
+
+## 1. Modularização e Limite de Tamanho de Arquivo
+- **Limite**: nenhum arquivo de código acima de **300 linhas**; ideal abaixo de **200**.
+- **Ação corretiva**: ao ler um arquivo acima do limite, a primeira tarefa é **propor um plano de modularização** antes de qualquer outra edição.
+- **Arquivos de dados**: o critério é o tamanho, não as linhas. Nunca ler inteiro; localizar com `grep` e ler só o trecho. Hoje não há dados em linhas enormes; se surgirem, usar o motor de item único (seção 8).
+- **Acima do limite hoje** (aguardando decisão do dono, ver `NOTAS.md`): `js/content/fatorial.js` (494), `js/content/combinacoes.js` (471), `js/app.js` (428), `css/style.css` (320).
+- **Exceções toleradas**: nenhuma ainda.
+- **Novas funcionalidades**: já nascem em módulos pequenos, uma responsabilidade por arquivo.
+
+## 2. Hierarquia de Contexto (CLAUDE.md)
+- **Raiz**: só regras globais, comandos, convenções e o planejamento.
+- **Subdiretórios**: um `CLAUDE.md` por pasta-chave (hoje: `js/content/CLAUDE.md`).
+- **Concisão**: bullets e cabeçalhos; nada de prosa longa.
+
+## 3. Edição e Leitura de Código
+- **Edições cirúrgicas**: editar o trecho, não reescrever o arquivo.
+- **Leitura sob demanda**: só os arquivos e trechos da tarefa, com `grep` e intervalos de linhas. O dono pode indicar arquivos com `@nome`.
+- **Plano antes do código**: em tarefas complexas, descrever os passos e validar com o dono antes de mexer.
+- **Motores para tarefas repetitivas**: se uma tarefa se repete, criar um script (motor) que a faça e depois só ler o resumo (seção 8).
+
+## 4. Higiene de Comandos
+- **Silenciar** comandos barulhentos (`-q`, `--silent`) ou filtrar (`| tail -2`, `| grep -E "(FAIL|OK|Error)"`).
+- **Saída concisa**: nunca despejar logs inteiros no contexto.
+
+## 5. Protocolo de Sessão
+- **Mudança de assunto** → lembrar o dono de usar `/clear`.
+- **Mesma tarefa, conversa longa** → sugerir `/compact` com direcionamento (ex.: `/compact mantenha as decisões e os arquivos alterados`).
+- Só o dono pode executar `/clear` e `/compact`.
+
+## 6. Vigia de Contexto
+- **Alertar** quando: um arquivo em edição se aproxima de 300 linhas; a conversa acumula informação repetida; houver releitura desnecessária; a mesma tarefa for feita à mão pela 2ª ou 3ª vez (propor um motor).
+- **Como**: uma frase com o motivo e a ação (`/compact`, `/clear` ou modularizar).
+- **Regra de ouro**: nunca editar arquivo acima do limite sem **perguntar** antes. A decisão é sempre do dono.
+
+## 7. Manutenção deste Arquivo
+- Manter abaixo de **200 linhas**; o excedente vai para os `CLAUDE.md` dos subdiretórios.
+- Revisar a cada mudança estrutural (nova stack, módulo ou fluxo de build).
+
+## 8. Motores e Automações
+Motor = script que faz o trabalho pesado e devolve só um resumo curto. Propor ao dono antes, registrar em "Comandos úteis" (seção 0) e manter pequeno (seção 1).
+- **Já existe**: validador de conteúdo (`npm test`), que gera e confere as questões com conferência independente.
+- **Tipos que valem a pena**: comando único de build; validador/auditor; gerador de conteúdo; motor de teoria e de cálculo com uma ficha por área (`motor-teoria.md`); moldes e kit de peças; catálogo/índice; extrator de dados; motor de item único (`motor-questao.md`); correção em lote; gerados automáticos (nunca editar à mão); revisão em lote (capturas de muitas telas de uma vez); memória do projeto (`NOTAS.md`; acima de ~150 linhas, mover o que já foi feito para um histórico).
+- **Testes guardados**: todo teste criado numa tarefa vira arquivo permanente, um por assunto (ex.: `tests/<assunto>.test.js`). Antes de criar, procurar um teste existente e ampliá-lo.
+- **Testes seletivos**: um mapa "arquivo alterado → testes ligados"; suíte completa só no fim da tarefa ou antes de publicar.
+- **Ajudantes comuns de teste**: abrir navegador, simular serviço externo etc. num só módulo usado por todos os testes.
+- **Travas e barra**: `.claude/settings.json` + `.claude/hooks/` (receita: `travas-e-barra.md`).
+
+## 9. Recursos de Apoio (criar quando o projeto pedir)
+- **Modelos e exemplos**: esqueletos e uma pasta `exemplos/`; começar copiando, nunca do zero.
+- **Cache de consultas externas** e **lista de fontes confiáveis**.
+- **Registro do que já foi feito** (ex.: `.jsonl`): não refazer nem reconferir.
+- **Guias passo a passo**: receitas curtas em `.md` para cada processo repetido.
+- **Fonte única da verdade**: cada lista num só arquivo, lido por todos os scripts.
+- **Relatórios em arquivo**: saída longa vai para `.md`/`.txt`; na conversa, só o resumo.
+
+## 10. Dicas para o Dono (lembrar quando couber, em uma frase)
+- Uma tarefa por conversa; `/clear` ao trocar de assunto.
+- Indicar o arquivo com `@nome` quando souber qual é.
+- Pedidos diretos ("faça X em Y"); responder "sim" ou "não" às perguntas basta.
+- Tarefa simples (corrigir um texto, trocar um valor): `/model` com Sonnet ou Haiku; Opus para planos e tarefas difíceis.
+- Olhar a barra de contexto embaixo: perto de 50%, `/compact`; ao terminar o assunto, `/clear`.
+- Decisões tomadas ficam anotadas em `NOTAS.md`, para não serem perguntadas de novo.
