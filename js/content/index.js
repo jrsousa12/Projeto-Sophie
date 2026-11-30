@@ -17,6 +17,7 @@ export const TRILHAS = [
     ativa: true,
     licoes: F.LICOES,
     sessao: F.sessao,
+    geradores: F.GERADORES,
     niveis: {
       basico: 'Definição, 0! e pegadinhas de contas.',
       intermediario: 'Frações, letras e problemas de fila.',
@@ -31,6 +32,7 @@ export const TRILHAS = [
     ativa: true,
     licoes: Cb.LICOES,
     sessao: Cb.sessao,
+    geradores: Cb.GERADORES,
     niveis: {
       basico: 'Princípio da contagem, ordem importa? e C(n, p).',
       intermediario: 'Pódios, comissões, apertos de mão e restrições.',

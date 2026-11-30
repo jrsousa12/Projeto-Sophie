@@ -12,9 +12,11 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Servidor local: `npm start` (http://localhost:8080)
   - Testes rápidos: `npm test` (conteúdo das trilhas e estrutura, menos de 1 segundo)
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
-  - Antes de publicar: `npm run test:tudo` (inclui o navegador, cerca de 1 minuto; `FOTOS=pasta` salva capturas)
+  - Antes de publicar: `npm run preparar` (comando único: lista offline, catálogo, motor de teoria e todos os testes, inclusive o navegador; cerca de 1 minuto). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
+  - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
+  - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG a partir do SVG)
   - Build e lint: não há
-- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. Ícones PNG gerados a partir de `icons/icon.svg`.
+- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png`, `relatorios/`. Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
 - **Próximas tarefas**: ver "Planejamento por fases" (Fase 3) e as decisões pendentes em `NOTAS.md`.
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
@@ -37,6 +39,7 @@ js/util.js                   fatorial, combinação, frações em HTML, base64ur
 js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
 js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
 tests/                       um teste por assunto, ajudantes/, mapa.json e rodar.js
+ferramentas/                 motores: teoria (+ fichas/), offline, catalogo, icones, preparar
 sw.js, manifest.json, icons/
 ```
 
@@ -124,7 +127,8 @@ sw.js, manifest.json, icons/
 
 ## 8. Motores e Automações
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Propor ao dono antes, registrar em "Comandos úteis" (seção 0) e manter pequeno (seção 1).
-- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`: lista offline do `sw.js`, links, importações e limite de linhas); teste de navegador guardado (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`).
+- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados; **comando único** `npm run preparar`; **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
+- **Não precisa (por ora)**: motor de item único e trava de leitura, porque não há dados em linhas enormes.
 - **Tipos que valem a pena**: comando único de build; validador/auditor; gerador de conteúdo; motor de teoria e de cálculo com uma ficha por área (`motor-teoria.md`); moldes e kit de peças; catálogo/índice; extrator de dados; motor de item único (`motor-questao.md`); correção em lote; gerados automáticos (nunca editar à mão); revisão em lote (capturas de muitas telas de uma vez); memória do projeto (`NOTAS.md`; acima de ~150 linhas, mover o que já foi feito para um histórico).
 - **Testes guardados**: todo teste criado numa tarefa vira arquivo permanente, um por assunto (ex.: `tests/<assunto>.test.js`). Antes de criar, procurar um teste existente e ampliá-lo.
 - **Testes seletivos**: um mapa "arquivo alterado → testes ligados"; suíte completa só no fim da tarefa ou antes de publicar.

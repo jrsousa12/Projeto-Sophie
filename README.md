@@ -26,6 +26,7 @@ O progresso da aluna fica salvo apenas no celular dela.
 npm start     # abre um servidor em http://localhost:8080
 npm test           # testes rápidos: conteúdo e estrutura
 npm run test:tudo  # todos, inclusive o teste no navegador
+npm run preparar   # antes de publicar: atualiza os gerados, confere as alternativas e roda tudo
 ```
 
 ## Estrutura
@@ -40,6 +41,8 @@ js/store.js           progresso, XP, medalhas, relatório
 js/content/           trilhas (uma pasta por trilha: lições, exercícios, jogos)
 js/games/             jogos
 sw.js, manifest.json  funcionamento offline e instalação
+ferramentas/          motores (conferência das alternativas, lista offline, catálogo, ícones)
+CATALOGO.md           tudo o que já existe no conteúdo (gerado)
 ```
 
 ## Próximas fases

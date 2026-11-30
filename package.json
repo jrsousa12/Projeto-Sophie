@@ -7,6 +7,11 @@
     "test": "node tests/rodar.js",
     "test:mudou": "node tests/rodar.js --mudou",
     "test:tudo": "node tests/rodar.js --tudo",
-    "test:navegador": "node tests/navegador.test.cjs"
+    "test:navegador": "node tests/navegador.test.cjs",
+    "teoria": "node ferramentas/teoria.js",
+    "offline": "node ferramentas/offline.js",
+    "catalogo": "node ferramentas/catalogo.js",
+    "icones": "node ferramentas/icones.cjs",
+    "preparar": "node ferramentas/preparar.js"
   }
 }

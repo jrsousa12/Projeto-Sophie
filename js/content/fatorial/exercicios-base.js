@@ -116,21 +116,19 @@ function inverso() {
 }
 
 const LETRAS = [
-  { e: frac('(n + 1)!', 'n!'), a: 'n + 1', why: `${frac('(n + 1) · n!', 'n!')}, e o n! cancela.` },
-  { e: frac('n!', '(n − 1)!'), a: 'n', why: `${frac('n · (n − 1)!', '(n − 1)!')}, e o (n − 1)! cancela.` },
-  { e: frac('(n + 2)!', 'n!'), a: '(n + 2)(n + 1)', why: `${frac('(n + 2)(n + 1) · n!', 'n!')}, e o n! cancela.` },
-  { e: frac('n!', '(n − 2)!'), a: 'n(n − 1)', why: `${frac('n(n − 1) · (n − 2)!', '(n − 2)!')}, e o (n − 2)! cancela.` },
-  { e: frac('(n + 1)!', '(n − 1)!'), a: '(n + 1)n', why: `${frac('(n + 1) · n · (n − 1)!', '(n − 1)!')}, e o (n − 1)! cancela.` },
+  { e: frac('(n + 1)!', 'n!'), a: 'n + 1', erradas: ['n', '1', '(n + 1)n'], why: `${frac('(n + 1) · n!', 'n!')}, e o n! cancela.` },
+  { e: frac('n!', '(n − 1)!'), a: 'n', erradas: ['n − 1', '1', 'n(n − 1)'], why: `${frac('n · (n − 1)!', '(n − 1)!')}, e o (n − 1)! cancela.` },
+  { e: frac('(n + 2)!', 'n!'), a: '(n + 2)(n + 1)', erradas: ['n + 2', '2', '(n + 2)(n + 1)n'], why: `${frac('(n + 2)(n + 1) · n!', 'n!')}, e o n! cancela.` },
+  { e: frac('n!', '(n − 2)!'), a: 'n(n − 1)', erradas: ['n − 2', 'n', 'n(n − 1)(n − 2)'], why: `${frac('n(n − 1) · (n − 2)!', '(n − 2)!')}, e o (n − 2)! cancela.` },
+  { e: frac('(n + 1)!', '(n − 1)!'), a: '(n + 1)n', erradas: ['n + 1', '2', '(n + 1)n(n − 1)'], why: `${frac('(n + 1) · n · (n − 1)!', '(n − 1)!')}, e o (n − 1)! cancela.` },
 ];
-const LETRAS_DISTRATORES = ['n + 1', 'n', '(n + 2)(n + 1)', 'n(n − 1)', '(n + 1)n', '1', '2', 'n!'];
-
+// Cada variação traz os 3 erros típicos dela: um fator a menos, cortar tudo e um fator a mais.
 function letrasMC() {
   const v = pick(LETRAS);
-  const outros = shuffle(LETRAS_DISTRATORES.filter((x) => x !== v.a)).slice(0, 3);
   return {
     skill: 'f-letras', type: 'mc',
     prompt: `Simplifique: ${v.e}`,
-    options: [v.a, ...outros],
+    options: [v.a, ...v.erradas],
     answer: v.a,
     solution: `Expanda o maior até aparecer o menor: ${v.e} = ${v.why}<br>Resultado: <b>${v.a}</b>`,
   };

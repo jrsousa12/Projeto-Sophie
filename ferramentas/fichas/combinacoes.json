@@ -1,0 +1,20 @@
+{
+  "_leia": "Ficha da trilha Combinações simples para o motor de teoria (ferramentas/teoria.js). 'teoria': ideias erradas comuns; vira sugestão quando o enunciado tem 2 ou mais das 'palavras'. 'calculo': erros de conta típicos ('enunciado' = expressão regular com os números entre parênteses; 'erro' usa n[0], n[1]… e os ajudantes f(n), C(n, p) e A(n, p)). Calibrar = editar esta ficha. As ideias de 'teoria' só são sugeridas em questões com 4 alternativas em texto.",
+  "teoria": [
+    {"palavras": ["comissão", "escolh"], "ideia": "usar arranjo", "por_que": "esquecer de dividir por p!: numa comissão a ordem não importa."},
+    {"palavras": ["presidente", "vice"], "ideia": "usar combinação", "por_que": "dividir por 2 sem necessidade: os cargos são diferentes."},
+    {"palavras": ["pelo menos", "comiss"], "ideia": "somar casos", "por_que": "somar casos que se repetem em vez de fazer total − nenhum."},
+    {"palavras": ["diagonais", "lados"], "ideia": "C(n, 2)", "por_que": "contar todos os segmentos sem tirar os lados."},
+    {"palavras": ["aperto", "mão"], "ideia": "n · (n − 1)", "por_que": "contar cada aperto duas vezes (Ana–Bia e Bia–Ana)."},
+    {"palavras": ["camisetas", "tênis"], "ideia": "somar as opções", "por_que": "somar quando as escolhas acontecem juntas; o certo é multiplicar."},
+    {"palavras": ["senha", "dígitos"], "ideia": "trocar com e sem repetição", "por_que": "usar 10 · 9 · 8 quando pode repetir, ou 10³ quando não pode."},
+    {"palavras": ["triângulos", "alinhados"], "ideia": "C(n, 3)", "por_que": "não descontar os trios de pontos alinhados."}
+  ],
+  "calculo": [
+    {"enunciado": "^Quanto vale C\\((\\d+), (\\d+)\\)\\?$", "erro": "A(n[0], Math.min(n[1], n[0] - n[1]))", "frase": "fez o arranjo e esqueceu de dividir por p!."},
+    {"enunciado": "^Uma turma de (\\d+) alunos vai eleger presidente e vice", "erro": "C(n[0], 2)", "frase": "usou combinação: dividiu por 2, mas os cargos são diferentes."},
+    {"enunciado": "^Entre (\\d+) alunos, serão escolhidos um representante e um vice", "erro": "C(n[0], 2)", "frase": "usou combinação, mas os cargos são diferentes."},
+    {"enunciado": "^Entre (\\d+) alunos, serão escolhidos 2 representantes", "erro": "A(n[0], 2)", "frase": "usou arranjo, mas a função é a mesma."},
+    {"enunciado": "^Quantas diagonais tem um pentágono\\?$", "erro": "C(5, 2)", "frase": "contou os lados junto com as diagonais."}
+  ]
+}

@@ -1,0 +1,117 @@
+# Catálogo do conteúdo
+
+> Gerado por `npm run catalogo`. Não editar à mão.
+
+## Fatorial (`fatorial`)
+
+**Lições**
+
+- `f1` O que é fatorial? — A definição de n! e de onde ela vem.
+- `f2` Por que 0! = 1? — Os casos especiais 0! e 1!.
+- `f3` Contas com fatorial — Somar, subtrair e multiplicar sem cair em pegadinha.
+- `f4` Frações com fatorial — Expandir o maior até aparecer o menor e cortar.
+- `f5` Fatorial com letras — Simplificar expressões como (n + 1)! / n!.
+- `f6` Equações com fatorial — Simplificar, montar a equação e descartar o que não serve.
+
+**Exercícios** (gerador → habilidade: exemplo)
+
+- Básico:
+  - `calcN` → Calcular fatorial (num): Calcule 5!
+  - `zeroUm` → 0! e 1! (mc): Quanto vale 0!?
+  - `somaArmadilha` → Somas, produtos e diferenças (mc): 4! + 2! é igual a:
+  - `produtoArmadilha` → Somas, produtos e diferenças (mc): Quanto vale 3 · 3!?
+  - `recursiva` → n! = n · (n − 1)! (num): Complete: 7! = 7 · ___!
+- Intermediário:
+  - `fracSimples` → Simplificar frações com fatorial (num): Calcule 11!/9!
+  - `fracDupla` → Simplificar frações com fatorial (num): Calcule 5!/(3! · 2!)
+  - `inverso` → Descobrir n a partir de n! (num): Se n! = 5.040, quanto vale n?
+  - `letrasMC` → Fatorial com letras (n) (mc): Simplifique: n!/((n − 2)!)
+  - `diferenca` → Somas, produtos e diferenças (num): Calcule 5! − 4!
+  - `fila` → Problemas de filas (permutações) (num): De quantas formas diferentes 4 atletas podem chegar em uma corrida (sem empates)?
+- Difícil:
+  - `eqPassos` → Equações com fatorial (steps): Resolva a equação ((n + 1)!)/((n − 1)!) = 56
+  - `eqNN2` → Equações com fatorial (num): Resolva: n!/((n − 2)!) = 72. Quanto vale n?
+  - `eqN2` → Equações com fatorial (num): Resolva: (n + 2)! = 12 · n!. Quanto vale n?
+  - `simpSoma` → Somas, produtos e diferenças (num): Calcule (7! + 8!)/7!
+  - `fracGrande` → Simplificar frações com fatorial (num): Calcule 15!/(13! · 2!)
+  - `filaJuntos` → Problemas de filas (permutações) (num): 4 amigos, entre eles Ana e Bia, vão tirar uma foto lado a lado. De quantas formas eles po…
+  - `filaPrimeiro` → Problemas de filas (permutações) (num): 6 pessoas vão formar uma fila, mas a mais velha precisa ser a primeira. Quantas filas dif…
+
+## Combinações simples (`combinacoes`)
+
+**Lições**
+
+- `c1` Princípio fundamental da contagem — Quando as escolhas são feitas em etapas, multiplique.
+- `c2` A ordem importa? — A pergunta que decide entre arranjo e combinação.
+- `c3` Arranjos simples — Escolher p de n quando a ordem importa.
+- `c4` Combinações simples — Escolher p de n quando a ordem não importa.
+- `c5` Propriedades e atalhos — C(n, 0), C(n, 1) e as combinações complementares.
+- `c6` Problemas clássicos — Apertos de mão, diagonais, comissões mistas e “pelo menos um”.
+
+**Exercícios** (gerador → habilidade: exemplo)
+
+- Básico:
+  - `pfc` → Princípio fundamental da contagem (num): Uma pessoa tem 2 camisetas, 2 bermudas e 2 pares de tênis. Quantos looks diferentes ela p…
+  - `senha` → Princípio fundamental da contagem (num): Quantas senhas de 3 dígitos (de 0 a 9) existem sem repetir dígitos?
+  - `ordemMC` → Decidir se a ordem importa (mc): Escolher 3 pessoas para formar uma comissão. A ordem importa?
+  - `cSimples` → Calcular C(n, p) (num): Calcule C(4, 2)
+  - `cProp` → Propriedades de C(n, p) (num): Quanto vale C(26, 26)?
+- Intermediário:
+  - `arranjo` → Arranjos simples (num): Um clube com 7 sócios vai eleger um presidente e um tesoureiro. Quantos resultados são po…
+  - `comissao` → Problemas de combinação (num): De quantas formas uma comissão de 2 alunos pode ser escolhida numa turma de 9?
+  - `apertos` → Problemas de combinação (num): Numa reunião com 11 pessoas, cada uma cumprimenta todas as outras com um aperto de mão, u…
+  - `propSim` → Propriedades de C(n, p) (num): Calcule C(22, 20)
+  - `decisao` → Decidir se a ordem importa (mc): Entre 6 alunos, serão escolhidos 2 representantes com a mesma função. Quantas escolhas sã…
+  - `fixa` → Combinações com restrição (num): Uma comissão de 3 pessoas será escolhida entre 7. Quantas comissões são possíveis se o Ca…
+- Difícil:
+  - `mista` → Combinações com restrição (num): Um grupo tem 7 rapazes e 5 moças. Quantas comissões podem ser formadas com 2 rapazes e 1 …
+  - `peloMenos` → Combinações com restrição (num): Há 4 rapazes e 3 moças. Quantas comissões de 4 pessoas têm pelo menos uma moça?
+  - `diagonais` → Problemas de combinação (num): Quantas diagonais tem um dodecágono (12 lados)?
+  - `triangulos` → Combinações com restrição (num): São marcados 11 pontos em um plano. Exatamente 4 deles estão sobre uma mesma reta, e não …
+  - `eqC2` → Calcular C(n, p) (num): Se C(n, 2) = 10, quanto vale n?
+  - `loteriaPassos` → Problemas de combinação (steps): Numa loteria, o apostador marca 3 números entre 1 e 25. Quantos jogos diferentes existem?
+
+## Probabilidade (`probabilidade`) — em breve
+
+## Habilidades
+
+- `f-calculo` Calcular fatorial
+- `f-zero` 0! e 1!
+- `f-operacoes` Somas, produtos e diferenças
+- `f-recursiva` n! = n · (n − 1)!
+- `f-fracao` Simplificar frações com fatorial
+- `f-letras` Fatorial com letras (n)
+- `f-inverso` Descobrir n a partir de n!
+- `f-equacao` Equações com fatorial
+- `f-aplicacao` Problemas de filas (permutações)
+- `c-pfc` Princípio fundamental da contagem
+- `c-ordem` Decidir se a ordem importa
+- `c-arranjo` Arranjos simples
+- `c-formula` Calcular C(n, p)
+- `c-propriedade` Propriedades de C(n, p)
+- `c-problemas` Problemas de combinação
+- `c-restricao` Combinações com restrição
+
+## Jogos
+
+- `js/games/memoria.js` — Memória do Fatorial — encontre os pares expressão ↔ valor.
+- `js/games/ordem.js` — Importa a ordem? — arranjo ou combinação, decida rápido.
+- `js/games/relampago.js` — Fatorial Relâmpago — 60 segundos de contas rápidas.
+
+## Medalhas
+
+- 📖 `primeira-licao` Primeira lição — Concluiu uma lição
+- 📚 `fatorial-leitora` Leitora dedicada — Concluiu todas as lições de Fatorial
+- 🥉 `fatorial-basico` Básico no bolso — 7+ acertos no Básico de Fatorial
+- 🥈 `fatorial-intermediario` Subindo de nível — 7+ acertos no Intermediário de Fatorial
+- 🥇 `fatorial-dificil` Fatorial dominado — 7+ acertos no Difícil de Fatorial
+- 📗 `combinacoes-leitora` Leitora de combinações — Concluiu todas as lições de Combinações
+- 🧩 `combinacoes-basico` Primeiros grupos — 7+ acertos no Básico de Combinações
+- 🎯 `combinacoes-intermediario` Comissão aprovada — 7+ acertos no Intermediário de Combinações
+- 👑 `combinacoes-dificil` Mestra das combinações — 7+ acertos no Difícil de Combinações
+- 🔥 `sequencia10` Em chamas — 10 acertos seguidos
+- ⚡ `relampago15` Raio — 15+ pontos no Fatorial Relâmpago
+- 🧠 `memoria` Memória de elefante — Jogo da Memória em até 12 jogadas
+- 🔀 `ordem13` Olho clínico — 13+ acertos no Importa a ordem?
+- 🧹 `faxina` Faxina — Zerou o caderno de erros
+- 📅 `streak3` Constância — Estudou 3 dias seguidos

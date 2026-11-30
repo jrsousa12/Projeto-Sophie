@@ -30,7 +30,7 @@ for (const f of todos('js').filter((x) => x.endsWith('.js'))) {
 }
 
 // 4) Limite do protocolo-token: nenhum arquivo de código acima de 300 linhas.
-for (const f of [...todos('js'), ...todos('css'), ...todos('tests')].filter((x) => /\.(c?js|css)$/.test(x))) {
+for (const f of [...todos('js'), ...todos('css'), ...todos('tests'), ...todos('ferramentas')].filter((x) => /\.(c?js|css)$/.test(x))) {
   const n = ler(f).split('\n').length - 1;
   assert.ok(n <= 300, `${f} tem ${n} linhas (limite 300): propor divisão ao dono`);
 }

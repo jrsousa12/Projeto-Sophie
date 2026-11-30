@@ -1,0 +1,15 @@
+{
+  "_leia": "Ficha da trilha Probabilidade (Fase 3) para o motor de teoria (ferramentas/teoria.js). 'teoria': ideias erradas comuns; vira sugestão quando o enunciado tem 2 ou mais das 'palavras'. Preparada antes da trilha existir; revisar junto com o dono quando a Fase 3 começar.",
+  "teoria": [
+    {"palavras": ["moeda", "duas"], "ideia": "3 resultados igualmente prováveis", "por_que": "achar que (2 caras, 2 coroas, 1 de cada) têm a mesma chance; 1 de cada vale o dobro."},
+    {"palavras": ["dados", "soma"], "ideia": "somas igualmente prováveis", "por_que": "tratar as somas de 2 a 12 como se tivessem a mesma chance."},
+    {"palavras": ["pelo menos", "probabilidade"], "ideia": "somar as probabilidades", "por_que": "somar em vez de usar 1 − P(nenhum)."},
+    {"palavras": ["sem reposição", "retira"], "ideia": "mesmo total na 2ª retirada", "por_que": "esquecer que o total diminui depois da 1ª retirada."},
+    {"palavras": ["probabilidade", "%"], "ideia": "mais de 100%", "por_que": "probabilidade nunca passa de 1 (100%)."},
+    {"palavras": ["complementar", "evento"], "ideia": "P(não A) = P(A)", "por_que": "o complementar é 1 − P(A)."},
+    {"palavras": ["sorteio", "vezes"], "ideia": "a chance aumenta depois de perder", "por_que": "falácia do apostador: sorteios independentes não têm memória."},
+    {"palavras": ["espaço amostral", "lançamentos"], "ideia": "esquecer a ordem", "por_que": "cara-coroa e coroa-cara são resultados diferentes."}
+  ],
+  "calculo": [
+  ]
+}

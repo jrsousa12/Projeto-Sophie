@@ -1,0 +1,20 @@
+{
+  "_leia": "Ficha da trilha Fatorial para o motor de teoria (ferramentas/teoria.js). 'teoria': ideias erradas comuns dos alunos; vira sugestão de alternativa errada quando o enunciado tem 2 ou mais das 'palavras'. 'calculo': erros de conta típicos; 'enunciado' é uma expressão regular com os números entre parênteses, 'erro' refaz a conta com o erro usando n[0], n[1]… e os ajudantes f(n) (fatorial), C(n, p) e A(n, p) e 'frase' explica o erro. Calibrar = editar esta ficha (sem programar). As ideias de 'teoria' só são sugeridas em questões com alternativas em texto; nas numéricas, valem os erros de 'calculo'.",
+  "teoria": [
+    {"palavras": ["0!", "vale"], "ideia": "0", "por_que": "achar que 0! = 0; por definição 0! = 1."},
+    {"palavras": ["! +", "igual a"], "ideia": "fatorial da soma", "por_que": "somar dentro do fatorial: a! + b! ≠ (a + b)!."},
+    {"palavras": ["· ", "!"], "ideia": "fatorial do produto", "por_que": "multiplicar dentro do fatorial: k · n! ≠ (k · n)!."},
+    {"palavras": ["simplifique", "n!"], "ideia": "1", "por_que": "cortar os fatoriais inteiros como se fossem iguais."},
+    {"palavras": ["simplifique", "(n − 2)!"], "ideia": "n − 2", "por_que": "expandir um fator a menos (ou a mais) do que o necessário."},
+    {"palavras": ["formas", "fila"], "ideia": "somar as opções", "por_que": "somar n + (n − 1) + … em vez de multiplicar."},
+    {"palavras": ["resolva", "equação"], "ideia": "raiz negativa", "por_que": "aceitar a solução negativa; n precisa ser natural."},
+    {"palavras": ["quanto vale", "4!"], "ideia": "10", "por_que": "somar 4 + 3 + 2 + 1 em vez de multiplicar."}
+  ],
+  "calculo": [
+    {"enunciado": "^Quanto vale (\\d+)!\\?$", "erro": "n[0] * (n[0] + 1) / 2", "frase": "somou de 1 até n em vez de multiplicar."},
+    {"enunciado": "^Quanto vale 0!\\?$", "erro": "0", "frase": "achou que 0! = 0."},
+    {"enunciado": "^(\\d+)! \\+ (\\d+)! é igual a:$", "erro": "f(n[0] + n[1])", "frase": "somou dentro do fatorial."},
+    {"enunciado": "^Quanto vale (\\d+) · (\\d+)!\\?$", "erro": "f(n[0] * n[1])", "frase": "multiplicou dentro do fatorial."},
+    {"enunciado": "^Quanto vale (\\d+)!/(\\d+)!\\?$", "erro": "n[0] * n[1]", "frase": "multiplicou os dois números em vez de expandir só até o menor."}
+  ]
+}
