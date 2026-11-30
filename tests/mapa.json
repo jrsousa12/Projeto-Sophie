@@ -1,0 +1,19 @@
+{
+  "_leia": "Mapa 'arquivo alterado → testes ligados' (protocolo-token, testes seletivos). Cada chave é o início do caminho de um arquivo; teste novo entra aqui na hora.",
+  "rapidos": ["fatorial.test.js", "combinacoes.test.js", "estrutura.test.js"],
+  "mapa": {
+    "js/content/fatorial": ["fatorial.test.js"],
+    "js/content/combinacoes": ["combinacoes.test.js"],
+    "js/content/sessao.js": ["fatorial.test.js", "combinacoes.test.js"],
+    "js/content/index.js": ["fatorial.test.js", "combinacoes.test.js", "navegador.test.cjs"],
+    "js/util.js": ["fatorial.test.js", "combinacoes.test.js", "navegador.test.cjs"],
+    "tests/ajudantes/questoes.js": ["fatorial.test.js", "combinacoes.test.js"],
+    "tests/ajudantes/navegador.cjs": ["navegador.test.cjs"],
+    "tests/": [],
+    "js/": ["estrutura.test.js", "navegador.test.cjs"],
+    "css/": ["estrutura.test.js", "navegador.test.cjs"],
+    "sw.js": ["estrutura.test.js"],
+    "index.html": ["estrutura.test.js", "navegador.test.cjs"],
+    "painel.html": ["estrutura.test.js", "navegador.test.cjs"]
+  }
+}

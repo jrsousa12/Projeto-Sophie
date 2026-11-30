@@ -1,0 +1,129 @@
+/* Telas: trilhas, lições, questões, erros, perfil e boas-vindas. */
+/* trilhas */
+.trilha { display: flex !important; align-items: center; gap: 14px; }
+.trilha-ic {
+  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
+  background: var(--pri); color: var(--pri-ink); font-weight: 800; font-size: 20px;
+}
+.trilha-txt { flex: 1; min-width: 0; }
+.trilha-txt b, .trilha-txt span { display: block; }
+.trilha-txt .muted { font-size: 14px; }
+.pct { font-weight: 800; color: var(--pri); }
+.bloqueada { opacity: .55; }
+.bloqueada .trilha-ic { background: var(--muted); }
+.tag {
+  display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  background: var(--pri-soft); color: var(--pri); white-space: nowrap;
+}
+.tag.nv-basico { background: var(--ok-soft); color: var(--b); }
+.tag.nv-intermediario { background: var(--warn-soft); color: var(--i); }
+.tag.nv-dificil { background: var(--bad-soft); color: var(--d); }
+.tag:empty { display: none; }
+
+.atalho { position: relative; display: flex !important; flex-direction: column; gap: 4px; }
+.atalho span { font-size: 28px; }
+.badge {
+  position: absolute; top: 10px; right: 10px; background: var(--bad); color: #fff; font-style: normal;
+  font-size: 12px; font-weight: 800; border-radius: 999px; padding: 1px 8px;
+}
+
+.licao-item { display: flex !important; gap: 12px; align-items: center; }
+.licao-item b, .licao-item span.muted { display: block; }
+.licao-item .muted { font-size: 14px; }
+.licao-item .num {
+  width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  border: 2px solid var(--line); font-weight: 800;
+}
+.licao-item.feita .num { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+.nivel-item { display: flex !important; justify-content: space-between; align-items: center; gap: 12px; border-left: 6px solid var(--line); }
+.nivel-item b, .nivel-item .muted { display: block; }
+.nivel-item .muted { font-size: 14px; }
+.nivel-item.nv-basico { border-left-color: var(--b); }
+.nivel-item.nv-intermediario { border-left-color: var(--i); }
+.nivel-item.nv-dificil { border-left-color: var(--d); }
+.best { font-weight: 800; white-space: nowrap; }
+
+/* lição */
+.licao h2 { font-size: 22px; margin-bottom: 10px; }
+.licao h3 { font-size: 17px; margin: 20px 0 6px; }
+.licao p, .licao li { font-size: 16px; }
+.licao ul { padding-left: 20px; }
+.formula {
+  background: var(--pri-soft); border-radius: 12px; padding: 14px; text-align: center;
+  font-weight: 700; font-size: 17px; margin: 12px 0; overflow-x: auto;
+}
+.exemplo {
+  border-left: 4px solid var(--pri); background: var(--bg); border-radius: 0 12px 12px 0;
+  padding: 12px 14px; margin: 10px 0; overflow-x: auto; line-height: 2;
+}
+.armadilha { background: var(--warn-soft); border-radius: 12px; padding: 12px 14px; margin: 16px 0 4px; line-height: 1.9; }
+.tabela { border-collapse: collapse; margin: 8px auto; min-width: 180px; }
+.tabela th, .tabela td { border: 1px solid var(--line); padding: 4px 18px; text-align: center; }
+.tabela th { background: var(--pri-soft); }
+.check-title { margin-bottom: 10px; font-size: 17px; }
+
+/* questão */
+.sessao-top { display: flex; justify-content: space-between; font-weight: 600; color: var(--muted); font-size: 14px; }
+.q-card { margin-top: 12px; }
+.q-prompt { font-size: 19px; margin: 8px 0 16px; line-height: 1.6; }
+.num-input {
+  width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 12px;
+}
+.num-input:focus { outline: none; border-color: var(--pri); }
+.num-input.ok { border-color: var(--ok); background: var(--ok-soft); }
+.num-input.bad { border-color: var(--bad); background: var(--bad-soft); }
+.options { display: grid; gap: 10px; margin-bottom: 12px; }
+.opt {
+  font: inherit; font-size: 17px; text-align: left; padding: 13px 16px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.opt.sel { border-color: var(--pri); background: var(--pri-soft); }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.verificar { width: 100%; }
+.feedback { border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
+.feedback.ok { background: var(--ok-soft); }
+.feedback.bad { background: var(--bad-soft); }
+.solucao { margin-top: 8px; }
+.solucao summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.solucao > div { margin-top: 8px; line-height: 2; overflow-x: auto; }
+.xp-pill { display: inline-block; background: var(--pri); color: var(--pri-ink); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 14px; }
+.passo { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; }
+.passo .q-prompt { font-size: 17px; margin: 4px 0 12px; }
+.passo-nota { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.placar { font-size: 56px; font-weight: 900; color: var(--pri); }
+.placar small { font-size: 24px; color: var(--muted); }
+
+/* erros */
+.erro-q { margin-bottom: 6px; line-height: 1.8; }
+
+/* perfil */
+.perfil { display: flex; gap: 14px; align-items: center; }
+.avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--pri); color: var(--pri-ink); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+.kpi { text-align: center; padding: 12px 6px; }
+.kpi b { display: block; font-size: 22px; }
+.kpi span { font-size: 13px; color: var(--muted); }
+.relatorio-cta { display: flex !important; gap: 12px; align-items: center; margin-top: 12px; border: 2px solid var(--pri); }
+.relatorio-cta > span { font-size: 30px; }
+.relatorio-cta b, .relatorio-cta .muted { display: block; }
+.medalhas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.medalha { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; filter: grayscale(1); opacity: .45; }
+.medalha.tem { filter: none; opacity: 1; border-color: var(--pri); }
+.medalha span { font-size: 30px; display: block; }
+.medalha b { display: block; font-size: 14px; }
+.medalha small { color: var(--muted); font-size: 12px; }
+
+/* boas-vindas */
+.welcome { text-align: center; padding-top: 40px; }
+.welcome .logo { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 24px; background: var(--pri); color: var(--pri-ink); display: grid; place-items: center; font-size: 36px; font-weight: 900; }
+.welcome h1 { font-size: 30px; }
+.welcome .mascote { text-align: left; margin-top: 24px; }
+
+
+
+@media (max-width: 360px) {
+  .q-prompt { font-size: 17px; }
+  .grid3 .kpi b { font-size: 18px; }
+}

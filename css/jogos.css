@@ -1,0 +1,55 @@
+/* Jogos: Relâmpago, Memória e Importa a ordem? */
+/* jogos */
+.jogo { display: flex !important; align-items: center; gap: 14px; }
+.jogo b, .jogo span.muted, .jogo span.small { display: block; }
+.jogo > div { flex: 1; }
+.game-icon { font-size: 56px; }
+.game-icon.sm { font-size: 34px; width: 52px; height: 52px; display: grid; place-items: center; background: var(--pri-soft); border-radius: 14px; flex: none; }
+.timer { height: 10px; background: var(--pri-soft); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+.timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--bad), var(--pri)); }
+.relampago { text-align: center; padding: 24px 16px; }
+.rel-q { font-size: 34px; font-weight: 800; min-height: 70px; display: flex; align-items: center; justify-content: center; }
+.rel-ans { font-size: 32px; font-weight: 800; color: var(--pri); border-bottom: 3px solid var(--line); max-width: 200px; margin: 8px auto 0; min-height: 50px; }
+.rel-ans.flash { color: var(--ok); }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.keypad button {
+  font: inherit; font-size: 24px; font-weight: 700; padding: 14px 0; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.keypad button:active { background: var(--pri-soft); }
+.keypad .skip { font-size: 16px; }
+
+.memoria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.carta {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 14px; border: none; padding: 0; cursor: pointer;
+  background: transparent; perspective: 600px; font: inherit; color: var(--ink);
+}
+.carta > span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px;
+  backface-visibility: hidden; transition: transform .35s; font-weight: 800; font-size: 20px; padding: 4px;
+}
+.carta .verso { background: var(--pri); color: var(--pri-ink); font-size: 30px; }
+.carta .frente { background: var(--card); border: 2px solid var(--line); transform: rotateY(180deg); }
+.carta .frente.val { color: var(--pri); }
+.carta.virada .verso { transform: rotateY(-180deg); }
+.carta.virada .frente { transform: rotateY(0); }
+.carta.certa .frente { border-color: var(--ok); background: var(--ok-soft); }
+.carta.errada .frente { border-color: var(--bad); background: var(--bad-soft); }
+
+/* jogo Importa a ordem? */
+.ordem-legenda { display: flex; flex-direction: column; gap: 6px; align-items: center; margin: 8px 0 14px; }
+.ordem-legenda span { padding: 4px 12px; border-radius: 999px; font-size: 15px; }
+.ord-a { --c: #2f6fe0; }
+.ord-c { --c: #c2410c; }
+@media (prefers-color-scheme: dark) { .ord-a { --c: #7aa7ff; } .ord-c { --c: #ff9b5e; } }
+.ordem-legenda .ord-a, .ordem-legenda .ord-c { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ordem-card { min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.ordem-sit { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.4; }
+.ordem-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ordem-botoes .btn { flex-direction: column; min-height: 88px; font-size: 18px; border: 2px solid var(--c); color: var(--c); gap: 0; line-height: 1.2; }
+.ordem-botoes .btn small { font-weight: 500; font-size: 13px; opacity: .85; }
+.ordem-botoes .btn.certo { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ordem-botoes .btn.errado { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ordem-botoes .btn:disabled { opacity: 1; }

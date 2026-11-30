@@ -1,0 +1,121 @@
+// Teste no navegador (celular simulado): todas as telas, os 3 jogos, o relatório e o painel.
+// Rodar: npm run test:navegador   (FOTOS=pasta salva capturas de tela)
+const { servidor, abrir } = require('./ajudantes/navegador.cjs');
+
+(async () => {
+  const srv = await servidor();
+  const nav = await abrir();
+  const { erros, foto } = nav;
+  const p = await nav.celular();
+  const BASE = srv.url;
+
+  // Boas-vindas e início
+  await p.goto(BASE);
+  await p.fill('#nome', 'Teste');
+  await p.click('form button');
+  await p.waitForSelector('.hero');
+  await foto(p, '01-inicio');
+
+  // Migração: estado salvo antigo (sem os campos novos) continua abrindo
+  await p.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('conta-comigo-v1'));
+    delete s.tl; s.games = { relampago: { best: 2, plays: 1 } };
+    localStorage.setItem('conta-comigo-v1', JSON.stringify(s));
+  });
+  await p.reload();
+  await p.waitForSelector('.hero');
+
+  // Todas as lições de todas as trilhas
+  for (const [trilha, ids] of [['fatorial', ['f1', 'f2', 'f3', 'f4', 'f5', 'f6']], ['combinacoes', ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']]]) {
+    await p.goto(BASE + `#/trilha/${trilha}`);
+    await nav.semRolagemLateral(p, `trilha ${trilha}`);
+    for (const id of ids) {
+      await p.goto(BASE + `#/licao/${trilha}/${id}`);
+      await p.locator('#check .opt').first().click();
+      await p.click('#check .verificar');
+      await p.waitForSelector('#fim .btn');
+      await nav.semRolagemLateral(p, `lição ${id}`);
+    }
+  }
+  await foto(p, '02-licao');
+
+  // Uma sessão de cada nível em cada trilha
+  for (const trilha of ['fatorial', 'combinacoes']) {
+    for (const nivel of ['basico', 'intermediario', 'dificil']) {
+      await p.goto(BASE + `#/praticar/${trilha}/${nivel}`);
+      await nav.responderSessao(p, '10', async (i) => {
+        if (i === 0 && nivel === 'dificil') await foto(p, `03-feedback-${trilha}`);
+      });
+    }
+  }
+
+  // Caderno de erros e revisão
+  await p.goto(BASE + '#/erros');
+  await p.click('text=Revisar');
+  await p.waitForSelector('#q .q-prompt');
+
+  // Jogo: Fatorial Relâmpago (começa e responde uma tecla)
+  await p.goto(BASE + '#/jogo/relampago');
+  await p.click('#comecar');
+  await p.click('.keypad [data-k="1"]');
+  await foto(p, '04-relampago');
+
+  // Jogo: Memória (abre todos os pares por tentativa)
+  await p.goto(BASE + '#/jogo/memoria');
+  const cartas = () => p.locator('.carta');
+  const n = await cartas().count();
+  fora: for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (!(await cartas().count())) break fora;
+      if ((await cartas().nth(i).getAttribute('class')).includes('certa')) break;
+      if ((await cartas().nth(j).getAttribute('class')).includes('certa')) continue;
+      await cartas().nth(i).click();
+      await cartas().nth(j).click();
+      await p.waitForTimeout(950);
+      if (!(await cartas().count())) break fora;
+    }
+  }
+  await p.waitForSelector('text=Você conseguiu!', { timeout: 5000 });
+
+  // Jogo: Importa a ordem? (15 rodadas)
+  await p.goto(BASE + '#/jogo/ordem');
+  await p.click('#comecar');
+  for (let i = 0; i < 15; i++) {
+    await p.waitForSelector('.ordem-botoes button:not([disabled])');
+    await p.locator('.ordem-botoes button').nth(i % 2).click();
+    await p.waitForTimeout(150);
+    if (await p.locator('#seguir').count()) await p.click('#seguir');
+    else await p.waitForTimeout(600);
+  }
+  await p.waitForSelector('text=Fim de jogo!');
+
+  // Perfil e relatório
+  for (const rota of ['#/', '#/jogos', '#/perfil']) {
+    await p.goto(BASE + rota);
+    await nav.semRolagemLateral(p, rota);
+  }
+  await foto(p, '05-perfil');
+  await p.goto(BASE + '#/relatorio');
+  const href = await p.locator('a.whatsapp').getAttribute('href');
+  const link = decodeURIComponent(href.split('text=')[1]).match(/http\S+/)[0];
+  if (link.length > 6000) erros.push(`link do relatório muito longo: ${link.length} caracteres`);
+
+  // Painel do professor no computador e no celular
+  const pc = await nav.computador();
+  await pc.goto(link);
+  await pc.waitForSelector('.kpis');
+  if ((await pc.locator('h3.sub').count()) < 4) erros.push('painel sem as seções por trilha');
+  await foto(pc, '06-painel');
+  const cel = await nav.celular();
+  await cel.goto(link);
+  await cel.waitForSelector('.kpis');
+  await nav.semRolagemLateral(cel, 'painel no celular');
+
+  await nav.fechar();
+  srv.fechar();
+  if (erros.length) {
+    console.log('FALHOU navegador:\n- ' + erros.join('\n- '));
+    process.exit(1);
+  }
+  console.log(`OK navegador: telas, 3 jogos, relatório (${link.length} caracteres) e painel.`);
+})().catch((e) => { console.error('FALHOU navegador:', e.message); process.exit(1); });

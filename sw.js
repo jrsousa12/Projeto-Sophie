@@ -1,11 +1,17 @@
 // Service worker: guarda os arquivos para o app funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'conta-comigo-v2';
+const CACHE = 'conta-comigo-v3';
 const ARQUIVOS = [
   './', 'index.html', 'painel.html', 'manifest.json',
-  'css/style.css', 'css/painel.css',
+  'css/base.css', 'css/telas.css', 'css/jogos.css', 'css/painel.css',
   'js/app.js', 'js/painel.js', 'js/util.js', 'js/store.js', 'js/quiz.js',
-  'js/content/index.js', 'js/content/fatorial.js', 'js/content/combinacoes.js', 'js/content/sessao.js',
+  'js/telas/comum.js', 'js/telas/inicio.js', 'js/telas/trilha.js', 'js/telas/sessao.js',
+  'js/telas/jogos.js', 'js/telas/perfil.js',
+  'js/content/index.js', 'js/content/sessao.js',
+  'js/content/fatorial.js', 'js/content/fatorial/licoes.js', 'js/content/fatorial/exercicios-base.js',
+  'js/content/fatorial/exercicios-dificil.js', 'js/content/fatorial/jogos.js',
+  'js/content/combinacoes.js', 'js/content/combinacoes/licoes.js', 'js/content/combinacoes/situacoes.js',
+  'js/content/combinacoes/exercicios-base.js', 'js/content/combinacoes/exercicios-dificil.js',
   'js/games/relampago.js', 'js/games/memoria.js', 'js/games/ordem.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];

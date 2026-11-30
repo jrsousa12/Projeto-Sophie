@@ -24,7 +24,8 @@ O progresso da aluna fica salvo apenas no celular dela.
 
 ```bash
 npm start     # abre um servidor em http://localhost:8080
-npm test      # verifica milhares de questões geradas automaticamente
+npm test           # testes rápidos: conteúdo e estrutura
+npm run test:tudo  # todos, inclusive o teste no navegador
 ```
 
 ## Estrutura
@@ -32,10 +33,11 @@ npm test      # verifica milhares de questões geradas automaticamente
 ```
 index.html            app da aluna
 painel.html           painel do professor
-js/app.js             telas e navegação
+js/app.js             rotas e inicialização
+js/telas/             telas do app
 js/quiz.js            componente de questão
 js/store.js           progresso, XP, medalhas, relatório
-js/content/           trilhas, lições e geradores de exercícios
+js/content/           trilhas (uma pasta por trilha: lições, exercícios, jogos)
 js/games/             jogos
 sw.js, manifest.json  funcionamento offline e instalação
 ```

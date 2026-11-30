@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "test": "node tests/conteudo.test.js"
+    "test": "node tests/rodar.js",
+    "test:mudou": "node tests/rodar.js --mudou",
+    "test:tudo": "node tests/rodar.js --tudo",
+    "test:navegador": "node tests/navegador.test.cjs"
   }
 }

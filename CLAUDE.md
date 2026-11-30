@@ -10,8 +10,9 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 - **Stack**: app web estático (PWA) em HTML, CSS e JavaScript puro, com módulos ES. Não tem build, framework nem backend. Publicação prevista no GitHub Pages (o professor publica).
 - **Comandos úteis**:
   - Servidor local: `npm start` (http://localhost:8080)
-  - Testes: `npm test` gera e confere milhares de questões em menos de 1 segundo
-  - Telas: Playwright com `devices['Pixel 7']`; conferir o console sem erros, a ausência de rolagem horizontal e o painel aberto pelo link do relatório
+  - Testes rápidos: `npm test` (conteúdo das trilhas e estrutura, menos de 1 segundo)
+  - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
+  - Antes de publicar: `npm run test:tudo` (inclui o navegador, cerca de 1 minuto; `FOTOS=pasta` salva capturas)
   - Build e lint: não há
 - **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. Ícones PNG gerados a partir de `icons/icon.svg`.
 - **Próximas tarefas**: ver "Planejamento por fases" (Fase 3) e as decisões pendentes em `NOTAS.md`.
@@ -27,14 +28,15 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 ### Estrutura
 ```
 index.html / painel.html     app da aluna / painel do professor
-css/style.css, css/painel.css
-js/app.js                    rotas (hash) e telas
+css/base.css, telas.css, jogos.css, painel.css
+js/app.js                    rotas (hash) e inicialização
+js/telas/*.js                telas (comum.js tem toast, medalhas e trechos de HTML)
 js/quiz.js                   componente de questão (mc, num, steps)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
-js/content/                  trilhas: index.js, sessao.js, <trilha>.js (+ CLAUDE.md)
+js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
 js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
-tests/conteudo.test.js       valida os geradores (npm test)
+tests/                       um teste por assunto, ajudantes/, mapa.json e rodar.js
 sw.js, manifest.json, icons/
 ```
 
@@ -87,7 +89,7 @@ sw.js, manifest.json, icons/
 - **Limite**: nenhum arquivo de código acima de **300 linhas**; ideal abaixo de **200**.
 - **Ação corretiva**: ao ler um arquivo acima do limite, a primeira tarefa é **propor um plano de modularização** antes de qualquer outra edição.
 - **Arquivos de dados**: o critério é o tamanho, não as linhas. Nunca ler inteiro; localizar com `grep` e ler só o trecho. Hoje não há dados em linhas enormes; se surgirem, usar o motor de item único (seção 8).
-- **Acima do limite hoje** (aguardando decisão do dono, ver `NOTAS.md`): `js/content/fatorial.js` (494), `js/content/combinacoes.js` (471), `js/app.js` (428), `css/style.css` (320).
+- **Conferência automática**: `tests/estrutura.test.js` falha se algum arquivo de código passar de 300 linhas.
 - **Exceções toleradas**: nenhuma ainda.
 - **Novas funcionalidades**: já nascem em módulos pequenos, uma responsabilidade por arquivo.
 
@@ -122,7 +124,7 @@ sw.js, manifest.json, icons/
 
 ## 8. Motores e Automações
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Propor ao dono antes, registrar em "Comandos úteis" (seção 0) e manter pequeno (seção 1).
-- **Já existe**: validador de conteúdo (`npm test`), que gera e confere as questões com conferência independente.
+- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`: lista offline do `sw.js`, links, importações e limite de linhas); teste de navegador guardado (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`).
 - **Tipos que valem a pena**: comando único de build; validador/auditor; gerador de conteúdo; motor de teoria e de cálculo com uma ficha por área (`motor-teoria.md`); moldes e kit de peças; catálogo/índice; extrator de dados; motor de item único (`motor-questao.md`); correção em lote; gerados automáticos (nunca editar à mão); revisão em lote (capturas de muitas telas de uma vez); memória do projeto (`NOTAS.md`; acima de ~150 linhas, mover o que já foi feito para um histórico).
 - **Testes guardados**: todo teste criado numa tarefa vira arquivo permanente, um por assunto (ex.: `tests/<assunto>.test.js`). Antes de criar, procurar um teste existente e ampliá-lo.
 - **Testes seletivos**: um mapa "arquivo alterado → testes ligados"; suíte completa só no fim da tarefa ou antes de publicar.
