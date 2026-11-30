@@ -39,3 +39,5 @@ table.t th { color: var(--muted); font-weight: 600; font-size: 13px; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .cols { grid-template-columns: 1fr; }
 }
+.card h3.sub { font-size: 14px; margin: 14px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.card h2 + h3.sub { margin-top: 0; }

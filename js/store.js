@@ -14,9 +14,10 @@ const base = () => ({
   best: {},            // { fatorial: { basico: 8 } }
   skills: {},          // { 'f-calculo': [certas, total] }
   levels: {},          // { basico: [certas, total] }
+  tl: {},              // por trilha: { fatorial: { basico: [certas, total] } }
   errors: [],          // [{ q, dada, at, hits }]
   hadErrors: false,
-  games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 } },
+  games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 }, ordem: { best: 0, plays: 0 } },
   medals: {},
   run: 0,
   bestRun: 0,
@@ -26,7 +27,10 @@ const base = () => ({
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...base(), ...JSON.parse(raw) };
+    if (raw) {
+      const b = base(), salvo = JSON.parse(raw);
+      return { ...b, ...salvo, games: { ...b.games, ...(salvo.games || {}) } };
+    }
   } catch { /* sem armazenamento disponível */ }
   return base();
 }
@@ -80,7 +84,10 @@ export function registrarResposta(q, ok, dada) {
   d.a++;
   if (ok) d.c++;
   inc(S.skills, q.skill, ok);
-  if (q.level && NIVEIS[q.level]) inc(S.levels, q.level, ok);
+  if (q.level && NIVEIS[q.level]) {
+    inc(S.levels, q.level, ok);
+    if (q.trilha) inc((S.tl[q.trilha] = S.tl[q.trilha] || {}), q.level, ok);
+  }
   S.run = ok ? S.run + 1 : 0;
   S.bestRun = Math.max(S.bestRun, S.run);
 
@@ -136,25 +143,32 @@ export const MEDALHAS = [
   { id: 'fatorial-basico', icon: '🥉', nome: 'Básico no bolso', desc: '7+ acertos no Básico de Fatorial' },
   { id: 'fatorial-intermediario', icon: '🥈', nome: 'Subindo de nível', desc: '7+ acertos no Intermediário de Fatorial' },
   { id: 'fatorial-dificil', icon: '🥇', nome: 'Fatorial dominado', desc: '7+ acertos no Difícil de Fatorial' },
+  { id: 'combinacoes-leitora', icon: '📗', nome: 'Leitora de combinações', desc: 'Concluiu todas as lições de Combinações' },
+  { id: 'combinacoes-basico', icon: '🧩', nome: 'Primeiros grupos', desc: '7+ acertos no Básico de Combinações' },
+  { id: 'combinacoes-intermediario', icon: '🎯', nome: 'Comissão aprovada', desc: '7+ acertos no Intermediário de Combinações' },
+  { id: 'combinacoes-dificil', icon: '👑', nome: 'Mestra das combinações', desc: '7+ acertos no Difícil de Combinações' },
   { id: 'sequencia10', icon: '🔥', nome: 'Em chamas', desc: '10 acertos seguidos' },
   { id: 'relampago15', icon: '⚡', nome: 'Raio', desc: '15+ pontos no Fatorial Relâmpago' },
   { id: 'memoria', icon: '🧠', nome: 'Memória de elefante', desc: 'Jogo da Memória em até 12 jogadas' },
+  { id: 'ordem13', icon: '🔀', nome: 'Olho clínico', desc: '13+ acertos no Importa a ordem?' },
   { id: 'faxina', icon: '🧹', nome: 'Faxina', desc: 'Zerou o caderno de erros' },
   { id: 'streak3', icon: '📅', nome: 'Constância', desc: 'Estudou 3 dias seguidos' },
 ];
 
 const REGRAS = {
   'primeira-licao': () => Object.values(S.lessons).some((t) => Object.keys(t).length > 0),
-  'fatorial-leitora': () => TRILHAS[0].licoes.every((l) => S.lessons.fatorial?.[l.id]),
-  'fatorial-basico': () => (S.best.fatorial?.basico || 0) >= 7,
-  'fatorial-intermediario': () => (S.best.fatorial?.intermediario || 0) >= 7,
-  'fatorial-dificil': () => (S.best.fatorial?.dificil || 0) >= 7,
   sequencia10: () => S.bestRun >= 10,
   relampago15: () => S.games.relampago.best >= 15,
   memoria: () => S.games.memoria.best != null && S.games.memoria.best <= 12,
+  ordem13: () => S.games.ordem.best >= 13,
   faxina: () => S.hadErrors && S.errors.length === 0,
   streak3: () => S.streak.n >= 3,
 };
+// Medalhas por trilha: leitora (todas as lições) e 7+ em cada nível.
+for (const t of TRILHAS.filter((x) => x.ativa)) {
+  REGRAS[`${t.id}-leitora`] = () => t.licoes.every((l) => S.lessons[t.id]?.[l.id]);
+  for (const n of Object.keys(NIVEIS)) REGRAS[`${t.id}-${n}`] = () => (S.best[t.id]?.[n] || 0) >= 7;
+}
 
 // Concede medalhas novas e as devolve.
 export function verificarMedalhas() {
@@ -193,17 +207,20 @@ export function montarRelatorio() {
     b: S.best,
     sk: S.skills,
     lv: S.levels,
+    tl: S.tl,
     d: dias,
     g: {
       r: S.games.relampago.best, rp: S.games.relampago.plays,
       m: S.games.memoria.best, mp: S.games.memoria.plays,
+      o: S.games.ordem.best, op: S.games.ordem.plays,
     },
     md: Object.keys(S.medals),
     ne: S.errors.length,
     e: S.errors.slice(0, 8).map((e) => ({
       s: e.q.skill,
       l: e.q.level,
-      p: plain(e.q.prompt).slice(0, 140),
+      tr: e.q.trilha,
+      p: plain(e.q.prompt).slice(0, 240),
       a: e.q.answerText ?? (typeof e.q.answer === 'number' ? fmt(e.q.answer) : e.q.answer),
       g: e.dada.slice(0, 30),
       t: e.at,

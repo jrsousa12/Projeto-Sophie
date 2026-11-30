@@ -2,12 +2,13 @@
 
 App de matemática para o ensino médio (2ª série) focado em **fatorial**, **combinações simples** e **probabilidade**. Funciona no navegador do celular, pode ser instalado na tela inicial e funciona offline. Não precisa de servidor nem de cadastro.
 
-## O que já existe (Fase 1)
+## O que já existe (Fases 1 e 2)
 
 - **Trilha Fatorial** com 6 lições em texto. Cada lição tem exemplo resolvido, armadilha comum e teste rápido.
+- **Trilha Combinações simples** com 6 lições: princípio fundamental da contagem, se a ordem importa, arranjos, combinações, propriedades e problemas clássicos (apertos de mão, diagonais, comissões mistas e "pelo menos um").
 - **Exercícios em 3 níveis** (básico, intermediário e difícil), gerados com números sorteados, sempre com **resolução comentada**. Os tipos são: múltipla escolha, resposta numérica e passo a passo guiado.
-- **Jogos**: Fatorial Relâmpago (60 segundos) e Memória do Fatorial.
-- **Gamificação**: XP, níveis, sequência de dias, 10 medalhas e o mascote Pipoca 🐶.
+- **Jogos**: Fatorial Relâmpago (60 segundos), Memória do Fatorial e Importa a ordem? (arranjo ou combinação).
+- **Gamificação**: XP, níveis, sequência de dias, 15 medalhas e o mascote Pipoca 🐶.
 - **Caderno de erros**: toda questão errada vai para lá e só sai depois de 2 acertos na revisão.
 - **Painel do professor** (`painel.html`).
 
@@ -41,5 +42,4 @@ sw.js, manifest.json  funcionamento offline e instalação
 
 ## Próximas fases
 
-- **Fase 2**: trilha de Combinações simples e o jogo "Importa a ordem?".
 - **Fase 3**: trilha de Probabilidade, os jogos Monte o Espaço Amostral e Simulador de Sorte, e o Modo Chefão (simulado).

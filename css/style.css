@@ -111,7 +111,7 @@ a.card:active { transform: scale(.98); }
 }
 
 /* trilhas */
-.trilha { display: flex; align-items: center; gap: 14px; }
+.trilha { display: flex !important; align-items: center; gap: 14px; }
 .trilha-ic {
   width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
   background: var(--pri); color: var(--pri-ink); font-weight: 800; font-size: 20px;
@@ -302,3 +302,19 @@ a.card:active { transform: scale(.98); }
   .q-prompt { font-size: 17px; }
   .grid3 .kpi b { font-size: 18px; }
 }
+
+/* jogo Importa a ordem? */
+.ordem-legenda { display: flex; flex-direction: column; gap: 6px; align-items: center; margin: 8px 0 14px; }
+.ordem-legenda span { padding: 4px 12px; border-radius: 999px; font-size: 15px; }
+.ord-a { --c: #2f6fe0; }
+.ord-c { --c: #c2410c; }
+@media (prefers-color-scheme: dark) { .ord-a { --c: #7aa7ff; } .ord-c { --c: #ff9b5e; } }
+.ordem-legenda .ord-a, .ordem-legenda .ord-c { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ordem-card { min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.ordem-sit { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.4; }
+.ordem-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ordem-botoes .btn { flex-direction: column; min-height: 88px; font-size: 18px; border: 2px solid var(--c); color: var(--c); gap: 0; line-height: 1.2; }
+.ordem-botoes .btn small { font-weight: 500; font-size: 13px; opacity: .85; }
+.ordem-botoes .btn.certo { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ordem-botoes .btn.errado { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ordem-botoes .btn:disabled { opacity: 1; }

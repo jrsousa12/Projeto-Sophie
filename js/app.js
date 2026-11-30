@@ -5,6 +5,7 @@ import * as St from './store.js';
 import { montarQuestao } from './quiz.js';
 import { jogoRelampago } from './games/relampago.js';
 import { jogoMemoria } from './games/memoria.js';
+import { jogoOrdem } from './games/ordem.js';
 
 const S = St.S;
 const app = document.getElementById('app');
@@ -45,6 +46,7 @@ const rotas = [
   [/^#\/jogos$/, telaJogos],
   [/^#\/jogo\/relampago$/, () => jogoRelampago(ctx)],
   [/^#\/jogo\/memoria$/, () => jogoMemoria(ctx)],
+  [/^#\/jogo\/ordem$/, () => jogoOrdem(ctx)],
   [/^#\/erros$/, telaErros],
   [/^#\/revisar$/, telaRevisao],
   [/^#\/perfil$/, telaPerfil],
@@ -100,6 +102,7 @@ function frasePipoca() {
   const d = S.days[Object.keys(S.days).sort().pop()];
   if (S.errors.length >= 5) return `Você tem <b>${S.errors.length} questões</b> no caderno de erros. Que tal revisar?`;
   if (!S.lessons.fatorial) return 'Comece pela lição <b>“O que é fatorial?”</b>. É rapidinho!';
+  if (Object.keys(S.lessons.fatorial).length >= 6 && !S.lessons.combinacoes) return 'Fatorial lido! Bora para <b>Combinações simples</b>? 🧩';
   if (St.streakAtual() >= 2) return `<b>${St.streakAtual()} dias seguidos</b> estudando! Não deixa a sequência cair 🔥`;
   if (d && d.a >= 10) return 'Hoje o treino foi bom! Que tal uma partida de Relâmpago? ⚡';
   return 'Bora treinar um pouquinho hoje?';
@@ -173,7 +176,7 @@ function telaTrilha(tid) {
       ${Object.entries(NIVEIS).map(([k, n]) => {
         const b = S.best[tid]?.[k];
         return `<a class="card nivel-item nv-${k}" href="#/praticar/${tid}/${k}">
-          <div><b>${n.nome}</b><span class="muted">${n.desc}</span></div>
+          <div><b>${n.nome}</b><span class="muted">${t.niveis?.[k] ?? n.desc}</span></div>
           <span class="best">${b != null ? `${b >= 7 ? '🏅 ' : ''}${b}/10` : '—'}</span>
         </a>`;
       }).join('')}
@@ -202,7 +205,7 @@ function telaLicao(tid, lid) {
   montarQuestao(
     app.querySelector('#check'),
     l.check,
-    (ok, dada) => St.registrarResposta({ ...l.check, level: 'licao' }, ok, dada),
+    (ok, dada) => St.registrarResposta({ ...l.check, level: 'licao', trilha: tid }, ok, dada),
     () => {
       const xp = St.concluirLicao(tid, lid);
       checar();
@@ -293,7 +296,6 @@ function telaPratica(tid, nivel) {
 function telaJogos() {
   const g = S.games;
   const embreve = [
-    ['🔀', 'Importa a ordem?', 'Arranjo ou combinação? Decida rápido.'],
     ['🧺', 'Monte o Espaço Amostral', 'Encontre todos os resultados possíveis.'],
     ['🎲', 'Simulador de Sorte', 'Jogue dados mil vezes e veja a probabilidade aparecer.'],
   ];
@@ -307,6 +309,10 @@ function telaJogos() {
       <a class="card jogo" href="#/jogo/memoria">
         <span class="game-icon sm">🧠</span>
         <div><b>Memória do Fatorial</b><span class="muted">Junte cada expressão ao seu valor.</span><span class="small">Recorde: ${g.memoria.best != null ? g.memoria.best + ' jogadas' : '—'}</span></div>
+      </a>
+      <a class="card jogo" href="#/jogo/ordem">
+        <span class="game-icon sm">🔀</span>
+        <div><b>Importa a ordem?</b><span class="muted">Arranjo ou combinação? Decida em cada situação.</span><span class="small">Recorde: ${g.ordem.best}/15</span></div>
       </a>
       ${embreve.map(([i, n, d]) => `
         <div class="card jogo bloqueada">

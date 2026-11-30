@@ -57,8 +57,9 @@ function render(nome) {
     .sort((a, b) => a.p - b.p);
   const fracas = skills.filter((s) => s.t >= 3 && s.p < 60);
 
-  const fat = TRILHAS[0];
-  const lidas = new Set(r.ls?.fatorial || []);
+  const ativas = TRILHAS.filter((t) => t.ativa);
+  const nomeTrilha = (id) => TRILHAS.find((t) => t.id === id)?.titulo || '';
+  const totLicoes = (x) => Object.values(x.ls || {}).reduce((a, l) => a + l.length, 0);
 
   el.innerHTML = `
     <header class="p-top">
@@ -84,8 +85,12 @@ function render(nome) {
     <div class="cols">
       <section class="card">
         <h2>Acerto por nível</h2>
-        ${Object.entries(NIVEIS).map(([k, n]) => barRow(n.nome, ...(r.lv?.[k] || [0, 0]))).join('')}
-        <p class="small muted" style="margin-bottom:0">Melhor sessão (de 10): ${Object.entries(NIVEIS).map(([k, n]) => `${n.nome} ${r.b?.fatorial?.[k] ?? '—'}`).join(' · ')}</p>
+        ${r.tl
+          ? ativas.map((t) => `
+            <h3 class="sub">${t.titulo}</h3>
+            ${Object.entries(NIVEIS).map(([k, n]) => barRow(n.nome, ...(r.tl[t.id]?.[k] || [0, 0]))).join('')}
+            <p class="small muted">Melhor sessão (de 10): ${Object.entries(NIVEIS).map(([k, n]) => `${n.nome} ${r.b?.[t.id]?.[k] ?? '—'}`).join(' · ')}</p>`).join('')
+          : Object.entries(NIVEIS).map(([k, n]) => barRow(n.nome, ...(r.lv?.[k] || [0, 0]))).join('')}
       </section>
 
       <section class="card">
@@ -104,14 +109,19 @@ function render(nome) {
       </section>
 
       <section class="card">
-        <h2>Lições de Fatorial (${lidas.size}/${fat.licoes.length})</h2>
-        <ul class="chk">${fat.licoes.map((l) => `<li>${lidas.has(l.id) ? '✅' : '⬜'} ${l.titulo}</li>`).join('')}</ul>
+        <h2>Lições</h2>
+        ${ativas.map((t) => {
+          const lidas = new Set(r.ls?.[t.id] || []);
+          return `<h3 class="sub">${t.titulo} (${lidas.size}/${t.licoes.length})</h3>
+            <ul class="chk">${t.licoes.map((l) => `<li>${lidas.has(l.id) ? '✅' : '⬜'} ${l.titulo}</li>`).join('')}</ul>`;
+        }).join('')}
       </section>
 
       <section class="card">
         <h2>Jogos e medalhas</h2>
         <p style="margin-top:0">⚡ Relâmpago: recorde <b>${r.g?.r ?? 0}</b> pontos · ${r.g?.rp ?? 0} partidas<br>
         🧠 Memória: recorde <b>${r.g?.m ?? '—'}</b> jogadas · ${r.g?.mp ?? 0} partidas<br>
+        🔀 Importa a ordem?: recorde <b>${r.g?.o ?? 0}/15</b> · ${r.g?.op ?? 0} partidas<br>
         🔥 Maior sequência de acertos: <b>${r.br ?? 0}</b></p>
         <div class="medalhas-p">${MEDALHAS.filter((m) => r.md?.includes(m.id)).map((m) => `<span>${m.icon} ${m.nome}</span>`).join('') || '<span class="muted">Nenhuma ainda</span>'}</div>
       </section>
@@ -119,8 +129,8 @@ function render(nome) {
       <section class="card full">
         <h2>Erros recentes (${r.ne} no caderno de erros)</h2>
         ${r.e?.length
-          ? `<div class="scroll"><table class="t"><tr><th>Questão</th><th>Respondeu</th><th>Correta</th><th>Nível</th></tr>
-            ${r.e.map((e) => `<tr><td>${esc(e.p)}</td><td>${esc(e.g || '—')}</td><td><b>${esc(e.a)}</b></td><td>${esc(NIVEIS[e.l]?.nome || 'Lição')}</td></tr>`).join('')}
+          ? `<div class="scroll"><table class="t"><tr><th>Questão</th><th>Respondeu</th><th>Correta</th><th>Trilha</th></tr>
+            ${r.e.map((e) => `<tr><td>${esc(e.p)}</td><td>${esc(e.g || '—')}</td><td><b>${esc(e.a)}</b></td><td>${esc(nomeTrilha(e.tr))}<br><small class="muted">${esc(NIVEIS[e.l]?.nome || 'Lição')}</small></td></tr>`).join('')}
             </table></div>`
           : '<p class="muted">Nenhum erro pendente. 🎉</p>'}
       </section>
@@ -131,7 +141,7 @@ function render(nome) {
         <div class="scroll"><table class="t"><tr><th>Data</th><th>XP</th><th>Questões</th><th>Acerto</th><th>Lições</th></tr>
         ${[...lista].reverse().map((x) => {
           const tt = Object.values(x.lv || {}).reduce((a, [c, t]) => [a[0] + c, a[1] + t], [0, 0]);
-          return `<tr><td>${dataHora(x.t)}</td><td>${fmt(x.xp)}</td><td>${tt[1]}</td><td>${pct(tt[0], tt[1])}%</td><td>${(x.ls?.fatorial || []).length}</td></tr>`;
+          return `<tr><td>${dataHora(x.t)}</td><td>${fmt(x.xp)}</td><td>${tt[1]}</td><td>${pct(tt[0], tt[1])}%</td><td>${totLicoes(x)}</td></tr>`;
         }).join('')}
         </table></div>
       </section>` : ''}

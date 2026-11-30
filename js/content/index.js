@@ -1,5 +1,6 @@
 // Catálogo de trilhas, níveis e habilidades.
 import * as F from './fatorial.js';
+import * as Cb from './combinacoes.js';
 
 export const NIVEIS = {
   basico: { nome: 'Básico', xp: 10, desc: 'Para aquecer: definição e contas diretas.' },
@@ -16,14 +17,25 @@ export const TRILHAS = [
     ativa: true,
     licoes: F.LICOES,
     sessao: F.sessao,
+    niveis: {
+      basico: 'Definição, 0! e pegadinhas de contas.',
+      intermediario: 'Frações, letras e problemas de fila.',
+      dificil: 'Equações e filas com restrições.',
+    },
   },
   {
     id: 'combinacoes',
     titulo: 'Combinações simples',
     icone: 'C',
     desc: 'Princípio da contagem, arranjo × combinação e C(n, p).',
-    ativa: false,
-    licoes: [],
+    ativa: true,
+    licoes: Cb.LICOES,
+    sessao: Cb.sessao,
+    niveis: {
+      basico: 'Princípio da contagem, ordem importa? e C(n, p).',
+      intermediario: 'Pódios, comissões, apertos de mão e restrições.',
+      dificil: 'Comissões mistas, “pelo menos um”, diagonais e triângulos.',
+    },
   },
   {
     id: 'probabilidade',
@@ -35,7 +47,7 @@ export const TRILHAS = [
   },
 ];
 
-export const SKILLS = { ...F.SKILLS };
+export const SKILLS = { ...F.SKILLS, ...Cb.SKILLS };
 
 export const getTrilha = (id) => TRILHAS.find((t) => t.id === id);
 

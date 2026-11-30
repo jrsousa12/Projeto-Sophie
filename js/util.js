@@ -84,3 +84,10 @@ export function fromB64Url(str) {
 }
 
 export const pct = (ok, total) => (total ? Math.round((100 * ok) / total) : 0);
+
+// Combinação C(n, p) e arranjo A(n, p)
+export const arr = (n, p) => prod(n, n - p);
+export const comb = (n, p) => (p < 0 || p > n ? 0 : prod(n, n - p) / fact(p));
+
+// Notação C(n, p) em HTML
+export const C = (n, p) => `C(${n}, ${p})`;
