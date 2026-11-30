@@ -1,10 +1,16 @@
 // App do aluno: rotas e inicialização. As telas ficam em js/telas/.
-import { St, S, app, toast, checar } from './telas/comum.js';
+import { St, S, app, toast, checar, lerGuarda, definirGuarda } from './telas/comum.js';
+import { perguntar } from './telas/janela.js';
 import { telaBoasVindas, telaInicio } from './telas/inicio.js';
 import { telaTrilha, telaLicao } from './telas/trilha.js';
 import { telaPratica, telaErros, telaRevisao } from './telas/sessao.js';
 import { telaJogos } from './telas/jogos.js';
 import { telaPerfil, telaRelatorio } from './telas/perfil.js';
+import { telaCopia } from './telas/copia.js';
+import { telaAjustes } from './telas/ajustes.js';
+import { telaTreino } from './telas/treino.js';
+import { aplicarAjustes } from './ajustes.js';
+import { registrarServiceWorker } from './atualizar.js';
 import { jogoRelampago } from './games/relampago.js';
 import { jogoMemoria } from './games/memoria.js';
 import { jogoOrdem } from './games/ordem.js';
@@ -27,9 +33,21 @@ const rotas = [
   [/^#\/revisar$/, telaRevisao],
   [/^#\/perfil$/, telaPerfil],
   [/^#\/relatorio$/, telaRelatorio],
+  [/^#\/copia$/, telaCopia],
+  [/^#\/ajustes$/, telaAjustes],
+  [/^#\/treino$/, telaTreino],
 ];
 
-function router() {
+let anterior = location.hash || '#/';
+
+async function router() {
+  const g = lerGuarda()?.();
+  if (g) {
+    const sair = await perguntar(g, 'Sair', 'Continuar aqui');
+    if (!sair) return history.pushState(null, '', anterior);
+  }
+  definirGuarda(null);
+  anterior = location.hash || '#/';
   if (cleanup) { cleanup(); cleanup = null; }
   if (!S.name) { nav.hidden = true; return telaBoasVindas(router); }
   nav.hidden = false;
@@ -39,7 +57,7 @@ function router() {
     if (m) {
       fn(...m.slice(1));
       window.scrollTo(0, 0);
-      const aba = h.startsWith('#/jogo') ? 'jogos' : h.startsWith('#/erros') || h.startsWith('#/revisar') ? 'erros' : h.startsWith('#/perfil') || h.startsWith('#/relatorio') ? 'perfil' : 'inicio';
+      const aba = h.startsWith('#/jogo') ? 'jogos' : h.startsWith('#/erros') || h.startsWith('#/revisar') ? 'erros' : /^#\/(perfil|relatorio|copia|ajustes)/.test(h) ? 'perfil' : 'inicio';
       nav.querySelectorAll('a').forEach((a) => a.classList.toggle('ativo', a.dataset.aba === aba));
       return;
     }
@@ -56,9 +74,8 @@ setInterval(() => {
   if (S.name && document.visibilityState === 'visible' && Date.now() - ultimaInteracao < 120000) St.addMinuto();
 }, 60000);
 
+aplicarAjustes();
 window.addEventListener('hashchange', router);
 router();
 
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+registrarServiceWorker();

@@ -43,7 +43,9 @@
 .ordem-legenda span { padding: 4px 12px; border-radius: 999px; font-size: 15px; }
 .ord-a { --c: #2f6fe0; }
 .ord-c { --c: #c2410c; }
-@media (prefers-color-scheme: dark) { .ord-a { --c: #7aa7ff; } .ord-c { --c: #ff9b5e; } }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .ord-a { --c: #7aa7ff; } :root:not([data-tema="claro"]) .ord-c { --c: #ff9b5e; } }
+:root[data-tema="escuro"] .ord-a { --c: #7aa7ff; }
+:root[data-tema="escuro"] .ord-c { --c: #ff9b5e; }
 .ordem-legenda .ord-a, .ordem-legenda .ord-c { color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
 .ordem-card { min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; }
 .ordem-sit { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.4; }

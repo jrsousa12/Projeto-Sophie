@@ -1,0 +1,84 @@
+/* Extras: tema escolhido à mão, tamanho da letra, janela do Pipoca, aviso de versão,
+   cartões (continuar, instalar), menu do perfil, ajustes, cópia de segurança e treino. */
+
+/* tema escuro escolhido em Ajustes (o automático fica em base.css) */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #13111b;
+  --card: #1e1b2a;
+  --ink: #eeeaff;
+  --muted: #a39dbb;
+  --pri: #9a84ff;
+  --pri-ink: #13111b;
+  --pri-soft: #2b2545;
+  --ok: #3cc98f;
+  --ok-soft: #163829;
+  --bad: #ff6f7a;
+  --bad-soft: #3f1f28;
+  --warn-soft: #3a2f14;
+  --warn: #f2c25a;
+  --line: #322d45;
+  --shadow: none;
+  --b: #3cc98f; --i: #f2b54a; --d: #ff6f7a;
+}
+:root[data-tema="claro"] { color-scheme: light; }
+
+/* tamanho da letra (só o conteúdo; a barra de baixo fica igual) */
+:root[data-letra="grande"] #app { zoom: 1.12; }
+:root[data-letra="maior"] #app { zoom: 1.25; }
+
+/* janela de pergunta */
+.janela-fundo {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px;
+  background: rgba(10, 6, 25, .55); animation: aparece .15s ease-out;
+}
+.janela { max-width: 380px; width: 100%; margin: 0; text-align: center; }
+.janela-dog { font-size: 44px; line-height: 1; }
+.janela p { margin: 10px 0 4px; }
+.janela .row .btn { flex: 1; }
+@keyframes aparece { from { opacity: 0; } }
+
+/* aviso de versão nova */
+.aviso-versao {
+  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 40;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px;
+  width: max-content; max-width: calc(100% - 32px);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: 0 6px 24px rgba(40, 20, 90, .22); font-weight: 700;
+}
+
+/* cartões do início */
+.continuar, .cartao-instalar { display: flex !important; align-items: center; gap: 14px; }
+.continuar { border: 2px solid var(--pri); }
+.cartao-instalar { position: relative; flex-wrap: wrap; }
+.cartao-instalar[hidden] { display: none !important; }
+.cartao-instalar .trilha-txt { min-width: 160px; }
+.cartao-instalar .fechar {
+  position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted);
+  font-size: 16px; cursor: pointer; padding: 4px;
+}
+.atalho.largo { grid-column: 1 / -1; flex-direction: row !important; align-items: center; gap: 10px !important; flex-wrap: wrap; }
+.atalho.largo small { flex-basis: 100%; }
+
+/* menu do perfil */
+.menu-item {
+  display: grid !important; grid-template-columns: 36px 1fr; column-gap: 10px; align-items: center;
+  width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.menu-item[hidden] { display: none !important; }
+.menu-item span { font-size: 24px; grid-row: span 2; }
+
+/* ajustes */
+.escolhas { display: flex; gap: 8px; flex-wrap: wrap; }
+.escolhas .btn { flex: 1; min-width: 90px; }
+.ajuste-chave { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.ajuste-chave b, .ajuste-chave span { display: block; }
+.ajuste-chave input { width: 24px; height: 24px; accent-color: var(--pri); flex: none; }
+
+/* cópia de segurança */
+.codigo {
+  width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; word-break: break-all;
+  padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  resize: vertical;
+}
+label.btn { cursor: pointer; }

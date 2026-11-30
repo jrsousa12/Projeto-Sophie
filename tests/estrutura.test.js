@@ -18,7 +18,7 @@ const app = [...todos('js'), ...todos('css'), ...todos('icons')].filter((f) => /
 for (const f of app) assert.ok(lista.includes(f), `falta no sw.js (modo offline): ${f}`);
 
 // 2) Arquivos citados no HTML existem.
-for (const h of ['index.html', 'painel.html']) {
+for (const h of ['index.html', 'painel.html', 'imprimir.html']) {
   for (const [, f] of ler(h).matchAll(/(?:href|src)="([^"#:]+)"/g)) assert.ok(existsSync(join(raiz, f)), `${h} aponta para ${f}, que não existe`);
 }
 

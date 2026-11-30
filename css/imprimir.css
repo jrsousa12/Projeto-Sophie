@@ -1,0 +1,36 @@
+/* Página de lista/prova para imprimir. Na tela, a folha aparece como papel. */
+#opcoes fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+#opcoes legend { font-weight: 700; margin-bottom: 4px; }
+#opcoes fieldset label { display: inline-flex; align-items: center; gap: 6px; margin: 0 14px 6px 0; }
+.campo { display: block; font-weight: 700; margin-bottom: 12px; }
+.campo input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.aviso { color: var(--bad); font-weight: 700; }
+
+.pagina {
+  background: #fff; color: #111; padding: 28px 30px; margin: 16px 0; border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .15); font-size: 15px;
+}
+.pagina h1 { font-size: 20px; margin: 4px 0; }
+.pagina .sub { color: #555; margin: 0 0 14px; font-size: 13px; }
+.cabecalho { display: grid; grid-template-columns: 2fr 1fr; gap: 10px 18px; border: 1px solid #999; padding: 10px 12px; margin-bottom: 14px; font-size: 14px; }
+.questoes { padding-left: 22px; }
+.q-imp { margin-bottom: 18px; break-inside: avoid; }
+.q-imp .nv { float: right; font-size: 11px; color: #666; border: 1px solid #bbb; border-radius: 999px; padding: 0 8px; }
+.enunc { margin-bottom: 6px; }
+.alts { margin: 4px 0; padding-left: 22px; }
+.alts li { margin: 2px 0; }
+.linha { margin-top: 10px; color: #333; }
+.passo-imp { margin: 8px 0 0 10px; }
+.gabarito ol { padding-left: 22px; }
+.gabarito li { margin-bottom: 6px; }
+.sol { font-size: 13px; color: #333; margin-top: 2px; }
+.pagina .frac > span:first-child { border-color: #111; }
+
+@media print {
+  @page { margin: 15mm; }
+  body { background: #fff; }
+  .nao-imprime { display: none !important; }
+  .container { max-width: none; padding: 0; }
+  .pagina { box-shadow: none; padding: 0; margin: 0; border-radius: 0; }
+  .gabarito { break-before: page; }
+}

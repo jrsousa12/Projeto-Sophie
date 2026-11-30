@@ -13,6 +13,7 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - 30/11/2026: o dono pediu mais 3 motores (feitos): molde de trilha nova (`npm run nova-trilha`), conferência dos ícones no `npm run preparar` e trava dos arquivos gerados.
 - 30/11/2026: motor de item único e trava de leitura não se aplicam (não há dados em linhas enormes).
 - 30/11/2026: Fase 3 em 3 etapas (A: trilha; B: jogos; C: Modo Chefão), parando para o dono conferir entre elas. Etapa A feita.
+- 30/11/2026: o dono pediu trazer dos outros projetos (feito): cópia de segurança, sair com confirmação, continuar de onde parou, aviso de versão nova, botão Instalar, treino inteligente, ajustes e lista/prova para imprimir. Ficaram de fora: vários alunos no mesmo aparelho, arquivo cifrado e editor de questões (exercícios são sorteados por funções).
 - 30/11/2026: respostas em fração aceitam equivalentes, decimal arredondado (mín. 2 casas) e porcentagem (mín. 1 casa): 1/3 aceita 0,33 e 33,3%.
 
 ## Para revisar com o dono

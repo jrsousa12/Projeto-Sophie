@@ -2,15 +2,25 @@
 import { esc, pct } from '../util.js';
 import { getTrilha, NIVEIS } from '../content/index.js';
 import { montarQuestao } from '../quiz.js';
-import { St, S, app, checar, pipoca, topbar, barra } from './comum.js';
+import { St, S, app, checar, pipoca, topbar, barra, definirGuarda } from './comum.js';
+import { salvarRodada, lerRodada, limparRodada } from '../ondeparou.js';
+import { avisar } from '../sons.js';
 
 
-function rodarSessao({ titulo, qs, voltar, aoFim, refazer }) {
+const MSG_SAIR = 'Sair do exercício? Pode ficar tranquila: <b>eu guardo onde você parou</b> e dá para continuar depois. 🐾';
+
+// Rodada de exercícios. `id` identifica a rodada para continuar de onde parou.
+export function rodarSessao({ id, titulo, qs, voltar, aoFim, refazer, inicio }) {
   let i = 0, acertos = 0, xpTotal = 0;
+  if (inicio) ({ i, acertos, xpTotal } = inicio);
+  const guardar = (pos) =>
+    salvarRodada({ id, rota: location.hash, titulo, voltar, qs, i: pos, acertos, xpTotal });
 
   function mostrar() {
     if (i >= qs.length) return fim();
     const q = qs[i];
+    guardar(i);
+    definirGuarda(() => (i > 0 ? MSG_SAIR : null));
     app.innerHTML = `
       ${topbar(titulo, voltar)}
       <div class="sessao-top"><span>Questão ${i + 1} de ${qs.length}</span><span>✓ ${acertos}</span></div>
@@ -27,6 +37,9 @@ function rodarSessao({ titulo, qs, voltar, aoFim, refazer }) {
         if (ok) acertos++;
         const xp = St.registrarResposta(q, ok, dada);
         xpTotal += xp;
+        avisar(ok);
+        guardar(i + 1);
+        definirGuarda(() => (i + 1 < qs.length ? MSG_SAIR : null));
         return xp;
       },
       () => {
@@ -40,6 +53,8 @@ function rodarSessao({ titulo, qs, voltar, aoFim, refazer }) {
   }
 
   function fim() {
+    limparRodada();
+    definirGuarda(null);
     aoFim?.(acertos);
     checar();
     const p = pct(acertos, qs.length);
@@ -55,22 +70,41 @@ function rodarSessao({ titulo, qs, voltar, aoFim, refazer }) {
         <button class="btn primary" id="denovo">Treinar de novo</button>
         <a class="btn" href="${voltar}">Voltar</a>
       </div>`;
-    app.querySelector('#denovo').onclick = refazer;
+    app.querySelector('#denovo').onclick = () => refazer(true);
   }
 
   mostrar();
 }
 
-export function telaPratica(tid, nivel) {
+// Se há uma rodada guardada com este id, pergunta se quer continuar.
+// Devolve true quando a tela de escolha foi mostrada.
+export function oferecerContinuar(id, opcoes, nova) {
+  const r = lerRodada();
+  if (!r || r.id !== id) return false;
+  app.innerHTML = `
+    ${topbar(r.titulo, opcoes.voltar)}
+    ${pipoca(`Você parou na <b>questão ${r.i + 1} de ${r.qs.length}</b> (${r.acertos} ${r.acertos === 1 ? 'acerto' : 'acertos'} até agora). Quer continuar de onde parou?`)}
+    <div class="lista">
+      <button class="btn primary big" id="continuar">▶️ Continuar</button>
+      <button class="btn big" id="nova">Começar uma nova</button>
+    </div>`;
+  app.querySelector('#continuar').onclick = () => rodarSessao({ ...opcoes, id, qs: r.qs, inicio: r });
+  app.querySelector('#nova').onclick = () => { limparRodada(); nova(); };
+  return true;
+}
+
+export function telaPratica(tid, nivel, novo) {
   const t = getTrilha(tid);
   if (!t?.ativa || !NIVEIS[nivel]) return (location.hash = '#/');
-  rodarSessao({
+  const opcoes = {
     titulo: `${t.titulo} · ${NIVEIS[nivel].nome}`,
-    qs: t.sessao(nivel, 10),
     voltar: `#/trilha/${tid}`,
     aoFim: (a) => St.registrarMelhor(tid, nivel, a),
-    refazer: () => telaPratica(tid, nivel),
-  });
+    refazer: () => telaPratica(tid, nivel, true),
+  };
+  const id = `pratica/${tid}/${nivel}`;
+  const comecar = () => rodarSessao({ ...opcoes, id, qs: t.sessao(nivel, 10) });
+  if (novo || !oferecerContinuar(id, opcoes, comecar)) comecar();
 }
 
 export function telaErros() {
@@ -90,8 +124,12 @@ export function telaErros() {
     </div>`;
 }
 
-export function telaRevisao() {
-  if (!S.errors.length) return (location.hash = '#/erros');
-  const qs = S.errors.slice(0, 10).map((e) => ({ ...e.q, review: true }));
-  rodarSessao({ titulo: 'Revisão', qs, voltar: '#/erros', refazer: () => telaRevisao() });
+export function telaRevisao(novo) {
+  const opcoes = { titulo: 'Revisão', voltar: '#/erros', refazer: () => telaRevisao(true) };
+  const comecar = () => {
+    if (!S.errors.length) return (location.hash = '#/erros');
+    const qs = S.errors.slice(0, 10).map((e) => ({ ...e.q, review: true }));
+    rodarSessao({ ...opcoes, id: 'revisao', qs });
+  };
+  if (novo || !oferecerContinuar('revisao', opcoes, comecar)) comecar();
 }

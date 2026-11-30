@@ -12,7 +12,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Servidor local: `npm start` (http://localhost:8080)
   - Testes rápidos: `npm test` (conteúdo das trilhas e estrutura, menos de 1 segundo)
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
-  - Antes de publicar: `npm run preparar` (comando único: lista offline, catálogo, motor de teoria e todos os testes, inclusive o navegador; cerca de 1 minuto). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
+  - Antes de publicar: `npm run preparar` (comando único: lista offline, catálogo, motor de teoria e todos os testes, inclusive os 2 de navegador; cerca de 2 minutos). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
   - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG a partir do SVG; `npm run preparar` avisa se o SVG mudou)
   - Trilha nova: `npm run nova-trilha -- <id> "Título"` (cria os arquivos a partir de `ferramentas/moldes/trilha/`, com exemplos `[MODELO]`, o teste e a entrada no mapa)
@@ -24,20 +24,26 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 
 ### Arquitetura
 - Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro".
-- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
+- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
 - **Painel sem servidor**: a aluna envia pelo WhatsApp o link `painel.html#r=<relatório em base64url>`. O painel guarda o histórico no `localStorage` do professor (chave `conta-comigo-painel-v1`) e aceita vários alunos.
 - **Exercícios gerados por funções**, com números sorteados, para evitar que a aluna decore respostas.
 
 ### Estrutura
 ```
 index.html / painel.html     app da aluna / painel do professor
-css/base.css, telas.css, jogos.css, painel.css
+imprimir.html                lista ou prova para imprimir, com gabarito (link no painel)
+css/base.css, telas.css, jogos.css, extras.css, painel.css, imprimir.css
 js/app.js                    rotas (hash) e inicialização
-js/telas/*.js                telas (comum.js tem toast, medalhas e trechos de HTML)
+js/telas/*.js                telas (comum.js: toast, medalhas, trechos de HTML e guarda de saída; janela.js: perguntar())
 js/quiz.js                   componente de questão (mc, num, frac, steps)
 js/fracao.js                 respostas em fração (equivalentes, decimal e %)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
+js/backup.js, ondeparou.js   cópia de segurança (código CC…) / rodada em andamento
+js/treino.js                 escolha do treino inteligente (função pura, testada no Node)
+js/ajustes.js, sons.js       letra, tema, sons e vibração (preferências do aparelho)
+js/instalar.js, atualizar.js botão Instalar / service worker e aviso de versão nova
+js/imprimir.js               folha para imprimir
 js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
 js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
 tests/                       um teste por assunto, ajudantes/, mapa.json e rodar.js
@@ -55,6 +61,9 @@ sw.js, manifest.json, icons/
   - **difícil:** equações (uma delas em passos guiados), simplificações grandes, filas com restrição.
 - **Jogos:** Fatorial Relâmpago (60 segundos, teclado próprio) e Memória do Fatorial (6 pares).
 - **Gamificação:** XP, sequência de dias, medalhas, caderno de erros, painel do professor e PWA.
+
+### ✅ Recursos gerais (trazidos dos outros projetos do dono)
+- Cópia de segurança por código; sair do exercício com confirmação; continuar de onde parou; aviso de versão nova; botão Instalar; treino inteligente; ajustes (letra, tema, sons, vibração); lista/prova para imprimir com gabarito.
 
 ### ✅ Fase 2 — Combinações simples (concluída)
 - **Lições:** princípio fundamental da contagem; a ordem importa?; arranjos; combinações; propriedades; problemas clássicos.

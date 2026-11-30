@@ -56,20 +56,25 @@ async function abrir() {
     if (w > 0) erros.push(`rolagem horizontal em ${rota}: ${w}px`);
   }
 
-  // Responde todas as questões da sessão aberta (passo a passo incluído) com respostas fixas.
-  async function responderSessao(p, resposta = '10', aoResponder) {
-    for (let i = 0; i < 10; i++) {
-      await p.waitForSelector('#q .q-prompt');
-      for (let passo = 0; passo < 4; passo++) {
-        const v = p.locator('#q .verificar');
-        if (!(await v.count())) break;
-        const campo = p.locator('#q .num-input:not([disabled])');
-        if (await campo.count()) await campo.fill(resposta);
-        else await p.locator('#q .opt:not([disabled])').first().click();
-        await v.first().click();
-        await p.waitForTimeout(420);
-      }
-      await p.waitForSelector('#next button');
+  // Responde a questão aberta (passo a passo incluído) com uma resposta fixa.
+  async function responderUma(p, resposta = '10') {
+    await p.waitForSelector('#q .q-prompt');
+    for (let passo = 0; passo < 4; passo++) {
+      const v = p.locator('#q .verificar');
+      if (!(await v.count())) break;
+      const campo = p.locator('#q .num-input:not([disabled])');
+      if (await campo.count()) await campo.fill(resposta);
+      else await p.locator('#q .opt:not([disabled])').first().click();
+      await v.first().click();
+      await p.waitForTimeout(420);
+    }
+    await p.waitForSelector('#next button');
+  }
+
+  // Responde as `n` questões que faltam na sessão aberta e espera o resultado.
+  async function responderSessao(p, resposta = '10', aoResponder, n = 10) {
+    for (let i = 0; i < n; i++) {
+      await responderUma(p, resposta);
       if (aoResponder) await aoResponder(i);
       await p.click('#next button');
     }
@@ -78,7 +83,7 @@ async function abrir() {
 
   async function fechar() { await navegador.close(); }
 
-  return { celular, computador, foto, semRolagemLateral, responderSessao, erros, fechar };
+  return { celular, computador, foto, semRolagemLateral, responderUma, responderSessao, erros, fechar };
 }
 
 module.exports = { servidor, abrir };

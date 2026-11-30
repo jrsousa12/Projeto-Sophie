@@ -1,6 +1,8 @@
 // Perfil, medalhas e envio do relatório ao professor.
 import { esc, fmt, pct, toB64Url } from '../util.js';
 import { St, S, app, toast, pipoca, topbar } from './comum.js';
+import { perguntar } from './janela.js';
+import { podeInstalar, instalar } from '../instalar.js';
 
 
 export function telaPerfil() {
@@ -28,16 +30,23 @@ export function telaPerfil() {
         </div>`).join('')}
     </div>
     <h2 class="sec">Configurações</h2>
+    <div class="lista">
+      <a class="card menu-item" href="#/ajustes"><span>⚙️</span><b>Ajustes</b><small class="muted">Letra, tema, sons e vibração</small></a>
+      <a class="card menu-item" href="#/copia"><span>💾</span><b>Cópia de segurança</b><small class="muted">Guardar ou trazer o progresso de outro celular</small></a>
+      <button class="card menu-item" id="instalar" ${podeInstalar() ? '' : 'hidden'} data-instalar><span>📲</span><b>Instalar app</b><small class="muted">Abrir direto da tela do celular</small></button>
+    </div>
     <div class="row">
       <button class="btn" id="renomear">Mudar nome</button>
       <button class="btn danger" id="zerar">Apagar progresso</button>
     </div>`;
+  app.querySelector('#instalar').onclick = instalar;
   app.querySelector('#renomear').onclick = () => {
     const n = prompt('Como você quer ser chamada?', S.name);
     if (n && n.trim()) { S.name = n.trim().slice(0, 30); St.save(); telaPerfil(); }
   };
-  app.querySelector('#zerar').onclick = () => {
-    if (confirm('Tem certeza? Todo o progresso, XP e medalhas serão apagados.')) { St.reset(); telaPerfil(); }
+  app.querySelector('#zerar').onclick = async () => {
+    const ok = await perguntar('Tem certeza? <b>Todo o progresso, XP e medalhas</b> serão apagados. Se quiser, faça antes uma cópia de segurança.', 'Apagar', 'Cancelar');
+    if (ok) { St.reset(); telaPerfil(); }
   };
 }
 

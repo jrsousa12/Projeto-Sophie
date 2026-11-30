@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const raiz = new URL('..', import.meta.url).pathname;
-const FIXOS = ['./', 'index.html', 'painel.html', 'manifest.json'];
+const FIXOS = ['./', 'index.html', 'painel.html', 'imprimir.html', 'manifest.json'];
 const PASTAS = ['css', 'js', 'icons'];
 const EXTENSOES = /\.(js|css|png|svg)$/;
 

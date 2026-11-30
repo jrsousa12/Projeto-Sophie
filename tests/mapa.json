@@ -5,6 +5,7 @@
     "combinacoes.test.js",
     "probabilidade.test.js",
     "fracao.test.js",
+    "recursos.test.js",
     "teoria.test.js",
     "estrutura.test.js",
     "ferramentas.test.js"
@@ -17,7 +18,8 @@
     ],
     "js/quiz.js": [
       "fracao.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
     ],
     "js/content/probabilidade": [
       "probabilidade.test.js",
@@ -45,13 +47,17 @@
       "probabilidade.test.js",
       "teoria.test.js",
       "ferramentas.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs",
+      "recursos.test.js"
     ],
     "js/util.js": [
       "fatorial.test.js",
       "combinacoes.test.js",
       "probabilidade.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs",
+      "recursos.test.js"
     ],
     "tests/ajudantes/questoes.js": [
       "fatorial.test.js",
@@ -59,16 +65,19 @@
       "probabilidade.test.js"
     ],
     "tests/ajudantes/navegador.cjs": [
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
     ],
     "tests/": [],
     "js/": [
       "estrutura.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
     ],
     "css/": [
       "estrutura.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
     ],
     "sw.js": [
       "estrutura.test.js",
@@ -76,7 +85,8 @@
     ],
     "index.html": [
       "estrutura.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
     ],
     "painel.html": [
       "estrutura.test.js",
@@ -84,7 +94,9 @@
     ],
     "js/store.js": [
       "ferramentas.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs",
+      "recursos.test.js"
     ],
     "js/games/": [
       "ferramentas.test.js",
@@ -106,6 +118,43 @@
     "icons/": [
       "estrutura.test.js",
       "ferramentas.test.js"
+    ],
+    "js/backup.js": [
+      "recursos.test.js",
+      "recursos-navegador.test.cjs"
+    ],
+    "js/treino.js": [
+      "recursos.test.js",
+      "recursos-navegador.test.cjs"
+    ],
+    "js/telas/": [
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
+    ],
+    "js/ondeparou.js": [
+      "recursos-navegador.test.cjs"
+    ],
+    "js/ajustes.js": [
+      "recursos-navegador.test.cjs"
+    ],
+    "js/sons.js": [
+      "recursos-navegador.test.cjs"
+    ],
+    "js/instalar.js": [
+      "recursos-navegador.test.cjs"
+    ],
+    "js/atualizar.js": [
+      "recursos-navegador.test.cjs"
+    ],
+    "js/imprimir.js": [
+      "recursos-navegador.test.cjs"
+    ],
+    "imprimir.html": [
+      "estrutura.test.js",
+      "recursos-navegador.test.cjs"
+    ],
+    "css/imprimir.css": [
+      "recursos-navegador.test.cjs"
     ]
   }
 }

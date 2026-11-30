@@ -1,16 +1,16 @@
 // Roda os testes e mostra só o resumo.
 //   node tests/rodar.js          → testes rápidos (conteúdo e estrutura)
 //   node tests/rodar.js --mudou  → só os testes ligados aos arquivos alterados (git), pelo tests/mapa.json
-//   node tests/rodar.js --tudo   → todos, inclusive o do navegador (antes de publicar)
+//   node tests/rodar.js --tudo   → todos, inclusive os do navegador (*.test.cjs; antes de publicar)
 import { execSync, spawnSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const pasta = new URL('.', import.meta.url).pathname;
 const { rapidos, mapa } = JSON.parse(readFileSync(pasta + 'mapa.json', 'utf8'));
 const modo = process.argv[2] || '';
 
 let testes;
-if (modo === '--tudo') testes = [...rapidos, 'navegador.test.cjs'];
+if (modo === '--tudo') testes = [...rapidos, ...readdirSync(pasta).filter((f) => f.endsWith('.test.cjs')).sort()];
 else if (modo === '--mudou') {
   const git = (c) => execSync(c, { cwd: pasta + '..', encoding: 'utf8' }).split('\n').filter(Boolean);
   const mudados = [...new Set([...git('git diff --name-only HEAD'), ...git('git ls-files --others --exclude-standard')])];

@@ -24,3 +24,9 @@ export const topbar = (titulo, voltar) =>
   `<header class="topbar">${voltar ? `<a href="${voltar}" class="voltar" aria-label="Voltar">←</a>` : ''}<h1>${titulo}</h1></header>`;
 
 export const barra = (p) => `<div class="progress"><div style="width:${p}%"></div></div>`;
+
+// Guarda de saída: a tela atual pode pedir confirmação antes de sair.
+// fn() devolve o texto da pergunta, ou null quando pode sair sem perguntar.
+let guarda = null;
+export const definirGuarda = (fn) => (guarda = fn);
+export const lerGuarda = () => guarda;

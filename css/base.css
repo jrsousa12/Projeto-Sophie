@@ -19,7 +19,7 @@
   --b: #17905f; --i: #c27c0e; --d: #cf3f4b;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
     --bg: #13111b;
     --card: #1e1b2a;
     --ink: #eeeaff;

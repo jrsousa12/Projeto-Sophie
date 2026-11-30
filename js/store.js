@@ -16,6 +16,7 @@ const base = () => ({
   levels: {},          // { basico: [certas, total] }
   tl: {},              // por trilha: { fatorial: { basico: [certas, total] } }
   errors: [],          // [{ q, dada, at, hits }]
+  vistos: {},          // { 'f-calculo': data em ms da última vez } (treino inteligente)
   hadErrors: false,
   games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 }, ordem: { best: 0, plays: 0 } },
   medals: {},
@@ -24,13 +25,16 @@ const base = () => ({
   created: hoje(),
 });
 
+// Junta um estado salvo (talvez antigo) com os campos novos de base().
+export function mesclar(salvo) {
+  const b = base();
+  return { ...b, ...salvo, games: { ...b.games, ...(salvo.games || {}) } };
+}
+
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const b = base(), salvo = JSON.parse(raw);
-      return { ...b, ...salvo, games: { ...b.games, ...(salvo.games || {}) } };
-    }
+    if (raw) return mesclar(JSON.parse(raw));
   } catch { /* sem armazenamento disponível */ }
   return base();
 }
@@ -45,6 +49,13 @@ export function reset() {
   const nome = S.name;
   Object.keys(S).forEach((k) => delete S[k]);
   Object.assign(S, base(), { name: nome });
+  save();
+}
+
+// Troca todo o progresso por outro (cópia de segurança).
+export function substituir(novo) {
+  Object.keys(S).forEach((k) => delete S[k]);
+  Object.assign(S, mesclar(novo));
   save();
 }
 
@@ -84,6 +95,7 @@ export function registrarResposta(q, ok, dada) {
   d.a++;
   if (ok) d.c++;
   inc(S.skills, q.skill, ok);
+  S.vistos[q.skill] = Date.now();
   if (q.level && NIVEIS[q.level]) {
     inc(S.levels, q.level, ok);
     if (q.trilha) inc((S.tl[q.trilha] = S.tl[q.trilha] || {}), q.level, ok);

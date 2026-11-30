@@ -2,6 +2,8 @@
 import { esc, fmt } from '../util.js';
 import { TRILHAS } from '../content/index.js';
 import { St, S, app, pipoca, barra } from './comum.js';
+import { lerRodada } from '../ondeparou.js';
+import { cartaoInstalar } from '../instalar.js';
 
 
 export function telaBoasVindas(aoEntrar) {
@@ -39,6 +41,15 @@ function frasePipoca() {
   return 'Bora treinar um pouquinho hoje?';
 }
 
+function cartaoContinuar() {
+  const r = lerRodada();
+  if (!r) return '';
+  return `<a class="card continuar" href="${esc(r.rota)}">
+      <span class="trilha-ic">▶️</span>
+      <div class="trilha-txt"><b>Continuar de onde parou</b><span class="muted">${esc(r.titulo)} · questão ${r.i + 1} de ${r.qs.length}</span></div>
+    </a>`;
+}
+
 export function telaInicio() {
   const nv = St.nivelJogador();
   app.innerHTML = `
@@ -57,6 +68,8 @@ export function telaInicio() {
       ${barra(St.xpNoNivel() / 2)}
     </section>
     ${pipoca(frasePipoca())}
+    ${cartaoContinuar()}
+    ${cartaoInstalar()}
     <h2 class="sec">Trilhas</h2>
     <div class="lista">
       ${TRILHAS.map((t) => {
@@ -76,6 +89,7 @@ export function telaInicio() {
     </div>
     <h2 class="sec">Atalhos</h2>
     <div class="grid2">
+      <a class="card atalho largo" href="#/treino"><span>🧠</span><b>Treino inteligente</b><small class="muted">10 questões escolhidas para você</small></a>
       <a class="card atalho" href="#/jogos"><span>🎮</span><b>Jogos</b></a>
       <a class="card atalho" href="#/erros"><span>📕</span><b>Caderno de erros</b>${S.errors.length ? `<em class="badge">${S.errors.length}</em>` : ''}</a>
     </div>`;
