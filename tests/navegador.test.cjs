@@ -26,7 +26,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.waitForSelector('.hero');
 
   // Todas as lições de todas as trilhas
-  for (const [trilha, ids] of [['fatorial', ['f1', 'f2', 'f3', 'f4', 'f5', 'f6']], ['combinacoes', ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']]]) {
+  for (const [trilha, ids] of [['fatorial', ['f1', 'f2', 'f3', 'f4', 'f5', 'f6']], ['combinacoes', ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']], ['probabilidade', ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']]]) {
     await p.goto(BASE + `#/trilha/${trilha}`);
     await nav.semRolagemLateral(p, `trilha ${trilha}`);
     for (const id of ids) {
@@ -40,7 +40,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await foto(p, '02-licao');
 
   // Uma sessão de cada nível em cada trilha
-  for (const trilha of ['fatorial', 'combinacoes']) {
+  for (const trilha of ['fatorial', 'combinacoes', 'probabilidade']) {
     for (const nivel of ['basico', 'intermediario', 'dificil']) {
       await p.goto(BASE + `#/praticar/${trilha}/${nivel}`);
       await nav.responderSessao(p, '10', async (i) => {

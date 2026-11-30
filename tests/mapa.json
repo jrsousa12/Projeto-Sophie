@@ -3,11 +3,27 @@
   "rapidos": [
     "fatorial.test.js",
     "combinacoes.test.js",
+    "probabilidade.test.js",
+    "fracao.test.js",
     "teoria.test.js",
     "estrutura.test.js",
     "ferramentas.test.js"
   ],
   "mapa": {
+    "js/fracao.js": [
+      "fracao.test.js",
+      "probabilidade.test.js",
+      "navegador.test.cjs"
+    ],
+    "js/quiz.js": [
+      "fracao.test.js",
+      "navegador.test.cjs"
+    ],
+    "js/content/probabilidade": [
+      "probabilidade.test.js",
+      "teoria.test.js",
+      "ferramentas.test.js"
+    ],
     "js/content/fatorial": [
       "fatorial.test.js",
       "teoria.test.js",
@@ -20,11 +36,13 @@
     ],
     "js/content/sessao.js": [
       "fatorial.test.js",
-      "combinacoes.test.js"
+      "combinacoes.test.js",
+      "probabilidade.test.js"
     ],
     "js/content/index.js": [
       "fatorial.test.js",
       "combinacoes.test.js",
+      "probabilidade.test.js",
       "teoria.test.js",
       "ferramentas.test.js",
       "navegador.test.cjs"
@@ -32,11 +50,13 @@
     "js/util.js": [
       "fatorial.test.js",
       "combinacoes.test.js",
+      "probabilidade.test.js",
       "navegador.test.cjs"
     ],
     "tests/ajudantes/questoes.js": [
       "fatorial.test.js",
-      "combinacoes.test.js"
+      "combinacoes.test.js",
+      "probabilidade.test.js"
     ],
     "tests/ajudantes/navegador.cjs": [
       "navegador.test.cjs"

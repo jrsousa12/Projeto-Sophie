@@ -1,6 +1,6 @@
 // Service worker: guarda os arquivos para o app funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'conta-comigo-v4';
+const CACHE = 'conta-comigo-v5';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -22,7 +22,12 @@ const ARQUIVOS = [
   'js/content/fatorial/licoes.js',
   'js/content/fatorial.js',
   'js/content/index.js',
+  'js/content/probabilidade/exercicios-base.js',
+  'js/content/probabilidade/exercicios-dificil.js',
+  'js/content/probabilidade/licoes.js',
+  'js/content/probabilidade.js',
   'js/content/sessao.js',
+  'js/fracao.js',
   'js/games/memoria.js',
   'js/games/ordem.js',
   'js/games/relampago.js',

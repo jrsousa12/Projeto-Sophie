@@ -1,21 +1,29 @@
 // Componente de questão: múltipla escolha, numérica e passo a passo.
 import { esc, shuffle, fmt } from './util.js';
+import { corrigirFracao, textoFracao } from './fracao.js';
 
 const norm = (s) => String(s).trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
 
 export const respostaTexto = (q) =>
-  q.answerText ?? (typeof q.answer === 'number' ? fmt(q.answer) : q.answer);
+  q.answerText ?? (typeof q.answer === 'number' ? fmt(q.answer) : q.type === 'frac' ? textoFracao(q.answer) : q.answer);
 
+// Devolve { ok, dica }. A dica só aparece nas respostas em fração.
 function corrigir(sub, dada) {
-  if (sub.type === 'num') return dada !== '' && Number(norm(dada)) === Number(sub.answer);
-  return dada === String(sub.answer);
+  if (sub.type === 'frac') return corrigirFracao(sub.answer, dada);
+  if (sub.type === 'num') return { ok: dada !== '' && Number(norm(dada)) === Number(sub.answer) };
+  return { ok: dada === String(sub.answer) };
 }
+
+const CAMPO = {
+  num: 'inputmode="numeric" placeholder="Digite sua resposta"',
+  frac: 'inputmode="text" placeholder="Ex.: 1/2, 0,5 ou 50%"',
+};
 
 // Monta uma pergunta simples (num/mc). cb(ok, dada) após verificar.
 function montarSimples(el, sub, cb) {
   const campo =
-    sub.type === 'num'
-      ? `<input class="num-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Digite sua resposta" aria-label="Resposta">`
+    CAMPO[sub.type]
+      ? `<input class="num-input" type="text" ${CAMPO[sub.type]} autocomplete="off" aria-label="Resposta">`
       : `<div class="options">${shuffle(sub.options)
           .map((o) => `<button type="button" class="opt" data-v="${esc(o)}">${esc(o)}</button>`)
           .join('')}</div>`;
@@ -42,8 +50,9 @@ function montarSimples(el, sub, cb) {
 
   btn.addEventListener('click', () => {
     const dada = input ? input.value.trim() : escolha;
-    const ok = corrigir(sub, dada);
+    const { ok, dica } = corrigir(sub, dada);
     btn.remove();
+    if (dica) el.insertAdjacentHTML('beforeend', `<div class="passo-nota">🐶 ${esc(dica)}</div>`);
     if (input) {
       input.disabled = true;
       input.classList.add(ok ? 'ok' : 'bad');

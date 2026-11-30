@@ -61,6 +61,7 @@
 .tabela { border-collapse: collapse; margin: 8px auto; min-width: 180px; }
 .tabela th, .tabela td { border: 1px solid var(--line); padding: 4px 18px; text-align: center; }
 .tabela th { background: var(--pri-soft); }
+.tabela-dados th, .tabela-dados td { padding: 3px 7px; }
 .check-title { margin-bottom: 10px; font-size: 17px; }
 
 /* questão */

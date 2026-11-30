@@ -34,7 +34,8 @@ index.html / painel.html     app da aluna / painel do professor
 css/base.css, telas.css, jogos.css, painel.css
 js/app.js                    rotas (hash) e inicialização
 js/telas/*.js                telas (comum.js tem toast, medalhas e trechos de HTML)
-js/quiz.js                   componente de questão (mc, num, steps)
+js/quiz.js                   componente de questão (mc, num, frac, steps)
+js/fracao.js                 respostas em fração (equivalentes, decimal e %)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
 js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
@@ -64,7 +65,7 @@ sw.js, manifest.json, icons/
 - **Jogo:** Importa a ordem? (15 de 26 situações, com explicação quando ela erra).
 - **Painel:** estatísticas separadas por trilha.
 
-### ⏳ Fase 3 — Probabilidade (próxima)
+### ⏳ Fase 3 — Probabilidade (em andamento: trilha pronta; faltam os jogos e o Modo Chefão)
 - **Lições previstas:**
   1. Experimento aleatório e espaço amostral (moedas, dados, urnas)
   2. Eventos (evento certo, impossível, complementar)
@@ -76,11 +77,12 @@ sw.js, manifest.json, icons/
   - **básico:** listar ou contar o espaço amostral, probabilidades simples com moeda, dado e urna;
   - **intermediário:** soma de dois dados, complementar, "pelo menos uma cara";
   - **difícil:** probabilidade com combinações, retiradas sem reposição, comitês.
-- **Respostas em fração:** aceitar respostas equivalentes (2/4 = 1/2) e também decimal ou porcentagem. Isso exige um novo tipo de resposta em `quiz.js`.
-- **Jogos:**
+- ✅ **Respostas em fração:** tipo `frac` (`js/fracao.js`): equivalentes, decimal e % arredondados.
+- ✅ **Lições e exercícios** dos 3 níveis, medalhas e testes (Etapa A).
+- **Jogos (Etapa B):**
   - **Monte o Espaço Amostral:** ela marca todos os resultados possíveis; o jogo avisa se faltou algum ou se ela repetiu.
   - **Simulador de Sorte:** lançar moedas e dados 10, 100 e 1.000 vezes e comparar a frequência com a probabilidade teórica, em gráfico.
-- **Modo Chefão:** simulado cronometrado misturando as 3 trilhas, com resultado por trilha.
+- **Modo Chefão (Etapa C):** simulado cronometrado misturando as 3 trilhas, com resultado por trilha.
 
 ### 💡 Ideias para depois
 - Jogo da Memória também com pares de combinações, por exemplo C(6,2) ↔ 15.

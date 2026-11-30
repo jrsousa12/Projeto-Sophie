@@ -12,6 +12,9 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - 30/11/2026: o dono pediu o motor de teoria (conferência automática das alternativas) e a barra de contexto (feitos), e os motores que faltavam: lista offline, catálogo, ícones e comando único `npm run preparar` (feitos).
 - 30/11/2026: o dono pediu mais 3 motores (feitos): molde de trilha nova (`npm run nova-trilha`), conferência dos ícones no `npm run preparar` e trava dos arquivos gerados.
 - 30/11/2026: motor de item único e trava de leitura não se aplicam (não há dados em linhas enormes).
+- 30/11/2026: Fase 3 em 3 etapas (A: trilha; B: jogos; C: Modo Chefão), parando para o dono conferir entre elas. Etapa A feita.
+- 30/11/2026: respostas em fração aceitam equivalentes, decimal arredondado (mín. 2 casas) e porcentagem (mín. 1 casa): 1/3 aceita 0,33 e 33,3%.
 
 ## Para revisar com o dono
-- Fichas do motor de teoria (`ferramentas/fichas/*.json`): ideias erradas escritas pelo Claude; o dono deve conferir se batem com os erros que vê nas aulas. A de Probabilidade será usada na Fase 3.
+- Fichas do motor de teoria (`ferramentas/fichas/*.json`): ideias erradas escritas pelo Claude; o dono deve conferir se batem com os erros que vê nas aulas. A de Probabilidade já está em uso.
+- Etapa A da Fase 3: o dono testa a trilha de Probabilidade antes da Etapa B (jogos).

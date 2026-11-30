@@ -71,7 +71,41 @@
   - `eqC2` → Calcular C(n, p) (num): Se C(n, 2) = 10, quanto vale n?
   - `loteriaPassos` → Problemas de combinação (steps): Numa loteria, o apostador marca 3 números entre 1 e 25. Quantos jogos diferentes existem?
 
-## Probabilidade (`probabilidade`) — em breve
+## Probabilidade (`probabilidade`)
+
+**Lições**
+
+- `p1` Experimento aleatório e espaço amostral — Antes de calcular chances, liste tudo o que pode acontecer.
+- `p2` Eventos — Evento é uma parte do espaço amostral: o que você quer que aconteça.
+- `p3` Calculando P(A) — Probabilidade = casos favoráveis ÷ casos possíveis.
+- `p4` Evento complementar — Às vezes é mais fácil calcular a chance de NÃO acontecer.
+- `p5` Dois dados e a tabela de dupla entrada — Com dois dados, são 36 resultados: monte a tabela e conte.
+- `p6` Probabilidade com combinações — Quando a ordem não importa, conte os casos com C(n, p).
+
+**Exercícios** (gerador → habilidade: exemplo)
+
+- Básico:
+  - `espaco` → Espaço amostral (num): Lançamos 4 moedas ao mesmo tempo. Quantos elementos tem o espaço amostral?
+  - `listarEspaco` → Espaço amostral (mc): Qual é o espaço amostral para uma moeda duas vezes?
+  - `dado` → Calcular P(A) (frac): Ao lançar um dado comum, qual a probabilidade de sair um número primo?
+  - `urna` → Calcular P(A) (frac): Uma urna tem 7 vermelhas e 9 verdes. Sorteando uma bola, qual a probabilidade de ela ser …
+  - `carta` → Calcular P(A) (frac): De um baralho comum de 52 cartas, tiramos uma ao acaso. Qual a probabilidade de ser uma f…
+- Intermediário:
+  - `somaDados` → Dois dados (frac): Lançando dois dados comuns, qual a probabilidade de a soma ser 3?
+  - `dadosEvento` → Dois dados (frac): Lançando dois dados comuns, qual a probabilidade de os dois números serem pares?
+  - `complementar` → Evento complementar (frac): A probabilidade de um time vencer o próximo jogo é 95%. Qual a probabilidade de ele não v…
+  - `peloMenos` → Evento complementar (frac): Lançamos 4 moedas. Qual a probabilidade de sair pelo menos uma coroa?
+  - `duasMoedasMC` → Dois dados (mc): Para duas moedas, qual a probabilidade de sair uma cara e uma coroa (em qualquer ordem)?
+- Difícil:
+  - `urnaJunto` → Probabilidade com combinações (frac): Uma urna tem 5 bolas brancas e 3 pretas. Retirando 3 bolas de uma vez, qual a probabilida…
+  - `comite` → Probabilidade com combinações (frac): Um grupo tem 4 homens e 5 mulheres. Sorteando uma comissão de 3 pessoas, qual a probabili…
+  - `semReposicao` → Retiradas com e sem reposição (frac): Uma caixa tem 4 bolas vermelhas e 6 azuis. Retiramos duas bolas, uma depois da outra, sem…
+  - `comVsSem` → Retiradas com e sem reposição (frac): Uma urna tem 5 bolas verdes e 5 amarelas. Tiramos uma bola, devolvemos à urna e tiramos o…
+  - `duasCartas` → Probabilidade com combinações (frac): De um baralho de 52 cartas, tiramos 2 cartas ao acaso. Qual a probabilidade de serem duas…
+  - `peloMenosUma` → Probabilidade com combinações (frac): Numa turma com 3 meninas e 3 meninos, sorteiam-se 2 alunos para uma apresentação. Qual a …
+  - `loteria` → Probabilidade com combinações (frac): Numa loteria, são sorteados 3 números entre 26. Fazendo uma aposta simples (escolhendo 3 …
+  - `cartasPassos` → Probabilidade com combinações (steps): Tiramos 2 cartas de um baralho de 52. Vamos calcular a chance de saírem duas cartas de ou…
+  - `erroMC` → Retiradas com e sem reposição (mc): Uma urna tem 6 bolas brancas e 2 pretas. Tirando duas bolas sem reposição, qual a probabi…
 
 ## Habilidades
 
@@ -91,6 +125,13 @@
 - `c-propriedade` Propriedades de C(n, p)
 - `c-problemas` Problemas de combinação
 - `c-restricao` Combinações com restrição
+- `p-espaco` Espaço amostral
+- `p-eventos` Eventos
+- `p-simples` Calcular P(A)
+- `p-complementar` Evento complementar
+- `p-dados` Dois dados
+- `p-comb` Probabilidade com combinações
+- `p-reposicao` Retiradas com e sem reposição
 
 ## Jogos
 
@@ -109,6 +150,10 @@
 - 🧩 `combinacoes-basico` Primeiros grupos — 7+ acertos no Básico de Combinações
 - 🎯 `combinacoes-intermediario` Comissão aprovada — 7+ acertos no Intermediário de Combinações
 - 👑 `combinacoes-dificil` Mestra das combinações — 7+ acertos no Difícil de Combinações
+- 📘 `probabilidade-leitora` Leitora das chances — Concluiu todas as lições de Probabilidade
+- 🪙 `probabilidade-basico` Cara ou coroa — 7+ acertos no Básico de Probabilidade
+- 🎲 `probabilidade-intermediario` Rainha dos dados — 7+ acertos no Intermediário de Probabilidade
+- 🍀 `probabilidade-dificil` Mestra da sorte — 7+ acertos no Difícil de Probabilidade
 - 🔥 `sequencia10` Em chamas — 10 acertos seguidos
 - ⚡ `relampago15` Raio — 15+ pontos no Fatorial Relâmpago
 - 🧠 `memoria` Memória de elefante — Jogo da Memória em até 12 jogadas

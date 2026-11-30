@@ -1,6 +1,15 @@
 // Ajudantes comuns dos testes de conteúdo.
 import assert from 'node:assert/strict';
 import { plain } from '../../js/util.js';
+import { lerFracao, mdc } from '../../js/fracao.js';
+
+// Resposta em fração: texto simplificado, entre 0 e 1 (ex.: '1/2', '0', '1').
+export function verificaFrac(q, onde) {
+  const { n, d } = lerFracao(q.answer);
+  assert.ok(Number.isInteger(n) && Number.isInteger(d) && d > 0, `${onde}: fração ilegível ${q.answer}`);
+  assert.ok(n >= 0 && n <= d, `${onde}: probabilidade fora de 0 a 1: ${q.answer}`);
+  assert.equal(mdc(n, d) === 1 || n === 0, true, `${onde}: fração não simplificada ${q.answer}`);
+}
 
 // Múltipla escolha: 4 alternativas distintas (ou 2 no "a ordem importa?") e a resposta entre elas.
 export function verificaMC(q, onde) {
@@ -21,9 +30,11 @@ export function verificaGeradores(GERADORES, vezes = 300) {
         assert.ok(q.skill && q.prompt && q.solution, `${onde}: campos faltando`);
         if (q.type === 'mc') verificaMC(q, onde);
         else if (q.type === 'num') assert.ok(Number.isInteger(q.answer) && q.answer >= 0, `${onde}: resposta ${q.answer}`);
+        else if (q.type === 'frac') verificaFrac(q, onde);
         else if (q.type === 'steps') {
           for (const s of q.steps) {
             if (s.type === 'mc') verificaMC(s, onde);
+            else if (s.type === 'frac') verificaFrac(s, onde);
             else assert.ok(Number.isInteger(s.answer), `${onde}: passo sem resposta inteira`);
           }
         } else assert.fail(`${onde}: tipo desconhecido`);
