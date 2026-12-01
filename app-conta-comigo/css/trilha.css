@@ -1,0 +1,46 @@
+/* Tela da trilha: banner do mundo, caminho de lições e desafios por nível (com medalhas). */
+
+/* banner do mundo */
+.mundo-banner {
+  position: relative; overflow: hidden; color: #fff; border: 0;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(255, 255, 255, .25), transparent 60%), linear-gradient(140deg, var(--c1), var(--c2));
+  box-shadow: 0 16px 32px -18px var(--c1);
+}
+.mundo-banner-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.mundo-banner-topo b { display: block; font: 800 20px var(--display); }
+.mundo-banner-topo small { display: block; opacity: .9; font-size: 13.5px; line-height: 1.35; }
+.mundo-banner .mundo-ic { background: rgba(255, 255, 255, .2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35); }
+.mundo-banner .nivel-top { font-size: 14px; }
+.mundo-banner .progress { background: rgba(255, 255, 255, .25); }
+.mundo-banner .progress > div { background: #fff; }
+.mundo-banner p { margin: 8px 0 0; opacity: .9; }
+
+/* caminho de lições: bolinhas ligadas por um tracejado */
+.caminho { position: relative; }
+.caminho::before {
+  content: ""; position: absolute; left: 33px; top: 24px; bottom: 24px;
+  border-left: 3px dashed var(--line);
+}
+.caminho .card { position: relative; z-index: 1; }
+.licao-item .num { background: var(--card); font-family: var(--display); color: var(--muted); }
+.licao-item.feita .num { box-shadow: 0 0 0 4px var(--ok-soft); }
+.licao-item b { font-family: var(--display); }
+
+/* desafios por nível */
+.nivel-item { justify-content: flex-start !important; border-left: 1px solid var(--line) !important; }
+.nivel-item > div { flex: 1; min-width: 0; }
+.nivel-med {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 17px var(--display); color: var(--muted); background: var(--pri-soft);
+  border: 2px dashed var(--line);
+}
+.nivel-item.ganhou .nivel-med {
+  color: #fff; border: 0; text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), inset 0 3px 0 rgba(255, 255, 255, .4), 0 6px 14px -6px rgba(0, 0, 0, .35);
+}
+.nivel-item.ganhou .nivel-med.bronze { background: linear-gradient(145deg, #eaa56b, #b5662f); }
+.nivel-item.ganhou .nivel-med.prata { background: linear-gradient(145deg, #eef0f6, #949db3); }
+.nivel-item.ganhou .nivel-med.ouro { background: linear-gradient(145deg, #ffe38f, #dc9c12); }
+.nivel-item .best { text-align: center; font: 800 17px var(--display); }
+.nivel-item .best small { display: block; font: 600 11px var(--texto); color: var(--muted); }
+.nivel-item.ganhou .best small { color: var(--ok); }

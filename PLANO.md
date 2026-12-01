@@ -5,7 +5,7 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 
 ## 🎨 Visual premium "caderno de missões" (aprovado em 01/12/2026; uma parte por vez, o dono testa entre elas)
 - ✅ Parte 1 — base: cores (`css/tema.css`), fundo de caderno, botões com peso, menu flutuante, nomes Caderno e Fliperama.
-- Parte 2 — Início e trilhas: lousa com XP dourado e missão do dia, mundos com anel de progresso e medalhas.
+- ✅ Parte 2 — Início e trilhas: lousa com XP dourado e missão do dia (responder 15 questões no dia), mundos com anel e medalhas, trilha com banner, caminho de lições e desafios com medalha.
 - Parte 3 — Questão e resultado: barra da rodada, alternativas A–D, comemoração do acerto.
 - Parte 4 — Fliperama, Chefão, perfil e boas-vindas.
 - Parte 5 — página de entrada e app do professor (versão sóbria).
