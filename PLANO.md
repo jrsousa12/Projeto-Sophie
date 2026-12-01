@@ -3,33 +3,28 @@
 O que **falta fazer**, em ordem. O que já foi feito está em `HISTORICO.md`; as decisões, em `NOTAS.md`.
 Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 
-## ✅ Fase 3 concluída (ver `HISTORICO.md`)
-- Falta só o dono testar o Modo Chefão no celular da aluna.
+## ⏸️ Testes do dono (o que já está pronto e falta conferir)
+- **Modo Chefão** no celular da aluna (e os jogos da Fase 3, se ainda não testou).
+- **Sem repetição**: fazer 3 ou 4 rodadas do mesmo nível e ver se as questões mudam.
+- **Perguntas novas**: abrir Fatorial, Combinações e Probabilidade nos 3 níveis e ver se estão claras.
 
-## 🗂️ Banco de questões sem repetição (decidido em 01/12/2026)
-Medição: ~5.700 enunciados no total, mas 35 dos 99 tipos geram 8 ou menos (Fatorial básico inteiro: 56). E o app não lembra o que a aluna já viu entre uma rodada e outra.
+## 📝 Proposta A — Banco de questões escritas à mão (aguarda aprovação)
+Questões fixas, com contexto do dia a dia no estilo ENEM/vestibular, escritas pelo Claude e **revisadas pelo dono** antes de entrarem no app.
+1. **Arquivos**: `js/content/<trilha>/banco-<nível>.js` (9 arquivos, abaixo de 200 linhas). Cada questão no formato de sempre + `id` fixo e `revisada: false`.
+2. **Primeiro lote**: 6 por nível em cada trilha = **54 questões** (texto mais longo, com tabela ou situação; múltipla escolha com 5 alternativas como no ENEM, ou resposta numérica).
+3. **Revisão do dono**: motor `npm run banco` gera `relatorios/banco.md` (enunciado, alternativas, gabarito e resolução, fácil de ler). O dono marca o que aprova; só entram no app as `revisada: true`.
+4. **Onde aparecem**: na prática de cada nível, **1 ou 2 por rodada** de 10; no Chefão, 1 por trilha. A memória evita repetir enquanto houver inéditas.
+5. **Conferência**: o teste refaz a conta de cada resposta (força bruta), confere 5 alternativas distintas e o motor de teoria olha as erradas.
 
-### Etapa 1 — Memória do que ela viu (✅ feita em 01/12/2026; falta o dono testar)
-- Módulo novo `js/memoria.js` (o `store.js` já tem 262 linhas). Chave própria `conta-comigo-vistas`, fora do progresso (não vai no relatório nem na cópia). Guarda impressão digital curta do enunciado → data; limite de ~2.000 (sai a mais antiga).
-- Marca como vista ao responder (prática, Treino) e ao entregar o Chefão.
-- `criarSessao` recebe a memória: para cada tipo sorteado, tenta até 10 versões e fica com uma inédita; se todas já foram vistas, usa a vista há mais tempo (repete só ao esgotar). Continua função pura, testada no Node.
-- Vale para prática por nível, Treino e Chefão. Fora: caderno de erros (repete de propósito) e lista para imprimir (é do professor).
-- Teste `tests/memoria.test.js` (simula várias rodadas e confere que não repete enquanto houver inéditas) + entrada no `tests/mapa.json`.
-- ⏸️ Dono testa: fazer 3 ou 4 rodadas do mesmo nível e ver se as questões mudam.
-
-### Etapa 2 — Ampliar os tipos pobres
-- Motor `npm run variedade` (`ferramentas/variedade.js`): conta as versões de cada tipo; detalhes em `relatorios/variedade.md`. Meta: todo tipo com **15+ versões**; depois de cumprida, vira conferência (o teste falha se algum tipo cair abaixo).
-- Ampliar: mais números onde a conta continua viável à mão; onde os números são poucos por natureza (0!, 1!…), 3 ou 4 jeitos diferentes de perguntar e contextos novos. Conferências independentes dos testes acompanham as frases novas.
-- ✅ Motor feito (01/12/2026). Medição com meta 15: 65 tipos abaixo (Fatorial 30, Combinações 20, Probabilidade 15).
-- ✅ Fatorial feito (01/12/2026): os 33 tipos com 15+ versões (mais números, 2 a 5 jeitos de perguntar, palavras, nomes, matérias e cenas novas). O `tests/fatorial.test.js` falha se algum tipo cair abaixo de 15.
-- ⏸️ Dono confere: abrir o Fatorial nos 3 níveis e ver se as perguntas novas estão claras.
-- ✅ Combinações feito (01/12/2026): os 33 tipos com 15+ versões (números maiores onde a conta segue boa à mão; senhas com vogais, letras e gabarito de V ou F; pódios e cargos em contextos novos; `C(n, 2)` na múltipla escolha). O `tests/combinacoes.test.js` falha se algum tipo cair abaixo de 15.
-- ⏸️ Dono confere: abrir Combinações nos 3 níveis e ver se as perguntas novas estão claras.
-- ✅ Probabilidade feito (01/12/2026): os 33 tipos com 15+ versões (mais objetos para listar o espaço amostral, cartas e naipes novos, moedas e dados com 2 ou 3 jeitos de perguntar, "pelo menos uma" e "duas iguais" na múltipla escolha das duas moedas, nomes e banco na fila). O `tests/probabilidade.test.js` falha se algum tipo cair abaixo de 15.
-- ⏸️ Dono confere: abrir Probabilidade nos 3 níveis e ver se as perguntas novas estão claras.
-- ✅ Meta da Etapa 2 cumprida: os 99 tipos com 15+ versões.
+## 📝 Proposta B — Listas e metas do professor (aguarda aprovação)
+O painel hoje só **recebe** o relatório da aluna. A ideia é o caminho de volta, também pelo WhatsApp, sem servidor.
+1. **No painel**: botão "Mandar tarefa" (módulo novo `js/painel-tarefa.js`; `painel.js` já tem 207 linhas). Dois tipos:
+   - **Lista**: escolher trilha(s), nível(is) e assuntos (habilidades), quantidade (5 a 20) e prazo opcional.
+   - **Meta**: por exemplo, "acertar 7 de 10 no intermediário de Combinações até sexta".
+2. **Link**: o painel gera `index.html#t=<tarefa em base64url>` com uma mensagem pronta para o WhatsApp.
+3. **No app da aluna**: ao abrir o link, a tarefa fica guardada no progresso (campo novo `tarefas`, compatível com dados antigos) e aparece um cartão **"Tarefa do professor 📋"** no início, com o prazo. As questões são sorteadas pelos geradores (números novos), como no resto do app.
+4. **Volta ao professor**: o relatório passa a levar a situação de cada tarefa (feita ou não, acertos, data); o painel mostra ✅/⏳ ao lado de cada uma. Medalha e XP extra ao cumprir.
+5. **Testes**: lógica pura testada no Node (`tests/tarefas.test.js`) + passo no teste de navegador (painel gera o link → app abre → aluna faz → relatório volta).
 
 ## 💡 Ideias para depois
-- Banco de questões escritas à mão (contexto do dia a dia, estilo vestibular/ENEM), revisadas pelo dono (Etapa 3 do plano do banco; adiada em 01/12/2026).
-- Professor criar listas de exercícios específicas ou definir a próxima meta da aluna.
 - Sincronização em tempo real do painel, o que exigiria um backend.

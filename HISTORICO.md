@@ -60,3 +60,8 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - Varredura do código (`npm run varrer`): segredos, e-mails, conflitos, `console.log`, links quebrados e espaços.
 - GitHub Actions (`.github/workflows/publicar.yml`): confere tudo a cada envio e publica no GitHub Pages pelo ramo principal, com versão de cache automática.
 - `HISTORICO.md` (feito) separado do `PLANO.md` (a fazer).
+
+### ✅ Banco de questões sem repetição — Etapas 1 e 2 (01/12/2026)
+- **Memória do que a aluna viu** (`js/memoria.js`, chave `conta-comigo-vistas`, fora do progresso): guarda até ~2.000 enunciados; o sorteio da prática, do Treino e do Chefão prefere questões inéditas e só repete quando o tipo se esgota. Fora: caderno de erros e lista para imprimir. Teste: `tests/memoria.test.js`.
+- **Motor de variedade** (`npm run variedade`, `ferramentas/variedade.js`, relatório em `relatorios/variedade.md`): conta as versões de cada tipo de questão.
+- **Os 99 tipos com 15+ versões** (Fatorial, Combinações e Probabilidade): mais números, 2 a 5 jeitos de perguntar e contextos novos. Os testes de cada trilha falham se algum tipo cair abaixo de 15.
