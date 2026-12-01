@@ -1,6 +1,6 @@
 // Service worker do app do professor: guarda os arquivos para funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'cc-professor-v6';
+const CACHE = 'cc-professor-v7';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const ARQUIVOS = [
   'css/painel.css',
   'css/professor.css',
   'js/app.js',
+  'js/assuntos.js',
   'js/chefao.js',
   'js/imprimir.js',
   'js/relatorios.js',

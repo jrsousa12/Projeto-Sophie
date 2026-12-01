@@ -16,7 +16,8 @@
     "tarefas.test.js",
     "banco.test.js",
     "pecas.test.js",
-    "semanas.test.js"
+    "semanas.test.js",
+    "assuntos.test.js"
   ],
   "mapa": {
     "app-conta-comigo/js/fracao.js": [
@@ -93,6 +94,7 @@
       "recursos-navegador.test.cjs"
     ],
     "painel-professor/js/": [
+      "assuntos.test.js",
       "chefao-navegador.test.cjs",
       "estrutura.test.js",
       "navegador.test.cjs",
@@ -321,6 +323,9 @@
     ],
     "tests/semanas.test.js": [
       "semanas.test.js"
+    ],
+    "tests/assuntos.test.js": [
+      "assuntos.test.js"
     ]
   }
 }

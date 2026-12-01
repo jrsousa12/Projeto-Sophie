@@ -16,15 +16,8 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 - ⏸️ Dono testa: fazer rodadas de prática e um Chefão e ver se aparecem as questões com situação (1 ou 2 por rodada).
 - ✅ 2º lote (01/12/2026): mais 54 questões (b7–b12, i7–i12, d7–d12 em cada trilha), aprovadas pelo dono. Banco com 108 no app.
 
-## 🚧 Repaginar as lições e os relatórios do professor (aprovado em 01/12/2026)
-- ✅ **Etapa 1**: lição em cartões (`js/telas/licao.js`, `css/licao.css`), com perguntas rápidas, colinha e teste rápido. Piloto: Fatorial, lição 1. ⏸️ Dono confere no celular.
-- ✅ **Etapa 2**: peças que a aluna mexe (`js/pecas/`): n! crescendo (Fatorial 1), árvore de possibilidades (Combinações 1) e tabela 6×6 de dois dados (Probabilidade 1). ⏸️ Dono confere no celular.
-- ✅ **Etapa 3**: lições separadas (`<trilha>/licoes/<id>.js`), as 6 de Fatorial em cartões e relatório de revisão (`npm run licoes` → `relatorios/licoes.md`). ⏸️ Dono revisa o relatório.
-- ✅ **Etapa 4**: as 6 lições de Combinações em cartões (c2 a c6 reescritas, com 2 perguntas rápidas e colinha cada). ⏸️ Dono revisa em `relatorios/licoes.md`.
-- ✅ **Etapa 5**: as 6 lições de Probabilidade em cartões (p2 a p6 reescritas, com 2 perguntas rápidas e colinha cada; p5 ganhou a tabela de dois dados para marcar). ⏸️ Dono revisa em `relatorios/licoes.md`.
-- ✅ **Etapa 6**: "Minhas colinhas" (`js/telas/colinhas.js`, rota `#/colinhas`): as 18 colinhas num lugar só, com ✓ nas lições estudadas, filtro por mundo e botão de imprimir. Atalhos no início e em cada trilha. ⏸️ Dono confere no celular.
-- ✅ **Etapa 7**: gráfico "Acerto por semana" no relatório do professor (`painel-professor/js/semanas.js`): 8 semanas (segunda a domingo), juntando os dias de todos os relatórios recebidos, com cor por faixa e frase de tendência (subiu, caiu ou estável). ⏸️ Dono confere no celular.
-- **Etapas 8 e 9** (professor): os 3 assuntos com mais erros e botão "mandar tarefa sobre isso".
+## ✅ Repaginar as lições e os relatórios do professor (01/12/2026, 9 etapas; ver `HISTORICO.md`)
+- ⏸️ Dono confere no celular: lições em cartões e peças (as 18 lições), "Minhas colinhas", revisão em `relatorios/licoes.md`, gráfico "Acerto por semana" e "Assuntos com mais erros" com o botão "Mandar tarefa sobre isso".
 
 ## 💡 Ideias para depois
 - Sincronização em tempo real do painel, o que exigiria um backend.

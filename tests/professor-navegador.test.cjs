@@ -68,7 +68,13 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.waitForSelector('.tarefa-card');
   confere((await p.locator('.tarefa-card').count()) === 1, 'lista feita ainda aparece como pendente');
 
-  // 4) Relatório volta ao professor: 1 feita, 1 pendente.
+  // 4) Relatório volta ao professor: 1 feita, 1 pendente. Antes, a aluna "erra" 9 de 10 em Arranjos.
+  await p.evaluate(() => {
+    const S = JSON.parse(localStorage.getItem('conta-comigo-v1'));
+    S.skills['c-arranjo'] = [1, 10];
+    localStorage.setItem('conta-comigo-v1', JSON.stringify(S));
+  });
+  await p.reload();
   await p.goto(BASE + 'index.html#/relatorio');
   const href = await p.locator('a.whatsapp').getAttribute('href');
   const link = decodeURIComponent(href.split('text=')[1]).match(/http\S+/)[0];
@@ -77,8 +83,22 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await pc.waitForSelector('.kpis');
   confere(await pc.locator('text=Tarefas do professor (1 de 2 feitas)').count(), 'relatório sem o resumo das tarefas');
   confere((await pc.locator('.semanas .semana').count()) === 8, 'relatório sem o gráfico de acerto por semana (8 colunas)');
+  // Etapas 8 e 9: Arranjos é o 1º dos assuntos com mais erros, e o botão prepara a tarefa.
+  confere((await pc.locator('.assuntos li').first().innerText()).includes('Arranjos simples'), 'Arranjos não ficou em 1º nos assuntos com mais erros');
+  await foto(pc, '31b-professor-assuntos');
+  await pc.locator('.assuntos li a.btn').first().click();
+  await pc.waitForSelector('#ft .alerta.ok');
+  const marcado = async (nome) => pc.$$eval(`#ft [name="${nome}"]:checked`, (cs) => cs.map((c) => c.value));
+  confere(JSON.stringify(await marcado('tr')) === '["combinacoes"]', `trilha errada na tarefa preparada: ${await marcado('tr')}`);
+  confere(JSON.stringify(await marcado('sk')) === '["c-arranjo"]', `assunto errado na tarefa preparada: ${await marcado('sk')}`);
+  confere((await marcado('nv')).length >= 1, 'tarefa preparada sem nível');
+  await foto(pc, '31c-professor-tarefa-preparada');
+  confere((await pc.locator('#ft select[name="al"]').inputValue()) === 'Sophie', 'tarefa preparada sem a aluna escolhida');
+  await pc.click('#abas a[data-aba="relatorios"]');
+  await pc.waitForSelector('.kpis');
   await pc.click('#abas a[data-aba="tarefas"]');
   await pc.waitForSelector('#lista .tarefa-p');
+  confere(!(await pc.locator('#ft .alerta.ok').count()), 'aba Tarefas comum ficou com a tarefa preparada');
   confere((await pc.locator('#lista .selo.ok').count()) === 1 && (await pc.locator('#lista .selo.pend').count()) === 1, 'aba Tarefas sem ✅ e ⏳');
   confere(!(await pc.locator('#ft [name="novo"]').isVisible()), 'campo "Nome do aluno" aparece com o aluno já escolhido');
   await foto(pc, '32-professor-situacao');

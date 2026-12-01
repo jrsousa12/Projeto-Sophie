@@ -93,3 +93,9 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Questão** (`telas/rodada.js`, `css/questao.css`): barra da rodada em pedacinhos, alternativas com letra que viram ✓/✕, elogios variados, resultado com 1 a 3 estrelas.
 - **Fliperama, Chefão (arena e troféu), perfil (lousa e medalhas douradas), boas-vindas, página de entrada e app do professor** no mesmo estilo.
 - Fonte especial ficou de fora (rede bloqueada); usa a letra do aparelho.
+
+### ✅ Lições em cartões e relatórios do professor (01/12/2026, 9 etapas)
+- **Lições** (etapas 1–5): as 18 lições em cartões (`js/telas/licao.js`), uma por arquivo (`<trilha>/licoes/`), com perguntas rápidas, colinha e teste rápido; peças que a aluna mexe (`js/pecas/`: n! crescendo, árvore, tabela de dois dados). Revisão: `npm run licoes`.
+- **Minhas colinhas** (etapa 6): `#/colinhas`, as 18 colinhas num lugar só, com filtro e botão de imprimir.
+- **Acerto por semana** (etapa 7): `painel-professor/js/semanas.js`, 8 semanas juntando todos os relatórios, com frase de tendência.
+- **Assuntos com mais erros** (etapas 8 e 9): `painel-professor/js/assuntos.js`, os 3 assuntos com mais erros no relatório, cada um com o botão "Mandar tarefa sobre isso", que abre a aba Tarefas já com aluna, trilha, níveis, assunto e recado preenchidos (link `#/tarefas?al=…&sk=…`). Testes: `tests/assuntos.test.js` e `professor-navegador.test.cjs`.
