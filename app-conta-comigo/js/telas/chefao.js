@@ -28,6 +28,11 @@ function telaEntrada(ctx) {
   const n = TRILHAS.filter((t) => t.ativa).length;
   app.innerHTML = `
     ${topbar('Modo Chefão 🐉', '#/')}
+    <section class="arena">
+      <span class="arena-dragao" aria-hidden="true">🐉</span>
+      <b>O Chefão te espera</b>
+      <div class="arena-chips"><span>📝 ${POR_TRILHA * n} questões</span><span>⏱️ ${TEMPO / 60} min</span><span>🏆 75% vence</span></div>
+    </section>
     ${pipoca(`Um simulado de verdade! São <b>${POR_TRILHA * n} questões</b> (${POR_TRILHA} de cada trilha, dos 3 níveis) em <b>${TEMPO / 60} minutos</b>.
       Você só vê a correção <b>no fim</b>, como numa prova. Dá para pular e voltar.
       Acertou <b>75% ou mais</b>? Derrotou o Chefão e ganha <b>+${XP_BONUS} XP</b> de bônus!`)}

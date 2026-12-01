@@ -84,3 +84,12 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Revisão do dono**: `npm run banco` gera `relatorios/banco.md` (enunciado, alternativas A–E, gabarito e resolução). Também roda no `npm run preparar`.
 - **Conferência**: `tests/banco.test.js` refaz cada gabarito por **força bruta** (lista todos os casos, sem fórmula; `tests/banco/<trilha>.js` e `tests/ajudantes/contagem.js`), confere 5 alternativas distintas e que nenhuma errada também esteja certa. O motor de teoria passou a olhar as alternativas do banco.
 - Em 01/12/2026, o dono aprovou as 54 questões do 1º lote (todas com `revisada: true`).
+
+### ✅ Visual premium "caderno de missões" (01/12/2026, em 5 partes, cada uma conferida)
+- **Cores num arquivo só**: `app-conta-comigo/css/tema.css` (claro, escuro automático e escuro escolhido), usado pelos dois apps e pela página de entrada. Professor: mesma base com verde-azulado como cor de ação (`.app-professor`).
+- **Base**: fundo quadriculado, botões que afundam ao tocar, menu flutuante com ícones desenhados; aba "Erros" virou **Caderno**; jogos viraram **Fliperama**.
+- **Início** (`telas/lousa.js`, `css/inicio.css`): lousa com fórmulas de giz, inicial da aluna, selo e título do nível, XP dourado e **missão do dia** (15 questões no dia); trilhas como **mundos** coloridos com anel e medalhas bronze/prata/ouro (7+ acertos no nível).
+- **Trilha** (`css/trilha.css`): faixa do mundo, caminho de lições e desafios por nível com medalha.
+- **Questão** (`telas/rodada.js`, `css/questao.css`): barra da rodada em pedacinhos, alternativas com letra que viram ✓/✕, elogios variados, resultado com 1 a 3 estrelas.
+- **Fliperama, Chefão (arena e troféu), perfil (lousa e medalhas douradas), boas-vindas, página de entrada e app do professor** no mesmo estilo.
+- Fonte especial ficou de fora (rede bloqueada); usa a letra do aparelho.

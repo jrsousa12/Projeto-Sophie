@@ -66,13 +66,16 @@ function montarSimples(el, sub, cb) {
   });
 }
 
+const ELOGIOS = ['Mandou bem!', 'Isso aí!', 'Arrasou!', 'Perfeito!', 'Na mosca!'];
+
 function feedback(ok, q, xp) {
   const solucao = q.solution
     ? `<details class="solucao" ${ok ? '' : 'open'}><summary>${ok ? 'Ver resolução' : 'Resolução comentada'}</summary><div>${q.solution}</div></details>`
     : '';
+  const elogio = ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)];
   return ok
-    ? `<div class="feedback ok"><b>Mandou bem! 🎉</b>${xp ? ` <span class="xp-pill">+${xp} XP</span>` : ''}${solucao}</div>`
-    : `<div class="feedback bad"><b>Quase! A resposta certa é ${esc(respostaTexto(q))}.</b>${solucao}</div>`;
+    ? `<div class="feedback ok"><div class="fb-topo"><span class="fb-ic" aria-hidden="true">🎉</span><b>${elogio}</b>${xp ? `<span class="xp-pill">+${xp} XP</span>` : ''}</div>${solucao}</div>`
+    : `<div class="feedback bad"><div class="fb-topo"><span class="fb-ic" aria-hidden="true">💡</span><b>Quase! A resposta certa é ${esc(respostaTexto(q))}.</b></div>${solucao}</div>`;
 }
 
 /**

@@ -1,9 +1,10 @@
-/* Telas: trilhas, lições, questões, erros, perfil e boas-vindas. */
+/* Telas: trilhas, lições, erros, perfil e boas-vindas (a questão fica em questao.css). */
 /* trilhas */
 .trilha { display: flex !important; align-items: center; gap: 14px; }
 .trilha-ic {
-  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
-  background: var(--pri); color: var(--pri-ink); font-weight: 800; font-size: 20px;
+  width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(145deg, var(--acao-2), var(--acao)); color: #fff; font-weight: 800; font-size: 20px;
+  box-shadow: 0 8px 16px -8px var(--acao), inset 0 2px 0 rgba(255, 255, 255, .3);
 }
 .trilha-txt { flex: 1; min-width: 0; }
 .trilha-txt b, .trilha-txt span { display: block; }
@@ -66,65 +67,64 @@
 .q-prompt .tabela th, .q-prompt .tabela td { padding: 4px 10px; }
 .check-title { margin-bottom: 10px; font-size: 17px; }
 
-/* questão */
-.sessao-top { display: flex; justify-content: space-between; font-weight: 600; color: var(--muted); font-size: 14px; }
-.q-card { margin-top: 12px; }
-.q-prompt { font-size: 19px; margin: 8px 0 16px; line-height: 1.6; }
-.num-input {
-  width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; border-radius: 12px;
-  border: 2px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 12px;
-}
-.num-input:focus { outline: none; border-color: var(--pri); }
-.num-input.ok { border-color: var(--ok); background: var(--ok-soft); }
-.num-input.bad { border-color: var(--bad); background: var(--bad-soft); }
-.options { display: grid; gap: 10px; margin-bottom: 12px; }
-.opt {
-  font: inherit; font-size: 17px; text-align: left; padding: 13px 16px; border-radius: 12px;
-  border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
-}
-.opt.sel { border-color: var(--pri); background: var(--pri-soft); }
-.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
-.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
-.verificar { width: 100%; }
-.feedback { border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
-.feedback.ok { background: var(--ok-soft); }
-.feedback.bad { background: var(--bad-soft); }
-.solucao { margin-top: 8px; }
-.solucao summary { cursor: pointer; font-weight: 600; color: var(--muted); }
-.solucao > div { margin-top: 8px; line-height: 2; overflow-x: auto; }
-.xp-pill { display: inline-block; background: var(--pri); color: var(--pri-ink); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 14px; }
-.passo { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; }
-.passo .q-prompt { font-size: 17px; margin: 4px 0 12px; }
-.passo-nota { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-.placar { font-size: 56px; font-weight: 900; color: var(--pri); }
-.placar small { font-size: 24px; color: var(--muted); }
+/* questão: fica em questao.css */
 
 /* erros */
 .erro-q { margin-bottom: 6px; line-height: 1.8; }
 
-/* perfil */
-.perfil { display: flex; gap: 14px; align-items: center; }
-.avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--pri); color: var(--pri-ink); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+/* perfil: cabeçalho em lousa, números com ícone e medalhas que brilham */
+.perfil {
+  position: relative; overflow: hidden; color: #fff; border: 0; display: flex; gap: 14px; align-items: center;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(110, 80, 255, .55), transparent 55%), linear-gradient(160deg, var(--lousa2), var(--lousa1));
+  box-shadow: var(--shadow-forte);
+}
+.perfil h2 { font-size: 22px; }
+.perfil-sub { font-size: 13.5px; opacity: .8; }
+.avatar {
+  width: 62px; height: 62px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  font: 800 28px var(--display); color: #7a4a00; background: linear-gradient(145deg, #fff4d6, var(--ouro-2));
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .22), 0 0 0 6px rgba(246, 185, 59, .35);
+}
 .kpi { text-align: center; padding: 12px 6px; }
-.kpi b { display: block; font-size: 22px; }
-.kpi span { font-size: 13px; color: var(--muted); }
-.relatorio-cta { display: flex !important; gap: 12px; align-items: center; margin-top: 12px; border: 2px solid var(--pri); }
+.kpi i { display: block; font-style: normal; font-size: 20px; }
+.kpi b { display: block; font: 800 22px var(--display); }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.relatorio-cta { display: flex !important; gap: 12px; align-items: center; margin-top: 12px; border: 2px solid var(--pri); background: linear-gradient(90deg, var(--pri-soft), var(--card)); }
 .relatorio-cta > span { font-size: 30px; }
 .relatorio-cta b, .relatorio-cta .muted { display: block; }
+.relatorio-cta b { font-family: var(--display); }
 .medalhas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.medalha { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; filter: grayscale(1); opacity: .45; }
-.medalha.tem { filter: none; opacity: 1; border-color: var(--pri); }
-.medalha span { font-size: 30px; display: block; }
-.medalha b { display: block; font-size: 14px; }
+.medalha {
+  background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 14px 10px; text-align: center;
+}
+.medalha span { font-size: 30px; display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 50%; background: var(--pri-soft); filter: grayscale(1); opacity: .5; }
+.medalha b { display: block; font: 700 14px var(--display); color: var(--muted); }
 .medalha small { color: var(--muted); font-size: 12px; }
+.medalha.tem { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.medalha.tem span {
+  filter: none; opacity: 1; background: radial-gradient(circle at 35% 30%, #fff6d6, var(--ouro-2) 60%, var(--ouro));
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ouro), 0 8px 18px -6px rgba(246, 185, 59, .7);
+}
+.medalha.tem b { color: var(--ink); }
 
 /* boas-vindas */
-.welcome { text-align: center; padding-top: 40px; }
-.welcome .logo { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 24px; background: var(--pri); color: var(--pri-ink); display: grid; place-items: center; font-size: 36px; font-weight: 900; }
-.welcome h1 { font-size: 30px; }
-.welcome .mascote { text-align: left; margin-top: 24px; }
-
-
+.welcome { text-align: center; padding-top: 18px; }
+.welcome-lousa {
+  position: relative; overflow: hidden; color: #fff; padding: 30px 18px 22px; border-radius: 28px;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(110, 80, 255, .55), transparent 55%), linear-gradient(160deg, var(--lousa2), var(--lousa1));
+  box-shadow: var(--shadow-forte);
+}
+.welcome-lousa p { margin: 6px 0 14px; opacity: .85; }
+.welcome .logo {
+  position: relative; width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 26px; display: grid; place-items: center;
+  font: italic 800 38px var(--mat); color: var(--ouro-ink);
+  background: linear-gradient(145deg, #fff4d6, var(--ouro-2) 55%, var(--ouro));
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .15), 0 14px 30px -10px rgba(246, 185, 59, .8), inset 0 -4px 0 rgba(0, 0, 0, .12);
+}
+.welcome h1 { position: relative; font-size: 32px; }
+.welcome-chips { position: relative; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.welcome-chips span { padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .12); font: 700 13px var(--display); }
+.welcome .mascote { text-align: left; margin-top: 22px; }
 
 @media (max-width: 360px) {
   .q-prompt { font-size: 17px; }

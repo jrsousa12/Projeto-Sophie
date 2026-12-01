@@ -2,22 +2,23 @@
 import { esc, pct } from '../util.js';
 import { getTrilha, NIVEIS } from '../content/index.js';
 import { montarQuestao } from '../quiz.js';
-import { St, S, app, checar, pipoca, topbar, barra, definirGuarda } from './comum.js';
+import { St, S, app, checar, pipoca, topbar, definirGuarda } from './comum.js';
 import { salvarRodada, lerRodada, limparRodada } from '../ondeparou.js';
 import { avisar } from '../sons.js';
 import { lerMemoria, marcarVistas } from '../memoria.js';
 import { comBanco } from '../banco.js';
 import { conferirMetas } from './tarefas.js';
+import { trilhaRodada, cartaoResultado } from './rodada.js';
 
 
 const MSG_SAIR = 'Sair do exercício? Pode ficar tranquila: <b>eu guardo onde você parou</b> e dá para continuar depois. 🐾';
 
 // Rodada de exercícios. `id` identifica a rodada para continuar de onde parou.
 export function rodarSessao({ id, titulo, qs, voltar, aoFim, refazer, inicio }) {
-  let i = 0, acertos = 0, xpTotal = 0;
-  if (inicio) ({ i, acertos, xpTotal } = inicio);
+  let i = 0, acertos = 0, xpTotal = 0, res = [];
+  if (inicio) ({ i, acertos, xpTotal, res = [] } = inicio);
   const guardar = (pos) =>
-    salvarRodada({ id, rota: location.hash, titulo, voltar, qs, i: pos, acertos, xpTotal });
+    salvarRodada({ id, rota: location.hash, titulo, voltar, qs, i: pos, acertos, xpTotal, res });
 
   function mostrar() {
     if (i >= qs.length) return fim();
@@ -26,8 +27,8 @@ export function rodarSessao({ id, titulo, qs, voltar, aoFim, refazer, inicio }) 
     definirGuarda(() => (i > 0 ? MSG_SAIR : null));
     app.innerHTML = `
       ${topbar(titulo, voltar)}
-      <div class="sessao-top"><span>Questão ${i + 1} de ${qs.length}</span><span>✓ ${acertos}</span></div>
-      ${barra((100 * i) / qs.length)}
+      ${trilhaRodada(qs.length, i, res)}
+      <div class="sessao-top"><span>Questão ${i + 1} de ${qs.length}</span><span class="sessao-placar">✓ ${acertos} · <b>+${xpTotal} XP</b></span></div>
       <section class="card q-card">
         <span class="tag nv-${q.level}">${NIVEIS[q.level]?.nome ?? ''}</span>
         <div id="q"></div>
@@ -38,6 +39,7 @@ export function rodarSessao({ id, titulo, qs, voltar, aoFim, refazer, inicio }) 
       q,
       (ok, dada) => {
         if (ok) acertos++;
+        res[i] = ok ? 1 : 0;
         const xp = St.registrarResposta(q, ok, dada);
         marcarVistas([q.prompt]);
         xpTotal += xp;
@@ -65,10 +67,7 @@ export function rodarSessao({ id, titulo, qs, voltar, aoFim, refazer, inicio }) 
     const msg = p === 100 ? 'GABARITOU! Que orgulho! 🏆' : p >= 70 ? 'Muito bom! Você está pegando o jeito. 💪' : p >= 40 ? 'Bom treino! Dá uma olhada nas resoluções e tenta de novo.' : 'Calma, faz parte! Relê a lição e tenta outra vez — eu acredito em você. 🐾';
     app.innerHTML = `
       ${topbar('Resultado', voltar)}
-      <section class="card center">
-        <div class="placar">${acertos}<small>/${qs.length}</small></div>
-        <span class="xp-pill">+${xpTotal} XP</span>
-      </section>
+      ${cartaoResultado(acertos, qs.length, xpTotal, res)}
       ${pipoca(msg)}
       <div class="row">
         <button class="btn primary" id="denovo">Treinar de novo</button>

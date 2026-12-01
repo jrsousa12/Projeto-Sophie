@@ -20,7 +20,9 @@ export function telaResultadoChefao({ res, xp, segundos, aviso, denovo }) {
   app.innerHTML = `
     ${topbar('Resultado do Chefão', '#/')}
     ${aviso ? `<div class="card aviso-chefao">${aviso}</div>` : ''}
-    <section class="card center">
+    <section class="card resultado chefao-res ${res.venceu ? 'venceu' : ''}">
+      <div class="chefao-res-ic" aria-hidden="true">${res.venceu ? '🏆' : '🐉'}</div>
+      <h2>${res.venceu ? 'Chefão derrotado!' : 'O Chefão resistiu'}</h2>
       <div class="placar">${res.acertos}<small>/${res.total}</small></div>
       <span class="xp-pill">+${xp} XP</span>
       <p class="small muted">Tempo usado: ${relogio(segundos)}</p>

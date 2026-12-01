@@ -1,20 +1,26 @@
 // Telas de boas-vindas e início.
-import { esc, fmt } from '../util.js';
+import { esc } from '../util.js';
 import { TRILHAS } from '../content/index.js';
-import { St, S, app, pipoca, barra } from './comum.js';
+import { St, S, app, pipoca } from './comum.js';
 import { lerRodada } from '../ondeparou.js';
 import { lerProva, restante, relogio, POR_TRILHA, TEMPO } from '../chefao.js';
 import { TAMANHO } from '../treino.js';
 import { cartaoInstalar } from '../instalar.js';
 import { cartaoTarefas } from './tarefas.js';
+import { lousa, mundo } from './lousa.js';
 
 
 export function telaBoasVindas(aoEntrar) {
   app.innerHTML = `
     <section class="welcome">
-      <div class="logo">n!</div>
-      <h1>Conta Comigo</h1>
-      <p class="muted">Fatorial, combinações e probabilidade — do jeito leve.</p>
+      <div class="welcome-lousa">
+        <span class="giz giz1" aria-hidden="true">C(n, p)</span>
+        <span class="giz giz3" aria-hidden="true">P(A) = n(A) / n(Ω)</span>
+        <div class="logo">n!</div>
+        <h1>Conta Comigo</h1>
+        <p>Fatorial, combinações e probabilidade — do jeito leve.</p>
+        <div class="welcome-chips"><span>📖 Lições</span><span>🎯 Missões</span><span>🕹️ Jogos</span></div>
+      </div>
       ${pipoca('Oi! Eu sou o <b>Pipoca</b> e vou estudar com você. Como você se chama?')}
       <form id="f" class="card">
         <input id="nome" class="num-input" maxlength="30" placeholder="Seu nome" autocomplete="given-name" required>
@@ -61,48 +67,19 @@ function cartaoChefao() {
 }
 
 export function telaInicio() {
-  const nv = St.nivelJogador();
   app.innerHTML = `
-    <header class="hero">
-      <div>
-        <p class="muted">Olá,</p>
-        <h1>${esc(S.name)} 👋</h1>
-      </div>
-      <div class="stats-mini">
-        <span title="Sequência de dias">🔥 ${St.streakAtual()}</span>
-        <span title="XP">⭐ ${fmt(S.xp)}</span>
-      </div>
-    </header>
-    <section class="card nivel">
-      <div class="nivel-top"><b>Nível ${nv}</b><span class="muted">${St.xpNoNivel()}/200 XP</span></div>
-      ${barra(St.xpNoNivel() / 2)}
-    </section>
+    ${lousa()}
     ${pipoca(frasePipoca())}
     ${cartaoContinuar()}
     ${cartaoTarefas()}
     ${cartaoInstalar()}
-    <h2 class="sec">Trilhas</h2>
-    <div class="lista">
-      ${TRILHAS.map((t) => {
-        const p = St.progressoTrilha(t);
-        return t.ativa
-          ? `<a class="card trilha" href="#/trilha/${t.id}">
-               <div class="trilha-ic">${t.icone}</div>
-               <div class="trilha-txt"><b>${t.titulo}</b><span class="muted">${t.desc}</span>${barra(p)}</div>
-               <span class="pct">${p}%</span>
-             </a>`
-          : `<div class="card trilha bloqueada">
-               <div class="trilha-ic">${t.icone}</div>
-               <div class="trilha-txt"><b>${t.titulo}</b><span class="muted">${t.desc}</span></div>
-               <span class="tag">em breve</span>
-             </div>`;
-      }).join('')}
-    </div>
-    <h2 class="sec">Atalhos</h2>
+    <div class="sec-linha"><h2 class="sec">Seus mundos</h2><span>${TRILHAS.filter((t) => t.ativa).length} trilhas</span></div>
+    <div class="lista">${TRILHAS.map(mundo).join('')}</div>
+    <h2 class="sec">Mais jeitos de treinar</h2>
     <div class="grid2">
       <a class="card atalho largo" href="#/treino"><span>🧠</span><b>Treino inteligente</b><small class="muted">${TAMANHO} questões escolhidas para você</small></a>
       ${cartaoChefao()}
-      <a class="card atalho" href="#/jogos"><span>🎮</span><b>Jogos</b></a>
-      <a class="card atalho" href="#/erros"><span>📕</span><b>Caderno de erros</b>${S.errors.length ? `<em class="badge">${S.errors.length}</em>` : ''}</a>
+      <a class="card atalho" href="#/jogos"><span>🕹️</span><b>Fliperama</b></a>
+      <a class="card atalho" href="#/erros"><span>📒</span><b>Caderno de erros</b>${S.errors.length ? `<em class="badge">${S.errors.length}</em>` : ''}</a>
     </div>`;
 }

@@ -29,6 +29,7 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - Fase 3: o dono testa o Modo Chefão (e os jogos da Etapa B, se ainda não testou).
 - Publicação: o ramo padrão do GitHub está como `ccr-e488291a-wno1ia`, por isso a etapa "publicar" da conferência é pulada; o site sai pelo publicador próprio do GitHub (Settings → Pages). Ajuste recomendado: Settings → General → Default branch = `main` e Settings → Pages → Source = GitHub Actions.
 - Como testar as tarefas: instalar o app do professor, mandar uma lista e uma meta para si mesmo pelo WhatsApp, fazer a tarefa no app da aluna, mandar o relatório e ver ✅/⏳ na aba Tarefas.
+- 01/12/2026: visual novo "caderno de missões" aprovado (prévia com 3 telas): fundo quadriculado, lousa com fórmulas de giz no topo, XP dourado, trilhas como "mundos" (violeta, turquesa, laranja) com medalhas bronze/prata/ouro por nível, botões que afundam, menu flutuante com ícones desenhados. Aba "Erros" virou "Caderno"; tela de jogos virou "Fliperama". Fonte especial ficou para depois (rede bloqueada). Cores só em `app-conta-comigo/css/tema.css` (usado pelos dois apps).
 
 ## Dicas e alertas guardados
 - `js/store.js` com 269 linhas (limite 300): na próxima vez que precisar crescer, propor a divisão antes de editar.
