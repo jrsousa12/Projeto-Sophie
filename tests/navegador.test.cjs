@@ -187,9 +187,14 @@ async function mexerNaPeca(p, nav, id) {
     if (!(await p.textContent('.arv-conta')).includes(`= ${folhas}`)) throw new Error(`lição ${id}: árvore com conta errada`);
   }
   if (await p.locator('.pd-casa').count()) {
-    for (const c of ['1,6', '2,5', '3,4', '4,3', '5,2', '6,1']) await p.click(`.pd-casa[data-c="${c}"]`);
+    // Marca as casas do 1º desafio da lição (lido do próprio conteúdo).
+    const trilha = { f: 'fatorial', c: 'combinacoes', p: 'probabilidade' }[id[0]];
+    const licao = (await import(`../app-conta-comigo/js/content/${trilha}/licoes/${id}.js`)).default;
+    const desafio = licao.cartoes.find((c) => c.peca && c.peca.tipo === 'dados').peca.desafios[0];
+    const { casasDoEvento } = await import('../app-conta-comigo/js/pecas/logica.js');
+    for (const c of casasDoEvento(desafio.teste)) await p.click(`.pd-casa[data-c="${c}"]`);
     await p.click('.pd-conferir');
-    if (!(await p.textContent('.pd-conta')).includes('Certinho')) throw new Error(`lição ${id}: soma 7 não conferiu`);
+    if (!(await p.textContent('.pd-conta')).includes('Certinho')) throw new Error(`lição ${id}: "${desafio.texto}" não conferiu`);
   }
   if (await p.locator('.peca').count()) await p.waitForTimeout(350), await nav.foto(p, `02-licao-${id}-peca`);
 }
