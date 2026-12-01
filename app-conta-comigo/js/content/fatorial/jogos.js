@@ -24,7 +24,7 @@ const MEMORIA_POOL = [
   ['4! − 3!', 18], ['2 · 3!', 12], [frac('5!', '4!'), 5], ['0! + 1!', 2],
 ];
 
-// 6 pares (expressão ↔ valor) com valores todos diferentes.
+// Pares (expressão ↔ valor) com valores todos diferentes.
 export function memoriaPares(qtd = 6) {
   const usados = new Set();
   const pares = [];

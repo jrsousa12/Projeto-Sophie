@@ -75,7 +75,9 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.goto(BASE + '#/jogo/memoria');
   await p.click('[data-modo="comb"]');
   await p.waitForSelector('[data-modo="comb"][aria-pressed="true"]');
+  if ((await p.locator('.carta.virada').count()) !== 16) throw new Error('memória: as 16 cartas deveriam começar abertas (espiada)');
   await foto(p, '04b-memoria-comb');
+  await p.waitForSelector('.mem-mesa.jogando', { timeout: 5000 });
   const cartas = () => p.locator('.carta');
   const n = await cartas().count();
   fora: for (let i = 0; i < n; i++) {

@@ -99,3 +99,7 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Minhas colinhas** (etapa 6): `#/colinhas`, as 18 colinhas num lugar só, com filtro e botão de imprimir.
 - **Acerto por semana** (etapa 7): `painel-professor/js/semanas.js`, 8 semanas juntando todos os relatórios, com frase de tendência.
 - **Assuntos com mais erros** (etapas 8 e 9): `painel-professor/js/assuntos.js`, os 3 assuntos com mais erros no relatório, cada um com o botão "Mandar tarefa sobre isso", que abre a aba Tarefas já com aluna, trilha, níveis, assunto e recado preenchidos (link `#/tarefas?al=…&sk=…`). Testes: `tests/assuntos.test.js` e `professor-navegador.test.cjs`.
+
+### ✅ Jogo da Memória e Simulador de Sorte repaginados (01/12/2026)
+- **Memória**: 8 pares (16 cartas, grade 4 × 4) sobre uma mesa; espiada com todas as cartas abertas e contagem 3, 2, 1 antes de valer; placar (pares, jogadas, recorde); verso com o Pipoca; etiqueta "conta" ou "valor" em cada carta. Recorde recomeça (era de 6 pares); medalha "Memória de elefante" passa a ser em até 16 jogadas.
+- **Simulador de Sorte**: "Mesa da Sorte" de feltro onde a moeda é jogada e os dados rolam em 3D (`js/games/sorte-mesa.js`, `css/jogos-mesa.css`); contador de lançamentos; o gráfico aparece quando param; o último lançamento mostrado também entra na contagem.

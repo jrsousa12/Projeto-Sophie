@@ -9,12 +9,14 @@ export const MODOS_MEMORIA = {
   misto: 'Misturado',
 };
 
-// 6 pares com valores todos diferentes; no misto, 3 de fatorial e 3 de combinações.
+export const PARES = 8; // 16 cartas (grade 4 × 4)
+
+// PARES pares com valores todos diferentes; no misto, metade de fatorial e metade de combinações.
 export function paresDoModo(modo) {
-  if (modo === 'comb') return memoriaParesComb(6);
+  if (modo === 'comb') return memoriaParesComb(PARES);
   if (modo === 'misto') {
-    const fat = memoriaPares(3);
-    return shuffle([...fat, ...memoriaParesComb(3, new Set(fat.map((p) => p.val)))]);
+    const fat = memoriaPares(PARES / 2);
+    return shuffle([...fat, ...memoriaParesComb(PARES / 2, new Set(fat.map((p) => p.val)))]);
   }
-  return memoriaPares(6);
+  return memoriaPares(PARES);
 }

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { GERADORES, LICOES, SITUACOES, sessao } from '../app-conta-comigo/js/content/combinacoes.js';
 import { memoriaParesComb } from '../app-conta-comigo/js/content/combinacoes/jogos.js';
-import { paresDoModo, MODOS_MEMORIA } from '../app-conta-comigo/js/games/memoria-pares.js';
+import { paresDoModo, MODOS_MEMORIA, PARES } from '../app-conta-comigo/js/games/memoria-pares.js';
 import { verificaGeradores, verificaLicoes, verificaSessoes, grupos, plain, conferePorGerador } from './ajudantes/questoes.js';
 import { NOVAS_BASICO } from '../app-conta-comigo/js/content/combinacoes/novas-basico.js';
 import { NOVAS_INTERMEDIARIO } from '../app-conta-comigo/js/content/combinacoes/novas-intermediario.js';
@@ -105,9 +105,9 @@ for (let i = 0; i < 300; i++) {
   }
   for (const modo of Object.keys(MODOS_MEMORIA)) {
     const pares = paresDoModo(modo);
-    assert.equal(pares.length, 6, modo);
-    assert.equal(new Set(pares.map((x) => x.val)).size, 6, `memória ${modo} com valores repetidos`);
-    if (modo === 'misto') assert.equal(pares.filter((x) => x.expr.startsWith('C(')).length, 3, 'misto sem 3 combinações');
+    assert.equal(pares.length, PARES, modo);
+    assert.equal(new Set(pares.map((x) => x.val)).size, PARES, `memória ${modo} com valores repetidos`);
+    if (modo === 'misto') assert.equal(pares.filter((x) => x.expr.startsWith('C(')).length, PARES / 2, 'misto sem metade de combinações');
   }
 }
 

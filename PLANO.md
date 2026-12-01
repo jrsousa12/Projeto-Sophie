@@ -7,6 +7,7 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 - **Visual novo** (caderno de missões) no celular, nos temas claro e escuro: início, trilha, questão, Fliperama, Chefão, perfil, app do professor e página de entrada.
 - **Modo Chefão** no celular da aluna (e os jogos da Fase 3, se ainda não testou).
 - **Sem repetição**: fazer 3 ou 4 rodadas do mesmo nível e ver se as questões mudam.
+- **Jogo da Memória** (16 cartas, espiada 3, 2, 1) e **Simulador de Sorte** (dados rolando na mesa): jogar no celular e ver se a espiada de 3 segundos é suficiente.
 - **Perguntas novas**: abrir Fatorial, Combinações e Probabilidade nos 3 níveis e ver se estão claras.
 
 ## ✅ App do professor com tarefas (01/12/2026, ramo `painel-professor`; falta o dono testar)

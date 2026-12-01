@@ -188,6 +188,7 @@
 - `app-conta-comigo/js/games/ordem.js` — Importa a ordem? — arranjo ou combinação, decida rápido.
 - `app-conta-comigo/js/games/relampago.js` — Fatorial Relâmpago — 60 segundos de contas rápidas.
 - `app-conta-comigo/js/games/sorte-calc.js` — // Simulador de Sorte: sorteios e contas (funções puras, testadas no Node).
+- `app-conta-comigo/js/games/sorte-mesa.js` — // Simulador de Sorte: mesa de feltro onde a moeda é jogada e os dados rolam (CSS 3D + Web Animations).
 - `app-conta-comigo/js/games/sorte.js` — Simulador de Sorte — lançar muitas vezes e comparar com a probabilidade teórica.
 
 ## Medalhas
@@ -207,7 +208,7 @@
 - 🍀 `probabilidade-dificil` Mestra da sorte — 7+ acertos no Difícil de Probabilidade
 - 🔥 `sequencia10` Em chamas — 10 acertos seguidos
 - ⚡ `relampago15` Raio — 15+ pontos no Fatorial Relâmpago
-- 🧠 `memoria` Memória de elefante — Jogo da Memória em até 12 jogadas
+- 🧠 `memoria` Memória de elefante — Jogo da Memória em até 16 jogadas
 - 🔀 `ordem13` Olho clínico — 13+ acertos no Importa a ordem?
 - 🧺 `espaco5` Nada escapa — 5 rodadas sem erro no Monte o Espaço Amostral
 - 📊 `sorte1000` Grandes números — Lançou 1.000 vezes no Simulador de Sorte
