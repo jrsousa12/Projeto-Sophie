@@ -3,8 +3,10 @@ import { esc, fmt } from '../util.js';
 import { TRILHAS } from '../content/index.js';
 import { St, S, app, pipoca, barra } from './comum.js';
 import { lerRodada } from '../ondeparou.js';
-import { lerProva, restante, relogio } from '../chefao.js';
+import { lerProva, restante, relogio, POR_TRILHA, TEMPO } from '../chefao.js';
+import { TAMANHO } from '../treino.js';
 import { cartaoInstalar } from '../instalar.js';
+import { cartaoTarefas } from './tarefas.js';
 
 
 export function telaBoasVindas(aoEntrar) {
@@ -54,7 +56,7 @@ function cartaoContinuar() {
 function cartaoChefao() {
   const p = lerProva();
   const s = p ? restante(p.ini) : 0;
-  const sub = p ? (s ? `Prova em andamento · resta ${relogio(s)}` : 'O tempo acabou: toque para ver o resultado') : 'Simulado: 12 questões em 20 minutos';
+  const sub = p ? (s ? `Prova em andamento · resta ${relogio(s)}` : 'O tempo acabou: toque para ver o resultado') : `Simulado: ${POR_TRILHA * TRILHAS.filter((t) => t.ativa).length} questões em ${TEMPO / 60} minutos`;
   return `<a class="card atalho largo chefao-atalho" href="#/chefao"><span>🐉</span><b>Modo Chefão</b><small class="muted">${sub}</small></a>`;
 }
 
@@ -77,6 +79,7 @@ export function telaInicio() {
     </section>
     ${pipoca(frasePipoca())}
     ${cartaoContinuar()}
+    ${cartaoTarefas()}
     ${cartaoInstalar()}
     <h2 class="sec">Trilhas</h2>
     <div class="lista">
@@ -97,7 +100,7 @@ export function telaInicio() {
     </div>
     <h2 class="sec">Atalhos</h2>
     <div class="grid2">
-      <a class="card atalho largo" href="#/treino"><span>🧠</span><b>Treino inteligente</b><small class="muted">10 questões escolhidas para você</small></a>
+      <a class="card atalho largo" href="#/treino"><span>🧠</span><b>Treino inteligente</b><small class="muted">${TAMANHO} questões escolhidas para você</small></a>
       ${cartaoChefao()}
       <a class="card atalho" href="#/jogos"><span>🎮</span><b>Jogos</b></a>
       <a class="card atalho" href="#/erros"><span>📕</span><b>Caderno de erros</b>${S.errors.length ? `<em class="badge">${S.errors.length}</em>` : ''}</a>

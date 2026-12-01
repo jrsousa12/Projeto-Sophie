@@ -14,26 +14,29 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
   - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 3 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
-  - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG a partir do SVG; `npm run preparar` avisa se o SVG mudou)
+  - Motor de variedade: `npm run variedade` (quantas versões diferentes cada tipo de questão gera; meta 15+; detalhes em `relatorios/variedade.md`)
+  - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG de `icons/icon.svg` e `icons/professor.svg`; `npm run preparar` avisa se um SVG mudou)
   - Trilha nova: `npm run nova-trilha -- <id> "Título"` (cria os arquivos a partir de `ferramentas/moldes/trilha/`, com exemplos `[MODELO]`, o teste e a entrada no mapa)
   - Varredura do código: `npm run varrer` (segredos, e-mails, conflitos, `console.log`, links quebrados, espaços; `-- --corrigir` arruma espaços e última linha; detalhes em `relatorios/varredura.md`)
   - Build: não há (o site publicado é montado por `ferramentas/montar-site.sh`)
 - **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png` e `icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
-- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`.
+- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); app do professor com tarefas pronto no ramo `painel-professor`; Proposta A (banco à mão) aprovada, é a próxima.
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
 ### Arquitetura
 - Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro".
-- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-chefao` (prova do Modo Chefão em andamento), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
-- **Painel sem servidor**: a aluna envia pelo WhatsApp o link `painel.html#r=<relatório em base64url>`. O painel guarda o histórico no `localStorage` do professor (chave `conta-comigo-painel-v1`) e aceita vários alunos.
+- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-chefao` (prova do Modo Chefão em andamento), `conta-comigo-vistas` (enunciados já vistos, `js/memoria.js`), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
+- **App do professor sem servidor**: a aluna envia pelo WhatsApp o link `professor/index.html#r=<relatório em base64url>`; o professor guarda o histórico no `localStorage` (chave `conta-comigo-painel-v1`) e aceita vários alunos. No caminho de volta, o professor manda `index.html#t=<tarefa>`; a tarefa fica no progresso da aluna (`tarefas`) e a situação volta no relatório (`tf`). Tarefas enviadas: chave `conta-comigo-professor-tarefas`.
 - **Exercícios gerados por funções**, com números sorteados, para evitar que a aluna decore respostas.
 
 ### Estrutura
 ```
-index.html / painel.html     app da aluna / painel do professor
-imprimir.html                lista ou prova para imprimir, com gabarito (link no painel)
-css/base.css, telas.css, jogos.css, extras.css, chefao.css, painel.css, imprimir.css
+index.html                   app da aluna
+professor/                   app do professor (index.html + manifest.json próprio; instala à parte): abas Relatórios e Tarefas
+painel.html                  endereço antigo: redireciona para professor/ (links velhos continuam valendo)
+imprimir.html                lista ou prova para imprimir, com gabarito (aba Imprimir do professor)
+css/base.css, telas.css, jogos.css, extras.css, chefao.css, painel.css, professor.css, imprimir.css
 js/app.js                    rotas (hash) e inicialização
 js/telas/*.js                telas (comum.js: toast, medalhas, trechos de HTML e guarda de saída; janela.js: perguntar())
 js/quiz.js                   componente de questão (mc, num, frac, steps)
@@ -41,14 +44,17 @@ js/fracao.js                 respostas em fração (equivalentes, decimal e %)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
 js/backup.js, ondeparou.js   cópia de segurança (código CC…) / rodada em andamento
-js/treino.js                 escolha do treino inteligente (função pura, testada no Node)
-js/chefao.js                 Modo Chefão: sorteio, correção no fim e relógio (telas: telas/chefao*.js; painel: painel-chefao.js)
+js/memoria.js                questões já vistas (o sorteio prefere inéditas; prática, Treino e Chefão)
+js/treino.js                 escolha do treino inteligente: TAMANHO = 15 questões (função pura, testada no Node)
+js/chefao.js                 Modo Chefão: 15 questões (5 por trilha, 1/2/2 por nível) em 25 min, vence com 75%; sorteio, correção no fim e relógio (telas: telas/chefao*.js; professor: professor/chefao.js)
+js/tarefas.js                tarefas do professor (lista ou meta, link #t=...): lógica pura dos dois apps (aluna: telas/tarefas.js)
+js/professor/                app do professor: app.js (abas), relatorios.js, chefao.js, tarefas.js (formulário), tarefas-lista.js
 js/ajustes.js, sons.js       letra, tema, sons e vibração (preferências do aparelho)
 js/instalar.js, atualizar.js botão Instalar / service worker e aviso de versão nova
 js/imprimir.js               folha para imprimir
-js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
+js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (exercicios-*.js e novas-*.js; + CLAUDE.md)
 js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
-tests/                       um teste por assunto, ajudantes/, mapa.json e rodar.js
+tests/                       um teste por assunto, ajudantes/ (conferePorGerador, avaliar, anagramas…), mapa.json e rodar.js
 ferramentas/                 motores: teoria (+ fichas/), offline, catalogo, icones, varrer, preparar, montar-site.sh
 .github/workflows/           conferência a cada envio e publicação no Pages
 HISTORICO.md / PLANO.md      feito / a fazer (NOTAS.md: decisões)
@@ -56,8 +62,8 @@ sw.js, manifest.json, icons/
 ```
 
 ## Planejamento
-- **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais e ferramentas do projeto).
-- **A fazer**: `PLANO.md` (por ora, só ideias para depois).
+- **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
+- **A fazer**: `PLANO.md` — testes do dono; app do professor com tarefas feito no ramo `painel-professor` (aguarda o dono testar); depois, banco escrito à mão (Proposta A, aprovada).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
 ---
@@ -101,7 +107,7 @@ sw.js, manifest.json, icons/
 
 ## 8. Motores e Automações
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Propor ao dono antes, registrar em "Comandos úteis" (seção 0) e manter pequeno (seção 1).
-- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados (com conferência); **molde de trilha nova** (`ferramentas/nova-trilha.js` + `ferramentas/moldes/trilha/`); **trava dos gerados**; **comando único** `npm run preparar` (e `npm run conferir`); **varredura do código** (`ferramentas/varrer.js`); **conferência e publicação no GitHub** (`.github/workflows/publicar.yml` + `ferramentas/montar-site.sh`, versão do cache pela impressão digital do site); **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
+- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de variedade** (`ferramentas/variedade.js`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados (com conferência); **molde de trilha nova** (`ferramentas/nova-trilha.js` + `ferramentas/moldes/trilha/`); **trava dos gerados**; **comando único** `npm run preparar` (e `npm run conferir`); **varredura do código** (`ferramentas/varrer.js`); **conferência e publicação no GitHub** (`.github/workflows/publicar.yml` + `ferramentas/montar-site.sh`, versão do cache pela impressão digital do site); **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
 - **Não precisa (por ora)**: motor de item único e trava de leitura, porque não há dados em linhas enormes.
 - **Tipos que valem a pena**: comando único de build; validador/auditor; gerador de conteúdo; motor de teoria e de cálculo com uma ficha por área (`motor-teoria.md`); moldes e kit de peças; catálogo/índice; extrator de dados; motor de item único (`motor-questao.md`); correção em lote; gerados automáticos (nunca editar à mão); revisão em lote (capturas de muitas telas de uma vez); memória do projeto (`NOTAS.md`; acima de ~150 linhas, mover o que já foi feito para um histórico).
 - **Testes guardados**: todo teste criado numa tarefa vira arquivo permanente, um por assunto (ex.: `tests/<assunto>.test.js`). Antes de criar, procurar um teste existente e ampliá-lo.

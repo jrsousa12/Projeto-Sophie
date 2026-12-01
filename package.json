@@ -9,6 +9,7 @@
     "test:tudo": "node tests/rodar.js --tudo",
     "test:navegador": "node tests/navegador.test.cjs",
     "teoria": "node ferramentas/teoria.js",
+    "variedade": "node ferramentas/variedade.js",
     "offline": "node ferramentas/offline.js",
     "catalogo": "node ferramentas/catalogo.js",
     "icones": "node ferramentas/icones.cjs",

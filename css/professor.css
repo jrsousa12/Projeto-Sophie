@@ -1,0 +1,24 @@
+/* App do professor: abas e formulário de tarefas (o resto vem de painel.css). */
+.abas { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; justify-content: center; padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--line); }
+.abas a { flex: 1; max-width: 200px; text-align: center; padding: 10px 8px; border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--muted); white-space: nowrap; }
+.abas a.ativo { background: #0f8a7e; color: #fff; }
+.form-tarefa fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 10px; margin: 0 0 12px; }
+.form-tarefa legend { font-weight: 700; padding: 0 4px; }
+.form-tarefa .opcao { display: inline-flex; align-items: center; gap: 6px; margin: 6px 14px 6px 0; }
+.form-tarefa .campo { display: block; font-weight: 700; margin-bottom: 12px; }
+.form-tarefa input:not([type=checkbox]):not([type=radio]), .form-tarefa select, .form-tarefa textarea, .link-tarefa {
+  display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); box-sizing: border-box; }
+.form-tarefa input[hidden] { display: none !important; }
+.form-tarefa textarea { min-height: 70px; resize: vertical; }
+.pronto { border: 2px solid var(--ok); }
+.pronto .link-tarefa { margin: 12px 0 8px; font-size: 13px; }
+.tarefas-p { list-style: none; padding: 0; margin: 0; }
+.tarefa-p { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tarefa-p:last-child { border-bottom: 0; }
+.tarefa-p small { display: block; margin-top: 2px; }
+.tarefa-acoes { display: flex; align-items: center; gap: 6px; }
+.selo { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.selo.ok { background: var(--ok-soft); } .selo.pend { background: var(--pri-soft); }
+.selo.atraso { background: var(--warn-soft); } .selo.env { background: var(--line); }
+.btn.mini { padding: 4px 10px; min-height: 0; font-size: 13px; }

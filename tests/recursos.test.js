@@ -38,18 +38,18 @@ assert.ok(prioridade(p, 'a', agora, 0) > prioridade(p, 'b', agora, 0), 'mais err
 const v = { ...vazio(), skills: { a: [5, 10], b: [5, 10] }, vistos: { a: agora - 10 * 864e5, b: agora } };
 assert.ok(prioridade(v, 'a', agora, 0) > prioridade(v, 'b', agora, 0), 'visto há mais tempo = mais prioridade');
 
-// 4) Escolha: 10 questões, até 4 do caderno (meia XP), sem repetir enunciado.
+// 4) Escolha: 15 questões, até 4 do caderno (meia XP), sem repetir enunciado.
 for (let k = 0; k < 30; k++) {
   const s = { ...vazio(), lessons: { fatorial: { f1: true }, combinacoes: { c1: true } }, best: { fatorial: { basico: 7 } } };
   s.errors = Array.from({ length: 7 }, (_, i) => ({ q: { prompt: `erro ${i}`, skill: 'f-calculo', level: 'basico', trilha: 'fatorial' }, dada: '', at: i, hits: i % 2 }));
   const qs = escolherTreino(s, TRILHAS, N);
-  assert.equal(qs.length, 10, 'treino tem 10 questões');
+  assert.equal(qs.length, 15, 'treino tem 15 questões');
   assert.equal(qs.filter((q) => q.review).length, 4, 'até 4 do caderno de erros');
-  assert.equal(new Set(qs.map((q) => q.prompt)).size, 10, 'sem enunciado repetido');
+  assert.equal(new Set(qs.map((q) => q.prompt)).size, 15, 'sem enunciado repetido');
   assert.ok(qs.every((q) => q.level && q.trilha && q.skill), 'toda questão tem nível, trilha e habilidade');
   assert.ok(qs.every((q) => ['fatorial', 'combinacoes'].includes(q.trilha)), 'só trilhas começadas');
   assert.ok(!qs.some((q) => q.level === 'dificil'), 'difícil ainda bloqueado');
-  assert.equal(escolherTreino(vazio(), TRILHAS, N).length, 10, 'sem histórico também dá 10');
+  assert.equal(escolherTreino(vazio(), TRILHAS, N).length, 15, 'sem histórico também dá 15');
 }
 
 console.log('OK recursos: cópia de segurança (CC1 e CC2, códigos ruins recusados) e treino inteligente.');

@@ -3,19 +3,21 @@
 import { shuffle } from './util.js';
 import { corrigir } from './quiz.js';
 
-export const TEMPO = 20 * 60; // segundos
-export const POR_NIVEL = { basico: 1, intermediario: 2, dificil: 1 }; // por trilha
+export const TEMPO = 25 * 60; // segundos
+export const POR_NIVEL = { basico: 1, intermediario: 2, dificil: 2 }; // por trilha
+export const POR_TRILHA = Object.values(POR_NIVEL).reduce((a, b) => a + b, 0); // 5
 export const PARA_VENCER = 0.75; // 75% de acerto derrota o Chefão
 export const XP_BONUS = 50;
 
-// Sorteia a prova: em cada trilha ativa, 1 básica, 2 intermediárias e 1 difícil.
+// Sorteia a prova: em cada trilha ativa, 1 básica, 2 intermediárias e 2 difíceis.
 // Questões passo a passo ficam de fora (elas corrigem cada passo na hora).
+// Com `memoria`, prefere questões que a aluna ainda não viu.
 // As alternativas já saem embaralhadas, para a ordem não mudar ao voltar na questão.
-export function montarProva(trilhas) {
+export function montarProva(trilhas, memoria = null) {
   const qs = [];
   for (const t of trilhas.filter((x) => x.ativa)) {
     for (const [nivel, n] of Object.entries(POR_NIVEL)) {
-      const simples = t.sessao(nivel, n + 6).filter((q) => q.type !== 'steps');
+      const simples = t.sessao(nivel, n + 6, memoria).filter((q) => q.type !== 'steps');
       qs.push(...simples.slice(0, n));
     }
   }

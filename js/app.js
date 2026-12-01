@@ -10,6 +10,7 @@ import { telaCopia } from './telas/copia.js';
 import { telaAjustes } from './telas/ajustes.js';
 import { telaTreino } from './telas/treino.js';
 import { telaChefao } from './telas/chefao.js';
+import { telaTarefa, receberDoLink } from './telas/tarefas.js';
 import { aplicarAjustes } from './ajustes.js';
 import { registrarServiceWorker } from './atualizar.js';
 import { jogoRelampago } from './games/relampago.js';
@@ -42,11 +43,13 @@ const rotas = [
   [/^#\/ajustes$/, telaAjustes],
   [/^#\/treino$/, telaTreino],
   [/^#\/chefao$/, () => telaChefao(ctx)],
+  [/^#\/tarefa\/(\w+)$/, telaTarefa],
 ];
 
 let anterior = location.hash || '#/';
 
 async function router() {
+  if (location.hash.startsWith('#t=')) history.replaceState(null, '', receberDoLink(location.hash));
   const g = lerGuarda()?.();
   if (g) {
     const sair = await perguntar(g, 'Sair', 'Continuar aqui');

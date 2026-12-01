@@ -1,6 +1,6 @@
-// Painel do professor: tentativas do Modo Chefão (simulado das 3 trilhas).
-import { esc, pct } from './util.js';
-import { TRILHAS, getTrilha } from './content/index.js';
+// App do professor: tentativas do Modo Chefão (simulado das 3 trilhas).
+import { esc, pct } from '../util.js';
+import { TRILHAS, getTrilha } from '../content/index.js';
 
 const data = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
 const tempo = (s) => `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`;
@@ -11,7 +11,7 @@ export function secaoChefao(r) {
   const ch = r.ch || [];
   if (!ch.length) {
     return `<section class="card full"><h2>🐉 Modo Chefão (simulado)</h2>
-      <p class="muted">Ainda não fez nenhum simulado. São 12 questões (4 de cada trilha) em 20 minutos, com correção só no fim.</p></section>`;
+      <p class="muted">Ainda não fez nenhum simulado. São 15 questões (5 de cada trilha) em 25 minutos, com correção só no fim.</p></section>`;
   }
   const vistos = new Set(ch.flatMap((c) => Object.keys(c.tr || {})));
   const ids = TRILHAS.map((t) => t.id).filter((id) => vistos.has(id));
