@@ -12,7 +12,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Servidor local: `npm start` (http://localhost:8080)
   - Testes rápidos: `npm test` (conteúdo das trilhas e estrutura, menos de 1 segundo)
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
-  - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 2 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
+  - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 3 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
   - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG a partir do SVG; `npm run preparar` avisa se o SVG mudou)
   - Trilha nova: `npm run nova-trilha -- <id> "Título"` (cria os arquivos a partir de `ferramentas/moldes/trilha/`, com exemplos `[MODELO]`, o teste e a entrada no mapa)
@@ -25,7 +25,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 
 ### Arquitetura
 - Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro".
-- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
+- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-chefao` (prova do Modo Chefão em andamento), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
 - **Painel sem servidor**: a aluna envia pelo WhatsApp o link `painel.html#r=<relatório em base64url>`. O painel guarda o histórico no `localStorage` do professor (chave `conta-comigo-painel-v1`) e aceita vários alunos.
 - **Exercícios gerados por funções**, com números sorteados, para evitar que a aluna decore respostas.
 
@@ -33,7 +33,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 ```
 index.html / painel.html     app da aluna / painel do professor
 imprimir.html                lista ou prova para imprimir, com gabarito (link no painel)
-css/base.css, telas.css, jogos.css, extras.css, painel.css, imprimir.css
+css/base.css, telas.css, jogos.css, extras.css, chefao.css, painel.css, imprimir.css
 js/app.js                    rotas (hash) e inicialização
 js/telas/*.js                telas (comum.js: toast, medalhas, trechos de HTML e guarda de saída; janela.js: perguntar())
 js/quiz.js                   componente de questão (mc, num, frac, steps)
@@ -42,6 +42,7 @@ js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
 js/backup.js, ondeparou.js   cópia de segurança (código CC…) / rodada em andamento
 js/treino.js                 escolha do treino inteligente (função pura, testada no Node)
+js/chefao.js                 Modo Chefão: sorteio, correção no fim e relógio (telas: telas/chefao*.js; painel: painel-chefao.js)
 js/ajustes.js, sons.js       letra, tema, sons e vibração (preferências do aparelho)
 js/instalar.js, atualizar.js botão Instalar / service worker e aviso de versão nova
 js/imprimir.js               folha para imprimir
@@ -55,8 +56,8 @@ sw.js, manifest.json, icons/
 ```
 
 ## Planejamento
-- **Feito**: `HISTORICO.md` (Fases 1 e 2, recursos gerais, Fase 3 Etapa A, ferramentas do projeto).
-- **A fazer**: `PLANO.md` (agora: Fase 3, Etapa B — jogos; depois Etapa C — Modo Chefão).
+- **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais e ferramentas do projeto).
+- **A fazer**: `PLANO.md` (por ora, só ideias para depois).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
 ---

@@ -18,6 +18,8 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - 30/11/2026: o dono pediu trazer dos outros projetos (feito): cópia de segurança, sair com confirmação, continuar de onde parou, aviso de versão nova, botão Instalar, treino inteligente, ajustes e lista/prova para imprimir. Ficaram de fora: vários alunos no mesmo aparelho, arquivo cifrado e editor de questões (exercícios são sorteados por funções).
 - 30/11/2026: respostas em fração aceitam equivalentes, decimal arredondado (mín. 2 casas) e porcentagem (mín. 1 casa): 1/3 aceita 0,33 e 33,3%.
 
+- 01/12/2026: Modo Chefão (Etapa C) decidido pelo dono: 12 questões (4 por trilha) em 20 min; correção só no fim; mistura dos 3 níveis (1/2/1 por trilha); resultado com histórico no painel. Feito.
+
 ## Para revisar com o dono
 - Fichas do motor de teoria (`ferramentas/fichas/*.json`): ideias erradas escritas pelo Claude; o dono deve conferir se batem com os erros que vê nas aulas. A de Probabilidade já está em uso.
-- Etapa B da Fase 3: o dono testa os 2 jogos novos (Espaço Amostral e Simulador de Sorte) antes da Etapa C (Modo Chefão).
+- Fase 3: o dono testa o Modo Chefão (e os jogos da Etapa B, se ainda não testou).

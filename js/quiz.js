@@ -8,7 +8,7 @@ export const respostaTexto = (q) =>
   q.answerText ?? (typeof q.answer === 'number' ? fmt(q.answer) : q.type === 'frac' ? textoFracao(q.answer) : q.answer);
 
 // Devolve { ok, dica }. A dica só aparece nas respostas em fração.
-function corrigir(sub, dada) {
+export function corrigir(sub, dada) {
   if (sub.type === 'frac') return corrigirFracao(sub.answer, dada);
   if (sub.type === 'num') return { ok: dada !== '' && Number(norm(dada)) === Number(sub.answer) };
   return { ok: dada === String(sub.answer) };

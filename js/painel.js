@@ -2,6 +2,7 @@
 import { esc, fmt, pct, fromB64Url } from './util.js';
 import { TRILHAS, NIVEIS, SKILLS } from './content/index.js';
 import { MEDALHAS } from './store.js';
+import { secaoChefao } from './painel-chefao.js';
 
 const KEY = 'conta-comigo-painel-v1';
 const el = document.getElementById('painel');
@@ -127,6 +128,8 @@ function render(nome) {
         🔥 Maior sequência de acertos: <b>${r.br ?? 0}</b></p>
         <div class="medalhas-p">${MEDALHAS.filter((m) => r.md?.includes(m.id)).map((m) => `<span>${m.icon} ${m.nome}</span>`).join('') || '<span class="muted">Nenhuma ainda</span>'}</div>
       </section>
+
+      ${secaoChefao(r)}
 
       <section class="card full">
         <h2>Erros recentes (${r.ne} no caderno de erros)</h2>

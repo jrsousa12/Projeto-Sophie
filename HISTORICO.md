@@ -35,6 +35,15 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Simulador de Sorte** (`js/games/sorte.js` + `sorte-calc.js`): moeda, dado e soma de 2 dados, 10/100/1.000 vezes; gráfico obtido × teórico e histórico da maior diferença (Lei dos Grandes Números).
 - Medalhas "Nada escapa" e "Grandes números"; recordes no relatório e no painel; teste `tests/jogos-probabilidade.test.js` e navegador com os 5 jogos.
 
+### ✅ Fase 3, Etapa C — Modo Chefão
+- **Simulado cronometrado** (`#/chefao`; `js/chefao.js` + `js/telas/chefao.js` e `chefao-resultado.js`): 12 questões, 4 de cada trilha (1 básica, 2 intermediárias e 1 difícil; sem passo a passo), em 20 minutos.
+- Correção **só no fim**, como prova: pode pular e voltar pelo mapa das questões; avisa das questões em branco ao entregar; o tempo esgotado entrega sozinho.
+- A prova continua depois de fechar o app (o relógio segue correndo); se o tempo acabou fora, corrige ao voltar.
+- Resultado por trilha, correção comentada de cada questão, sugestão da trilha a reforçar. As respostas contam no progresso e os erros vão para o caderno.
+- 75% (9 de 12) derrota o Chefão: +50 XP e medalha "Chefão derrotado" 🐉.
+- Histórico das tentativas na tela do Chefão e no painel do professor (data, nota por trilha, tempo).
+- Testes: `tests/chefao.test.js` e `tests/chefao-navegador.test.cjs`.
+
 ### ✅ Projeto (ferramentas e processo)
 - Protocolo-token: arquivos pequenos, testes guardados e seletivos (`tests/mapa.json`), barra de contexto, trava dos gerados.
 - Motores: teoria, lista offline, catálogo, ícones, molde de trilha nova, comando único `npm run preparar`.

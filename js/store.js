@@ -20,6 +20,7 @@ const base = () => ({
   hadErrors: false,
   games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 }, ordem: { best: 0, plays: 0 },
     espaco: { best: 0, plays: 0 }, sorte: { plays: 0, lanc: 0 } },
+  chefao: [],          // Modo Chefão: [{ t: data em ms, a: acertos, n: total, s: segundos, tr: { fatorial: [certas, total] } }]
   medals: {},
   run: 0,
   bestRun: 0,
@@ -141,6 +142,12 @@ export function registrarMelhor(tid, nivel, acertos) {
   save();
 }
 
+// Guarda uma tentativa do Modo Chefão (as 20 últimas).
+export function registrarChefao(reg) {
+  S.chefao = [...S.chefao, reg].slice(-20);
+  save();
+}
+
 export function progressoTrilha(t) {
   if (!t.ativa) return 0;
   const lidas = t.licoes.filter((l) => S.lessons[t.id]?.[l.id]).length;
@@ -170,6 +177,7 @@ export const MEDALHAS = [
   { id: 'ordem13', icon: '🔀', nome: 'Olho clínico', desc: '13+ acertos no Importa a ordem?' },
   { id: 'espaco5', icon: '🧺', nome: 'Nada escapa', desc: '5 rodadas sem erro no Monte o Espaço Amostral' },
   { id: 'sorte1000', icon: '📊', nome: 'Grandes números', desc: 'Lançou 1.000 vezes no Simulador de Sorte' },
+  { id: 'chefao', icon: '🐉', nome: 'Chefão derrotado', desc: '9+ acertos (de 12) no Modo Chefão' },
   { id: 'faxina', icon: '🧹', nome: 'Faxina', desc: 'Zerou o caderno de erros' },
   { id: 'streak3', icon: '📅', nome: 'Constância', desc: 'Estudou 3 dias seguidos' },
 ];
@@ -182,6 +190,7 @@ const REGRAS = {
   ordem13: () => S.games.ordem.best >= 13,
   espaco5: () => S.games.espaco.best >= 5,
   sorte1000: () => S.games.sorte.lanc >= 1000,
+  chefao: () => S.chefao.some((c) => c.a >= Math.ceil(0.75 * c.n)),
   faxina: () => S.hadErrors && S.errors.length === 0,
   streak3: () => S.streak.n >= 3,
 };
@@ -237,6 +246,7 @@ export function montarRelatorio() {
       e: S.games.espaco.best, ep: S.games.espaco.plays,
       sl: S.games.sorte.lanc, sp: S.games.sorte.plays,
     },
+    ch: S.chefao.slice(-10),
     md: Object.keys(S.medals),
     ne: S.errors.length,
     e: S.errors.slice(0, 8).map((e) => ({

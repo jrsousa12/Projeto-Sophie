@@ -1,0 +1,23 @@
+/* Modo Chefão: prova cronometrada, mapa das questões e resultado */
+.relogio { font-variant-numeric: tabular-nums; color: var(--ink); }
+.relogio.pouco { color: var(--bad); animation: pisca 1s step-end infinite; }
+@keyframes pisca { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .relogio.pouco { animation: none; } }
+
+.chefao-mapa { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 12px; }
+.chefao-mapa button {
+  min-height: 36px; border-radius: 10px; border: 2px solid var(--line);
+  background: var(--card); color: var(--muted); font-weight: 700; cursor: pointer;
+}
+.chefao-mapa button.feita { background: var(--pri-soft); color: var(--pri); border-color: var(--pri-soft); }
+.chefao-mapa button.atual { border-color: var(--pri); color: var(--ink); }
+
+.chefao-atalho { border: 2px solid var(--pri-soft); }
+.chefao-hist { padding: 12px 14px; }
+.aviso-chefao { background: var(--warn-soft); color: var(--ink); }
+
+.chefao-trilha { display: flex; justify-content: space-between; margin: 10px 0 4px; }
+.chefao-corr { border-left: 6px solid var(--line); }
+.chefao-corr.ok { border-left-color: var(--ok); }
+.chefao-corr.bad { border-left-color: var(--bad); }
+.chefao-corr .erro-q { margin: 6px 0; }

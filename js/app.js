@@ -9,6 +9,7 @@ import { telaPerfil, telaRelatorio } from './telas/perfil.js';
 import { telaCopia } from './telas/copia.js';
 import { telaAjustes } from './telas/ajustes.js';
 import { telaTreino } from './telas/treino.js';
+import { telaChefao } from './telas/chefao.js';
 import { aplicarAjustes } from './ajustes.js';
 import { registrarServiceWorker } from './atualizar.js';
 import { jogoRelampago } from './games/relampago.js';
@@ -40,6 +41,7 @@ const rotas = [
   [/^#\/copia$/, telaCopia],
   [/^#\/ajustes$/, telaAjustes],
   [/^#\/treino$/, telaTreino],
+  [/^#\/chefao$/, () => telaChefao(ctx)],
 ];
 
 let anterior = location.hash || '#/';

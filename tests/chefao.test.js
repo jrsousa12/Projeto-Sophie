@@ -1,0 +1,51 @@
+// Modo Chefão: sorteio da prova, correção no fim, nota por trilha e relógio (sem navegador).
+import assert from 'node:assert/strict';
+import { TEMPO, POR_NIVEL, montarProva, corrigirProva, restante, relogio } from '../js/chefao.js';
+import { respostaTexto } from '../js/quiz.js';
+import { TRILHAS } from '../js/content/index.js';
+
+const ativas = TRILHAS.filter((t) => t.ativa);
+const porTrilha = Object.values(POR_NIVEL).reduce((a, b) => a + b, 0);
+assert.equal(porTrilha, 4, '4 questões por trilha');
+assert.equal(TEMPO, 20 * 60, '20 minutos');
+
+for (let k = 0; k < 40; k++) {
+  const qs = montarProva(TRILHAS);
+  assert.equal(qs.length, porTrilha * ativas.length, 'prova com 12 questões');
+  assert.equal(new Set(qs.map((q) => q.prompt)).size, qs.length, 'sem enunciado repetido');
+  assert.ok(!qs.some((q) => q.type === 'steps'), 'sem questão passo a passo');
+  for (const t of ativas) {
+    for (const [nivel, n] of Object.entries(POR_NIVEL)) {
+      assert.equal(qs.filter((q) => q.trilha === t.id && q.level === nivel).length, n, `${t.id}/${nivel}: ${n} questão(ões)`);
+    }
+  }
+  for (const q of qs.filter((x) => x.options)) {
+    assert.ok(q.options.map(String).includes(String(q.answer)), 'alternativa certa continua entre as opções');
+  }
+
+  // Tudo certo (escrito como o app mostra a resposta), tudo em branco e no limite de 75%.
+  const certas = qs.map((q) => (q.type === 'num' ? respostaTexto(q) : String(q.answer)));
+  const r = corrigirProva(qs, certas);
+  assert.equal(r.acertos, qs.length, 'respostas certas são aceitas: ' + r.itens.filter((x) => !x.ok).map((x) => x.q.prompt).join(' | '));
+  assert.ok(r.venceu);
+  for (const t of ativas) assert.deepEqual(r.porTrilha[t.id], [4, 4], `nota de ${t.id}`);
+
+  const branco = corrigirProva(qs, qs.map(() => '  '));
+  assert.equal(branco.acertos, 0, 'em branco não conta');
+  assert.ok(branco.itens.every((x) => x.dada === ''), 'em branco vira texto vazio');
+
+  const oito = certas.map((c, i) => (i < 8 ? c : ''));
+  assert.equal(corrigirProva(qs, oito).venceu, false, '8 de 12 não derrota o Chefão');
+  const nove = certas.map((c, i) => (i < 9 ? c : ''));
+  assert.equal(corrigirProva(qs, nove).venceu, true, '9 de 12 derrota o Chefão');
+}
+
+// Relógio: conta a partir do início e para no zero.
+const ini = Date.now();
+assert.equal(restante(ini, ini), TEMPO);
+assert.equal(restante(ini, ini + 61_500), TEMPO - 61);
+assert.equal(restante(ini, ini + 999_999_999), 0, 'tempo esgotado fica em zero');
+assert.equal(relogio(1200), '20:00');
+assert.equal(relogio(65), '01:05');
+
+console.log('OK chefao: prova de 12 questões (4 por trilha, 1/2/1 por nível), correção no fim, 75% para vencer e relógio.');

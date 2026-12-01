@@ -7,6 +7,7 @@
     "fracao.test.js",
     "jogos-probabilidade.test.js",
     "recursos.test.js",
+    "chefao.test.js",
     "teoria.test.js",
     "estrutura.test.js",
     "ferramentas.test.js",
@@ -21,7 +22,9 @@
     "js/quiz.js": [
       "fracao.test.js",
       "navegador.test.cjs",
-      "recursos-navegador.test.cjs"
+      "recursos-navegador.test.cjs",
+      "chefao.test.js",
+      "chefao-navegador.test.cjs"
     ],
     "js/content/probabilidade": [
       "probabilidade.test.js",
@@ -51,7 +54,8 @@
       "ferramentas.test.js",
       "navegador.test.cjs",
       "recursos-navegador.test.cjs",
-      "recursos.test.js"
+      "recursos.test.js",
+      "chefao.test.js"
     ],
     "js/util.js": [
       "fatorial.test.js",
@@ -74,7 +78,8 @@
     "js/": [
       "estrutura.test.js",
       "navegador.test.cjs",
-      "recursos-navegador.test.cjs"
+      "recursos-navegador.test.cjs",
+      "chefao-navegador.test.cjs"
     ],
     "css/": [
       "estrutura.test.js",
@@ -98,7 +103,8 @@
       "ferramentas.test.js",
       "navegador.test.cjs",
       "recursos-navegador.test.cjs",
-      "recursos.test.js"
+      "recursos.test.js",
+      "chefao-navegador.test.cjs"
     ],
     "js/games/espaco-dados.js": [
       "jogos-probabilidade.test.js",
@@ -174,6 +180,19 @@
     ],
     ".github/": [
       "ferramentas.test.js"
+    ],
+    "js/chefao.js": [
+      "chefao.test.js",
+      "chefao-navegador.test.cjs"
+    ],
+    "js/telas/chefao": [
+      "chefao-navegador.test.cjs"
+    ],
+    "js/painel-chefao.js": [
+      "chefao-navegador.test.cjs"
+    ],
+    "css/chefao.css": [
+      "chefao-navegador.test.cjs"
     ]
   }
 }
