@@ -4,6 +4,7 @@ import { TRILHAS, NIVEIS, SKILLS } from '../../app-conta-comigo/js/content/index
 import { MEDALHAS } from '../../app-conta-comigo/js/store.js';
 import { secaoChefao } from './chefao.js';
 import { secaoTarefas } from './tarefas-lista.js';
+import { secaoSemanas } from './semanas.js';
 
 const KEY = 'conta-comigo-painel-v1';
 const el = document.getElementById('painel');
@@ -106,6 +107,8 @@ export function render(nome) {
         </div>
         <div class="legenda"><span><i style="background:var(--pri)"></i>respondidas</span><span><i style="background:var(--ok)"></i>certas</span></div>
       </section>
+
+      ${secaoSemanas(lista)}
 
       <section class="card full">
         <h2>Acerto por habilidade</h2>

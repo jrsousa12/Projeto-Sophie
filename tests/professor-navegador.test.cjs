@@ -76,6 +76,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await pc.goto(link);
   await pc.waitForSelector('.kpis');
   confere(await pc.locator('text=Tarefas do professor (1 de 2 feitas)').count(), 'relatório sem o resumo das tarefas');
+  confere((await pc.locator('.semanas .semana').count()) === 8, 'relatório sem o gráfico de acerto por semana (8 colunas)');
   await pc.click('#abas a[data-aba="tarefas"]');
   await pc.waitForSelector('#lista .tarefa-p');
   confere((await pc.locator('#lista .selo.ok').count()) === 1 && (await pc.locator('#lista .selo.pend').count()) === 1, 'aba Tarefas sem ✅ e ⏳');
