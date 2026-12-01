@@ -106,7 +106,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await cel.waitForSelector('#ft');
   await nav.semRolagemLateral(cel, 'professor/tarefas no celular');
 
-  // 8) Cada app abre sem internet depois do primeiro acesso (service worker próprio ligado).
+  // 8) Cada app é instalável sozinho (manifesto próprio) e abre sem internet (service worker próprio ligado).
   const { chromium } = require('playwright');
   const b2 = await chromium.launch();
   for (const [url, seletor] of [[BASE + 'index.html', '#nome'], [PROF + 'index.html#/tarefas', '#ft']]) {
@@ -117,6 +117,12 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     await pg.reload();
     await pg.waitForSelector(seletor);
     await pg.waitForTimeout(300);
+    // Instalável sozinho: o Chrome não aponta erro e usa o manifesto da própria pasta.
+    const cdp = await ctx.newCDPSession(pg);
+    const { installabilityErrors: e } = await cdp.send('Page.getInstallabilityErrors');
+    const { url: manif } = await cdp.send('Page.getAppManifest');
+    confere(!e.length, `${url} não é instalável: ${JSON.stringify(e)}`);
+    confere(manif === new URL('manifest.json', url).href, `${url} usa o manifesto errado: ${manif}`);
     await ctx.setOffline(true);
     await pg.reload();
     confere(await pg.locator(seletor).count(), `${url} não abriu sem internet`);
@@ -130,5 +136,5 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     console.log('FALHOU professor-navegador:\n- ' + erros.join('\n- '));
     process.exit(1);
   }
-  console.log('OK professor-navegador: lista e meta pelo link, aluna cumpre, relatório volta com ✅ e ⏳, endereços antigos e offline dos 2 apps.');
+  console.log('OK professor-navegador: lista e meta pelo link, aluna cumpre, relatório volta com ✅ e ⏳, endereços antigos, 2 apps instaláveis e offline.');
 })().catch((e) => { console.error('FALHOU professor-navegador:', e.message); process.exit(1); });
