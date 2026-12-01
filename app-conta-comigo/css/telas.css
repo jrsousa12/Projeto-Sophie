@@ -1,4 +1,4 @@
-/* Telas: trilhas, lições, questões, erros, perfil e boas-vindas. */
+/* Telas: trilhas, lições, erros, perfil e boas-vindas (a questão fica em questao.css). */
 /* trilhas */
 .trilha { display: flex !important; align-items: center; gap: 14px; }
 .trilha-ic {
@@ -67,38 +67,7 @@
 .q-prompt .tabela th, .q-prompt .tabela td { padding: 4px 10px; }
 .check-title { margin-bottom: 10px; font-size: 17px; }
 
-/* questão */
-.sessao-top { display: flex; justify-content: space-between; font-weight: 600; color: var(--muted); font-size: 14px; }
-.q-card { margin-top: 12px; }
-.q-prompt { font-size: 19px; margin: 8px 0 16px; line-height: 1.6; }
-.num-input {
-  width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; border-radius: 12px;
-  border: 2px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 12px;
-}
-.num-input:focus { outline: none; border-color: var(--pri); }
-.num-input.ok { border-color: var(--ok); background: var(--ok-soft); }
-.num-input.bad { border-color: var(--bad); background: var(--bad-soft); }
-.options { display: grid; gap: 10px; margin-bottom: 12px; }
-.opt {
-  font: inherit; font-size: 17px; text-align: left; padding: 13px 16px; border-radius: 12px;
-  border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
-}
-.opt.sel { border-color: var(--pri); background: var(--pri-soft); }
-.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
-.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
-.verificar { width: 100%; }
-.feedback { border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
-.feedback.ok { background: var(--ok-soft); }
-.feedback.bad { background: var(--bad-soft); }
-.solucao { margin-top: 8px; }
-.solucao summary { cursor: pointer; font-weight: 600; color: var(--muted); }
-.solucao > div { margin-top: 8px; line-height: 2; overflow-x: auto; }
-.xp-pill { display: inline-block; background: var(--pri); color: var(--pri-ink); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 14px; }
-.passo { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; }
-.passo .q-prompt { font-size: 17px; margin: 4px 0 12px; }
-.passo-nota { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-.placar { font-size: 56px; font-weight: 900; color: var(--pri); }
-.placar small { font-size: 24px; color: var(--muted); }
+/* questão: fica em questao.css */
 
 /* erros */
 .erro-q { margin-bottom: 6px; line-height: 1.8; }
