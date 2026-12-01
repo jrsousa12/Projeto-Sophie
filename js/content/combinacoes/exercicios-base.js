@@ -22,17 +22,24 @@ function pfc() {
   };
 }
 
+// Alfabetos das senhas: quantos símbolos há e até quantas posições a conta fica boa à mão.
+const ALFABETOS = [
+  { n: 10, k: [2, 5], nome: (k) => `senhas de ${k} dígitos (de 0 a 9)`, simb: 'dígitos' },
+  { n: 26, k: [2, 4], nome: (k) => `códigos de ${k} letras (usando as 26 letras do alfabeto)`, simb: 'letras' },
+  { n: 5, k: [2, 4], nome: (k) => `códigos de ${k} vogais (A, E, I, O, U)`, simb: 'vogais' },
+];
+
 function senha() {
-  const k = rnd(3, 4), rep = Math.random() < 0.5;
-  const v = rep ? 10 ** k : prod(10, 10 - k);
-  const fatores = rep ? Array(k).fill(10).join(' · ') : cadeia(10, 10 - k);
+  const a = pick(ALFABETOS), k = rnd(...a.k), rep = Math.random() < 0.5;
+  const v = rep ? a.n ** k : prod(a.n, a.n - k);
+  const fatores = rep ? Array(k).fill(a.n).join(' · ') : cadeia(a.n, a.n - k);
   return {
     skill: 'c-pfc', type: 'num',
-    prompt: `Quantas senhas de ${k} dígitos (de 0 a 9) existem ${rep ? '<b>podendo repetir</b> dígitos' : '<b>sem repetir</b> dígitos'}?`,
+    prompt: `Quantos ${a.nome(k)} existem ${rep ? `<b>podendo repetir</b> ${a.simb}` : `<b>sem repetir</b> ${a.simb}`}?`,
     answer: v,
     solution: rep
-      ? `Cada posição tem 10 opções: ${fatores} = <b>${fmt(v)}</b>`
-      : `Cada dígito usado sai das opções: ${fatores} = <b>${fmt(v)}</b>`,
+      ? `Cada posição tem ${a.n} opções: ${fatores} = <b>${fmt(v)}</b>`
+      : `Cada símbolo usado sai das opções: ${fatores} = <b>${fmt(v)}</b>`,
   };
 }
 
@@ -48,7 +55,7 @@ function ordemMC() {
 }
 
 function cSimples() {
-  const n = rnd(4, 8), p = rnd(2, 3);
+  const n = rnd(5, 12), p = rnd(2, Math.min(4, n - 2));
   return {
     skill: 'c-formula', type: 'num',
     prompt: `Calcule <b>C(${n}, ${p})</b>`,
@@ -76,9 +83,15 @@ function cProp() {
 
 // ---------- INTERMEDIÁRIO ----------
 
+const CARGOS = [
+  [(n) => `Um clube com ${n} sócios`, 'um presidente e um tesoureiro'],
+  [(n) => `Um time com ${n} jogadores`, 'um capitão e um vice-capitão'],
+  [(n) => `Uma banda com ${n} músicos`, 'um líder e um porta-voz'],
+];
+
 function arranjo() {
   if (Math.random() < 0.5) {
-    const n = rnd(5, 10);
+    const n = rnd(5, 14);
     return {
       skill: 'c-arranjo', type: 'num',
       prompt: `Uma corrida tem ${n} atletas. De quantas formas diferentes pode ficar o pódio (1º, 2º e 3º lugares)?`,
@@ -86,10 +99,10 @@ function arranjo() {
       solution: `As posições são diferentes → arranjo.<br>A(${n}, 3) = ${cadeia(n, n - 3)} = <b>${fmt(arr(n, 3))}</b>`,
     };
   }
-  const n = rnd(5, 12);
+  const n = rnd(5, 14), [quem, cargos] = pick(CARGOS);
   return {
     skill: 'c-arranjo', type: 'num',
-    prompt: `Um clube com ${n} sócios vai eleger um presidente e um tesoureiro. Quantos resultados são possíveis?`,
+    prompt: `${quem(n)} vai escolher ${cargos}. Quantos resultados são possíveis?`,
     answer: arr(n, 2),
     solution: `Cargos diferentes → arranjo.<br>A(${n}, 2) = ${n} · ${n - 1} = <b>${fmt(arr(n, 2))}</b>`,
   };
@@ -113,7 +126,7 @@ function comissao() {
 }
 
 function apertos() {
-  const n = rnd(5, 15);
+  const n = rnd(4, 20);
   return {
     skill: 'c-problemas', type: 'num',
     prompt: `Numa reunião com ${n} pessoas, cada uma cumprimenta todas as outras com um aperto de mão, uma única vez. Quantos apertos de mão acontecem?`,
@@ -133,7 +146,7 @@ function propSim() {
 }
 
 function decisao() {
-  const n = rnd(5, 9);
+  const n = rnd(5, 14);
   const A = arr(n, 2), Cv = comb(n, 2);
   const ehA = Math.random() < 0.5;
   const prompt = ehA

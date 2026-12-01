@@ -1,9 +1,9 @@
 // Combinações — geradores novos do nível intermediário (ampliação de variedade).
-import { rnd, fmt, comb, arr, cadeia } from '../../util.js';
+import { rnd, pick, fmt, comb, arr, cadeia } from '../../util.js';
 import { contaC } from './exercicios-base.js';
 
 function numerosDistintos() {
-  const m = rnd(5, 9), k = rnd(2, 3);
+  const m = rnd(4, 9), k = rnd(2, 4);
   const digitos = Array.from({ length: m }, (_, i) => i + 1).join(', ');
   return {
     skill: 'c-arranjo', type: 'num',
@@ -25,7 +25,7 @@ function stifel() {
 }
 
 function retasPontos() {
-  const n = rnd(5, 10);
+  const n = rnd(4, 12);
   const tri = Math.random() < 0.5;
   const p = tri ? 3 : 2;
   return {
@@ -37,7 +37,7 @@ function retasPontos() {
 }
 
 function campeonato() {
-  const n = rnd(6, 12);
+  const n = rnd(4, 16);
   if (Math.random() < 0.5) {
     return {
       skill: 'c-problemas', type: 'num',
@@ -55,12 +55,15 @@ function campeonato() {
 }
 
 // Erros típicos: usar combinação, elevar ao cubo e multiplicar n · 3.
+const PROVAS = [(n) => `Numa corrida com ${n} atletas`, (n) => `Numa prova de natação com ${n} nadadores`,
+  (n) => `Num torneio de xadrez com ${n} jogadores`, (n) => `Numa competição de skate com ${n} skatistas`];
+
 function podioMC() {
-  const n = rnd(5, 8);
+  const n = rnd(5, 12);
   const certa = fmt(arr(n, 3));
   return {
     skill: 'c-arranjo', type: 'mc',
-    prompt: `Numa corrida com ${n} atletas, quantos pódios diferentes (ouro, prata e bronze) são possíveis?`,
+    prompt: `${pick(PROVAS)(n)}, quantos pódios diferentes (ouro, prata e bronze) são possíveis?`,
     options: [certa, fmt(comb(n, 3)), fmt(n ** 3), fmt(3 * n)],
     answer: certa,
     solution: `As medalhas são diferentes, então a ordem importa → arranjo, sem repetir atleta.<br>A(${n}, 3) = ${n} · ${n - 1} · ${n - 2} = <b>${certa}</b>.<br>C(${n}, 3) = ${comb(n, 3)} só contaria quem subiu no pódio, sem dizer quem ganhou o quê.`,

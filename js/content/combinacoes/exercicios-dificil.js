@@ -25,10 +25,10 @@ function peloMenos() {
   };
 }
 
-const POLIGONOS = { 5: 'pentágono', 6: 'hexágono', 7: 'heptágono', 8: 'octógono', 9: 'eneágono', 10: 'decágono', 12: 'dodecágono', 20: 'icoságono' };
+const POLIGONOS = { 4: 'quadrilátero', 5: 'pentágono', 6: 'hexágono', 7: 'heptágono', 8: 'octógono', 9: 'eneágono', 10: 'decágono', 12: 'dodecágono', 20: 'icoságono' };
 
 function diagonais() {
-  const n = pick([5, 6, 7, 8, 9, 10, 12, 15, 20]);
+  const n = rnd(4, 20);
   const nome = POLIGONOS[n] ? `um <b>${POLIGONOS[n]}</b> (${n} lados)` : `um polígono convexo de <b>${n} lados</b>`;
   const v = comb(n, 2) - n;
   return {
@@ -40,7 +40,7 @@ function diagonais() {
 }
 
 function triangulos() {
-  const n = rnd(7, 12), k = rnd(3, 4);
+  const n = rnd(6, 12), k = rnd(3, 5);
   const v = comb(n, 3) - comb(k, 3);
   return {
     skill: 'c-restricao', type: 'num',
@@ -51,7 +51,7 @@ function triangulos() {
 }
 
 function eqC2() {
-  const m = rnd(5, 14), K = comb(m, 2);
+  const m = rnd(4, 20), K = comb(m, 2);
   return {
     skill: 'c-formula', type: 'num',
     prompt: `Se <b>C(n, 2) = ${K}</b>, quanto vale n?`,

@@ -8,6 +8,7 @@ import { NOVAS_BASICO } from '../js/content/combinacoes/novas-basico.js';
 import { NOVAS_INTERMEDIARIO } from '../js/content/combinacoes/novas-intermediario.js';
 import { NOVAS_DIFICIL } from '../js/content/combinacoes/novas-dificil.js';
 import { fact, fmt } from '../js/util.js';
+import { contarVersoes, META } from '../ferramentas/variedade.js';
 
 const total = verificaGeradores(GERADORES);
 verificaLicoes(LICOES);
@@ -44,8 +45,11 @@ function rotas(a, b, volta) {
 }
 const confsC = {
   caminhos: (q, t) => q.answer === rotas(nums(t)[0], nums(t)[1], t.includes('ida e volta')),
-  senhaRepete: (q, t) => q.answer === (t.includes('letras') ? 26 : 10) ** nums(t)[0],
-  cMC: (q, t) => q.answer === fmt(grupos(nums(t)[0], 3)),
+  senhaRepete: (q, t) => {
+    if (t.includes('verdadeiro ou falso')) return q.answer === 2 ** nums(t)[0];
+    return q.answer === (t.includes('letras') ? 26 : t.includes('vogais') ? 5 : 10) ** nums(t)[0];
+  },
+  cMC: (q, t) => q.answer === fmt(grupos(nums(t)[0], nums(t)[1])),
   arranjoCalc: (q, t) => { const [n, p] = nums(t); return q.answer === fact(n) / fact(n - p); },
   complementarMC: (q, t) => {
     const [n, p] = nums(t), val = (o) => { const [a, b] = nums(o); return b > a ? 0 : grupos(a, b); };
@@ -67,6 +71,25 @@ const confsC = {
   },
 };
 conferidas += conferePorGerador([...NOVAS_BASICO, ...NOVAS_INTERMEDIARIO, ...NOVAS_DIFICIL], confsC);
+
+// Senhas (básico): outra fórmula (n! / (n − k)! em BigInt) ou potência, conforme pode repetir.
+const fatB = (n) => (n <= 1 ? 1n : BigInt(n) * fatB(n - 1));
+const contaSenhas = (n, k, rep) => (rep ? n ** k : Number(fatB(n) / fatB(n - k)));
+const senha = GERADORES.basico.find((g) => g.name === 'senha');
+conferidas += conferePorGerador([senha], {
+  senha: (q, t) => {
+    const n = t.includes('letras') ? 26 : t.includes('vogais') ? 5 : 10;
+    return q.answer === contaSenhas(n, nums(t).find((x) => x >= 2 && x <= 5), t.includes('podendo repetir'));
+  },
+}, 60);
+
+// Banco sem repetição (PLANO.md, Etapa 2): todo tipo de Combinações gera pelo menos META versões diferentes.
+for (const [nivel, gens] of Object.entries(GERADORES)) {
+  for (const g of gens) {
+    const v = contarVersoes(g);
+    assert.ok(v >= META, `${nivel}/${g.name}: só ${v} versões (meta ${META}+; ver npm run variedade)`);
+  }
+}
 
 // Situações do jogo "Importa a ordem?"
 assert.ok(SITUACOES.filter((x) => x.a).length >= 10 && SITUACOES.filter((x) => !x.a).length >= 10, 'situações desequilibradas');

@@ -2,7 +2,7 @@
 import { rnd, fmt, frac, comb } from '../../util.js';
 
 function comissaoPresidente() {
-  const n = rnd(6, 10), p = rnd(3, 4);
+  const n = rnd(5, 12), p = rnd(3, Math.min(5, n - 1));
   const v = comb(n, p) * p;
   return {
     skill: 'c-restricao', type: 'num',
@@ -13,7 +13,7 @@ function comissaoPresidente() {
 }
 
 function naoJuntas() {
-  const n = rnd(6, 10), p = rnd(3, 4);
+  const n = rnd(6, 12), p = rnd(3, 5);
   const v = comb(n, p) - comb(n - 2, p - 2);
   return {
     skill: 'c-restricao', type: 'num',
@@ -35,7 +35,7 @@ function maximoUma() {
 }
 
 function eqA2() {
-  const m = rnd(5, 15), K = m * (m - 1);
+  const m = rnd(4, 20), K = m * (m - 1);
   return {
     skill: 'c-arranjo', type: 'num',
     prompt: `Se <b>A(n, 2) = ${K}</b>, quanto vale n?`,
@@ -45,7 +45,7 @@ function eqA2() {
 }
 
 function ladosDiagonais() {
-  const n = rnd(5, 15), D = (n * (n - 3)) / 2;
+  const n = rnd(4, 20), D = (n * (n - 3)) / 2;
   return {
     skill: 'c-problemas', type: 'num',
     prompt: `Um polígono convexo tem <b>${D} diagonais</b>. Quantos lados ele tem?`,

@@ -23,7 +23,9 @@ Medição: ~5.700 enunciados no total, mas 35 dos 99 tipos geram 8 ou menos (Fat
 - ✅ Motor feito (01/12/2026). Medição com meta 15: 65 tipos abaixo (Fatorial 30, Combinações 20, Probabilidade 15).
 - ✅ Fatorial feito (01/12/2026): os 33 tipos com 15+ versões (mais números, 2 a 5 jeitos de perguntar, palavras, nomes, matérias e cenas novas). O `tests/fatorial.test.js` falha se algum tipo cair abaixo de 15.
 - ⏸️ Dono confere: abrir o Fatorial nos 3 níveis e ver se as perguntas novas estão claras.
-- Depois: Combinações (20) e Probabilidade (15), com a mesma trava no teste de cada trilha.
+- ✅ Combinações feito (01/12/2026): os 33 tipos com 15+ versões (números maiores onde a conta segue boa à mão; senhas com vogais, letras e gabarito de V ou F; pódios e cargos em contextos novos; `C(n, 2)` na múltipla escolha). O `tests/combinacoes.test.js` falha se algum tipo cair abaixo de 15.
+- ⏸️ Dono confere: abrir Combinações nos 3 níveis e ver se as perguntas novas estão claras.
+- Depois: Probabilidade (15), com a mesma trava no teste.
 
 ## 💡 Ideias para depois
 - Banco de questões escritas à mão (contexto do dia a dia, estilo vestibular/ENEM), revisadas pelo dono (Etapa 3 do plano do banco; adiada em 01/12/2026).

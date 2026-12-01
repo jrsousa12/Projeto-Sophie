@@ -21,8 +21,27 @@ function caminhos() {
 }
 
 function senhaRepete() {
-  if (Math.random() < 0.5) {
-    const k = rnd(2, 4), v = 10 ** k;
+  const r = Math.random();
+  if (r < 0.25) {
+    const n = rnd(4, 10), v = 2 ** n;
+    return {
+      skill: 'c-pfc', type: 'num',
+      prompt: `Uma prova tem ${n} questões de <b>verdadeiro ou falso</b>. De quantas maneiras diferentes dá para preencher o gabarito, respondendo todas?`,
+      answer: v,
+      solution: `Cada questão tem 2 opções (V ou F), e as respostas podem se repetir: ${Array(n).fill(2).join(' · ')} = <b>${fmt(v)}</b>.`,
+    };
+  }
+  if (r < 0.5) {
+    const k = rnd(2, 5), v = 5 ** k;
+    return {
+      skill: 'c-pfc', type: 'num',
+      prompt: `Quantos códigos de ${k} vogais (A, E, I, O, U) existem se as vogais <b>podem se repetir</b>?`,
+      answer: v,
+      solution: `Cada posição tem 5 opções: ${Array(k).fill(5).join(' · ')} = <b>${fmt(v)}</b>.`,
+    };
+  }
+  if (r < 0.75) {
+    const k = rnd(2, 6), v = 10 ** k;
     return {
       skill: 'c-pfc', type: 'num',
       prompt: `Quantas senhas de ${k} dígitos (de 0 a 9) existem se os dígitos <b>podem se repetir</b>?`,
@@ -41,7 +60,18 @@ function senhaRepete() {
 
 // Erros típicos: esquecer de dividir por 3!, dividir só por 3 e multiplicar n · 3.
 function cMC() {
-  const n = rnd(5, 9);
+  const n = rnd(5, 12);
+  if (Math.random() < 0.5) {
+    // Erros típicos com p = 2: esquecer de dividir por 2, fazer n · n e fazer n · (n + 1) / 2.
+    const certa = fmt(comb(n, 2));
+    return {
+      skill: 'c-formula', type: 'mc',
+      prompt: `Quanto vale <b>C(${n}, 2)</b>?`,
+      options: [certa, fmt(arr(n, 2)), fmt(n * n), fmt((n * (n + 1)) / 2)],
+      answer: certa,
+      solution: `C(${n}, 2) = ${frac(`${n} · ${n - 1}`, '2 · 1')} = ${frac(fmt(n * (n - 1)), 2)} = <b>${certa}</b>.<br>Lembre: o de cima desce ${n} · ${n - 1} (não ${n} · ${n}), e divide por 2! = 2.`,
+    };
+  }
   const certa = fmt(comb(n, 3));
   return {
     skill: 'c-formula', type: 'mc',
@@ -53,7 +83,7 @@ function cMC() {
 }
 
 function arranjoCalc() {
-  const n = rnd(5, 10), p = rnd(2, 3);
+  const n = rnd(4, 12), p = rnd(2, 4);
   const v = arr(n, p);
   return {
     skill: 'c-arranjo', type: 'num',
@@ -65,7 +95,7 @@ function arranjoCalc() {
 
 // Erros típicos: trocar n por n − p, somar 1 no p ou inverter a ordem dos números.
 function complementarMC() {
-  const n = rnd(8, 12), p = rnd(2, 3);
+  const p = rnd(2, 4), n = rnd(2 * p + 2, 15);
   const certa = `C(${n}, ${n - p})`;
   return {
     skill: 'c-propriedade', type: 'mc',

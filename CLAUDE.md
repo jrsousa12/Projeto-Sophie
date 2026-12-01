@@ -61,7 +61,7 @@ sw.js, manifest.json, icons/
 - **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
 - **A fazer**: `PLANO.md` — banco de questões sem repetição:
   - Etapa 1 ✅ feita: `js/memoria.js`, chave `conta-comigo-vistas`; `criarSessao` prefere inéditas (prática, Treino e Chefão). ⏸️ dono testa.
-  - Etapa 2: motor `npm run variedade` ✅; Fatorial ✅ (33 tipos com 15+, travado no teste) ⏸️ dono confere; depois Combinações (20 tipos abaixo de 15) e Probabilidade (15).
+  - Etapa 2: motor `npm run variedade` ✅; Fatorial ✅ e Combinações ✅ (33 tipos cada com 15+, travado no teste) ⏸️ dono confere; depois Probabilidade (15 tipos abaixo de 15).
   - Depois: banco escrito à mão (adiado).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
