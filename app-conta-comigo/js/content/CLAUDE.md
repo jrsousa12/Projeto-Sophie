@@ -25,11 +25,12 @@ Os caminhos `js/...` daqui são dentro de `app-conta-comigo/` (o app do professo
 ## Lição
 ```js
 // formato novo (cartões, tela em js/telas/licao.js):
-{ id, titulo, resumo, cartoes: [{ titulo?, html } | { pergunta: <questão mc> }], colinha, check }
+{ id, titulo, resumo, cartoes: [{ titulo?, html, peca? } | { pergunta: <questão mc> }], colinha, check }
 // formato antigo (texto corrido), até a lição ser reescrita:
 { id, titulo, resumo, html, check }
 ```
 - Cartões: 4 a 10, uma ideia curta em cada; ao menos 1 **pergunta rápida** (mc, 4 alternativas, sem XP e sem caderno de erros). Depois vêm a **colinha** (resumo curto em `<ul>`) e o teste rápido `check` (vale XP).
+- **Peças interativas** (`peca`, em `js/pecas/`, contas em `logica.js`): `{ tipo: 'fatorial', inicio?, max?, objeto?, nome? }`, `{ tipo: 'arvore', unidade?, etapas: [{ nome, itens }] }` (2 ou 3 etapas, até 24 caminhos) e `{ tipo: 'dados', desafios: [{ texto, teste: (a, b) => bool }] }`.
 - Os blocos `.formula`, `.exemplo` (exemplo resolvido) e `.armadilha` (erro comum) continuam obrigatórios, em algum cartão (ou no `html`). Os testes conferem tudo isso.
 
 ## Escrita

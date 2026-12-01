@@ -2,6 +2,7 @@
 // Formato antigo (só `html`): texto corrido, como antes, até a lição ser reescrita.
 import { getTrilha, getLicao } from '../content/index.js';
 import { montarQuestao } from '../quiz.js';
+import { montarPeca } from '../pecas/index.js';
 import { St, app, checar, topbar } from './comum.js';
 
 export function telaLicao(tid, lid) {
@@ -100,7 +101,8 @@ function licaoEmCartoes(t, l, idx, fim) {
         fim();
       });
     } else {
-      cartao.innerHTML = `${p.titulo ? `<h3 class="lc-rotulo">${p.titulo}</h3>` : ''}${p.html}`;
+      cartao.innerHTML = `${p.titulo ? `<h3 class="lc-rotulo">${p.titulo}</h3>` : ''}${p.html}${p.peca ? '<div class="peca"></div>' : ''}`;
+      if (p.peca) montarPeca(cartao.querySelector('.peca'), p.peca);
     }
     cartao.scrollIntoView?.({ block: 'nearest' });
   };

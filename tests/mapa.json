@@ -14,7 +14,8 @@
     "varrer.test.js",
     "memoria.test.js",
     "tarefas.test.js",
-    "banco.test.js"
+    "banco.test.js",
+    "pecas.test.js"
   ],
   "mapa": {
     "app-conta-comigo/js/fracao.js": [
@@ -298,6 +299,16 @@
     ],
     "ferramentas/banco.js": [
       "banco.test.js"
+    ],
+    "app-conta-comigo/js/pecas/": [
+      "combinacoes.test.js",
+      "fatorial.test.js",
+      "navegador.test.cjs",
+      "pecas.test.js",
+      "probabilidade.test.js"
+    ],
+    "tests/pecas.test.js": [
+      "pecas.test.js"
     ]
   }
 }

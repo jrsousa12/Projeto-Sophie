@@ -27,6 +27,11 @@ export const LICOES = [
 <p><b>n! é o número de jeitos de organizar n objetos diferentes em fila.</b></p>`,
       },
       {
+        titulo: 'Brinque com o n',
+        html: `<p>Arraste o controle e veja quantos jeitos existem de arrumar os livros. Repare como o número dispara!</p>`,
+        peca: { tipo: 'fatorial', inicio: 3, max: 10, objeto: '📚', nome: 'livros' },
+      },
+      {
         pergunta: {
           skill: 'f-calculo', type: 'mc',
           prompt: 'De quantas formas dá para pendurar <b>4 fotos diferentes</b> em fila na parede?',

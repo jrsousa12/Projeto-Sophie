@@ -163,6 +163,7 @@ async function passarCartoes(p, nav, id) {
       await p.locator('.lc-q .opt').first().click();
       await p.click('.lc-q .verificar');
     }
+    await mexerNaPeca(p, nav, id);
     await nav.semRolagemLateral(p, `lição ${id}, cartão ${n + 1}`);
     if (n === 0 || (await p.locator('.colinha, .lc-q .feedback').count())) await p.waitForTimeout(350), await nav.foto(p, `02-licao-${id}-cartao${n + 1}`);
     await p.click('.lc-prox');
@@ -172,4 +173,23 @@ async function passarCartoes(p, nav, id) {
     }
   }
   if (!(await p.locator('#check').count())) throw new Error(`lição ${id}: não chegou ao teste rápido`);
+}
+
+// Peças interativas: mexe em cada uma e confere a resposta na tela.
+async function mexerNaPeca(p, nav, id) {
+  if (await p.locator('.pf-range').count()) {
+    await p.locator('.pf-range').evaluate((r) => { r.value = '5'; r.dispatchEvent(new Event('input')); });
+    if (!(await p.textContent('.pf-conta')).includes('120')) throw new Error(`lição ${id}: 5! não mostrou 120`);
+  }
+  if (await p.locator('.arv-abrir').count()) {
+    while (await p.locator('.arv-abrir').isVisible()) await p.click('.arv-abrir');
+    const folhas = await p.locator('.arv-no.fim').count();
+    if (!(await p.textContent('.arv-conta')).includes(`= ${folhas}`)) throw new Error(`lição ${id}: árvore com conta errada`);
+  }
+  if (await p.locator('.pd-casa').count()) {
+    for (const c of ['1,6', '2,5', '3,4', '4,3', '5,2', '6,1']) await p.click(`.pd-casa[data-c="${c}"]`);
+    await p.click('.pd-conferir');
+    if (!(await p.textContent('.pd-conta')).includes('Certinho')) throw new Error(`lição ${id}: soma 7 não conferiu`);
+  }
+  if (await p.locator('.peca').count()) await p.waitForTimeout(350), await nav.foto(p, `02-licao-${id}-peca`);
 }
