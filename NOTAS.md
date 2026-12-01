@@ -26,3 +26,9 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 ## Para revisar com o dono
 - Fichas do motor de teoria (`ferramentas/fichas/*.json`): ideias erradas escritas pelo Claude; o dono deve conferir se batem com os erros que vê nas aulas. A de Probabilidade já está em uso.
 - Fase 3: o dono testa o Modo Chefão (e os jogos da Etapa B, se ainda não testou).
+- App do professor (ramo `painel-professor`): ainda **não publicado**; só vai para o site ao juntar com o ramo principal (o Claude abre o pedido de junção, "pull request", quando o dono pedir).
+- Como testar as tarefas: instalar o app do professor, mandar uma lista e uma meta para si mesmo pelo WhatsApp, fazer a tarefa no app da aluna, mandar o relatório e ver ✅/⏳ na aba Tarefas.
+
+## Dicas e alertas guardados
+- `js/store.js` com 269 linhas (limite 300): na próxima vez que precisar crescer, propor a divisão antes de editar.
+- Banco escrito à mão (Proposta A) é outro assunto: começar numa conversa nova (`/clear` antes).
