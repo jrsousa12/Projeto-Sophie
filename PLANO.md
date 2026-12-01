@@ -20,7 +20,8 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 - ✅ **Etapa 1**: lição em cartões (`js/telas/licao.js`, `css/licao.css`), com perguntas rápidas, colinha e teste rápido. Piloto: Fatorial, lição 1. ⏸️ Dono confere no celular.
 - ✅ **Etapa 2**: peças que a aluna mexe (`js/pecas/`): n! crescendo (Fatorial 1), árvore de possibilidades (Combinações 1) e tabela 6×6 de dois dados (Probabilidade 1). ⏸️ Dono confere no celular.
 - ✅ **Etapa 3**: lições separadas (`<trilha>/licoes/<id>.js`), as 6 de Fatorial em cartões e relatório de revisão (`npm run licoes` → `relatorios/licoes.md`). ⏸️ Dono revisa o relatório.
-- **Etapas 4 e 5**: Combinações e Probabilidade em cartões (c1 e p1 já estão).
+- ✅ **Etapa 4**: as 6 lições de Combinações em cartões (c2 a c6 reescritas, com 2 perguntas rápidas e colinha cada). ⏸️ Dono revisa em `relatorios/licoes.md`.
+- **Etapa 5**: Probabilidade em cartões (p1 já está).
 - **Etapa 6**: "Minhas colinhas" (todos os resumos num lugar só).
 - **Etapas 7, 8 e 9** (professor): gráfico de acertos por semana, os 3 assuntos com mais erros e botão "mandar tarefa sobre isso".
 
