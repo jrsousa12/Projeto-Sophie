@@ -16,7 +16,7 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 
 ## ✅ Proposta A — Banco à mão, 1º lote (01/12/2026; 54 aprovadas pelo dono)
 - ⏸️ Dono testa: fazer rodadas de prática e um Chefão e ver se aparecem as questões com situação (1 ou 2 por rodada).
-- ⏳ 2º lote escrito (01/12/2026): mais 54 questões (b7–b12, i7–i12, d7–d12 em cada trilha), conferidas por força bruta e pelo motor de teoria, com `revisada: false`. Dono revisa em `relatorios/banco.md` e diz os códigos aprovados.
+- ✅ 2º lote (01/12/2026): mais 54 questões (b7–b12, i7–i12, d7–d12 em cada trilha), aprovadas pelo dono. Banco com 108 no app.
 
 ## 💡 Ideias para depois
 - Sincronização em tempo real do painel, o que exigiria um backend.

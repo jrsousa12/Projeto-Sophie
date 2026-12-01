@@ -21,7 +21,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Varredura do código: `npm run varrer` (segredos, e-mails, conflitos, `console.log`, links quebrados, espaços; `-- --corrigir` arruma espaços e última linha; detalhes em `relatorios/varredura.md`)
   - Build: não há (o site publicado é montado por `ferramentas/montar-site.sh`)
 - **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `app-conta-comigo/js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` de `app-conta-comigo/sw.js` e `painel-professor/sw.js`, `CATALOGO.md`, `<app>/icons/*.png` e `<app>/icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
-- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); apps separados (aluna e professor) como no projeto do 9º ano; Proposta A (banco à mão): 1º lote de 54 aprovado e no app.
+- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); apps separados (aluna e professor) como no projeto do 9º ano; Proposta A (banco à mão): 1º e 2º lotes aprovados (108 questões no app).
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
@@ -61,7 +61,7 @@ HISTORICO.md / PLANO.md      feito / a fazer (NOTAS.md: decisões)
 
 ## Planejamento
 - **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
-- **A fazer**: `PLANO.md` — testes do dono (app do professor e apps separados); banco à mão: 1º lote aprovado (próximo: 2º lote, se o dono quiser).
+- **A fazer**: `PLANO.md` — testes do dono (app do professor e apps separados); banco à mão: 1º e 2º lotes aprovados (108 questões).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
 ---
