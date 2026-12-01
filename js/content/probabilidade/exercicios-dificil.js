@@ -35,11 +35,15 @@ function comVsSem() {
       : `Sem reposição, sobram ${n - 1} bolas e ${a - 1} verdes: ${frac(a, n)} · ${frac(a - 1, n - 1)} = ${frac(num, den)}`);
 }
 
-const DUAS_CARTAS = [['dois ases', 4, 'há 4 ases'], ['dois reis', 4, 'há 4 reis'], ['duas cartas de copas', 13, 'há 13 cartas de copas'], ['duas cartas de espadas', 13, 'há 13 cartas de espadas'], ['duas figuras (valete, dama ou rei)', 12, 'há 12 figuras']];
+const DUAS_CARTAS = [['dois ases', 4, 'há 4 ases'], ['dois reis', 4, 'há 4 reis'], ['duas damas', 4, 'há 4 damas'], ['dois valetes', 4, 'há 4 valetes'],
+  ['duas cartas de copas', 13, 'há 13 cartas de copas'], ['duas cartas de espadas', 13, 'há 13 cartas de espadas'],
+  ['duas cartas de ouros', 13, 'há 13 cartas de ouros'], ['duas cartas de paus', 13, 'há 13 cartas de paus'],
+  ['duas figuras (valete, dama ou rei)', 12, 'há 12 figuras'], ['duas cartas vermelhas', 26, 'há 26 cartas vermelhas'], ['duas cartas pretas', 26, 'há 26 cartas pretas']];
+const TIRAR2 = ['tiramos 2 cartas ao acaso', 'sorteamos 2 cartas de uma vez'];
 
 function duasCartas() {
   const [nome, g, why] = pick(DUAS_CARTAS);
-  return pFrac('p-comb', `De um baralho de 52 cartas, tiramos 2 cartas ao acaso. Qual a probabilidade de serem ${nome}?`, comb(g, 2), comb(52, 2),
+  return pFrac('p-comb', `De um baralho de 52 cartas, ${pick(TIRAR2)}. Qual a probabilidade de serem ${nome}?`, comb(g, 2), comb(52, 2),
     `Possíveis: C(52, 2) = ${frac('52 · 51', 2)} = 1.326. Favoráveis: ${why} → ${Cf(g, 2)}.`);
 }
 
@@ -58,11 +62,11 @@ function loteria() {
 
 // Passos guiados: duas cartas do mesmo valor (ex.: 2 ases).
 function cartasPassos() {
-  const [nome, g] = pick([['dois ases', 4], ['dois reis', 4], ['duas damas', 4], ['duas cartas de ouros', 13]]);
+  const [nome, g] = pick(DUAS_CARTAS);
   const fav = comb(g, 2), r = fracTexto(fav, 1326);
   return {
     skill: 'p-comb', type: 'steps',
-    prompt: `Tiramos 2 cartas de um baralho de 52. Vamos calcular a chance de saírem <b>${nome}</b>, passo a passo.`,
+    prompt: `${pick(['Tiramos 2 cartas de um baralho de 52.', 'Sorteamos 2 cartas de um baralho de 52 de uma vez.'])} Vamos calcular a chance de saírem <b>${nome}</b>, passo a passo.`,
     steps: [
       { type: 'num', prompt: 'Quantos são os casos possíveis, C(52, 2)?', answer: 1326 },
       { type: 'num', prompt: `Quantos são os casos favoráveis, C(${g}, 2)?`, answer: fav },

@@ -1,5 +1,5 @@
 // Probabilidade — geradores novos do nível difícil (ampliação de variedade).
-import { rnd, shuffle, fmt, comb } from '../../util.js';
+import { rnd, pick, shuffle, fmt, comb } from '../../util.js';
 import { pFrac } from './exercicios-base.js';
 
 function coresDiferentes() {
@@ -15,9 +15,10 @@ function pessoaNaComissao() {
 }
 
 function filaLadoALado() {
-  const n = rnd(4, 7);
-  return pFrac('p-comb', `${n} amigos, entre eles Ana e Bia, formam uma fila em ordem aleatória. Qual a probabilidade de <b>Ana e Bia ficarem lado a lado</b>?`, 2, n,
-    `Casos possíveis: ${n}! filas.<br>Favoráveis: trate Ana e Bia como um bloco → (${n - 1})! filas, e × 2 porque elas podem trocar dentro do bloco.<br>Dividindo: 2 · ${n - 1}! / ${n}! = 2/${n} (o ${n - 1}! cancela e sobra ${n} embaixo).`);
+  const n = rnd(4, 7), [a, b] = pick([['Ana', 'Bia'], ['Caio', 'Davi'], ['Sophie', 'Lia'], ['Rui', 'Téo']]);
+  const onde = pick(['formam uma fila em ordem aleatória', `sentam-se ao acaso num banco com ${n} lugares`]);
+  return pFrac('p-comb', `${n} amigos, entre eles ${a} e ${b}, ${onde}. Qual a probabilidade de <b>${a} e ${b} ficarem lado a lado</b>?`, 2, n,
+    `Casos possíveis: ${n}! jeitos de arrumar.<br>Favoráveis: trate ${a} e ${b} como um bloco → (${n - 1})! jeitos, e × 2 porque os dois podem trocar dentro do bloco.<br>Dividindo: 2 · ${n - 1}! / ${n}! = 2/${n} (o ${n - 1}! cancela e sobra ${n} embaixo).`);
 }
 
 function exatamenteUma() {

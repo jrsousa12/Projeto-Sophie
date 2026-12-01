@@ -1,6 +1,6 @@
 // Probabilidade — geradores novos do nível intermediário (ampliação de variedade).
 import { rnd, pick, shuffle, fmt } from '../../util.js';
-import { pFrac, paresDados } from './exercicios-base.js';
+import { pFrac, paresDados, doisDados } from './exercicios-base.js';
 import { eventosDado } from './novas-basico.js';
 
 const FACES = [1, 2, 3, 4, 5, 6];
@@ -14,10 +14,10 @@ function uniaoDado() {
 }
 
 function diferencaDados() {
-  const d = rnd(0, 4);
+  const d = rnd(0, 5);
   const pares = paresDados((x, y) => Math.abs(x - y) === d);
   const nome = d === 0 ? 'os dois números serem iguais' : `a diferença entre o maior e o menor número ser ${d}`;
-  return pFrac('p-dados', `Lançando dois dados comuns, qual a probabilidade de ${nome}?`, pares.length, 36,
+  return pFrac('p-dados', `${doisDados()}, qual a probabilidade de ${nome}?`, pares.length, 36,
     `Na tabela de 36 casas, os casos favoráveis são: ${pares.join(', ')} → ${pares.length} casos em 36.`);
 }
 
@@ -38,7 +38,7 @@ function outrosDados() {
 function peloMenosSeis() {
   const n = rnd(2, 3), k = rnd(1, 6);
   const tot = 6 ** n, nenhum = 5 ** n;
-  return pFrac('p-complementar', `Lançando um dado comum ${n} vezes, qual a probabilidade de sair o número ${k} <b>pelo menos uma vez</b>?`, tot - nenhum, tot,
+  return pFrac('p-complementar', pick([`Lançando um dado comum ${n} vezes, qual a probabilidade de sair o número ${k} <b>pelo menos uma vez</b>?`, `Lançando ${n} dados comuns ao mesmo tempo, qual a probabilidade de sair o número ${k} em <b>pelo menos um</b> deles?`]), tot - nenhum, tot,
     `Mais fácil pelo complementar: P(nunca sair ${k}) = ${Array(n).fill('5/6').join(' · ')} = ${nenhum}/${fmt(tot)}.<br>P(pelo menos uma vez) = 1 − ${nenhum}/${fmt(tot)} = ${fmt(tot - nenhum)}/${fmt(tot)}.`);
 }
 
@@ -51,7 +51,7 @@ function moedasExatas() {
     const s = Array.from({ length: n }, (_, i) => (m >> i & 1 ? L : O));
     if (s.filter((x) => x === L).length === k) fav.push(s.join(''));
   }
-  return pFrac('p-eventos', `Lançamos ${n} moedas. Qual a probabilidade de sair <b>exatamente ${k}</b> ${k === 1 ? lado.slice(0, -1) : lado}?`, fav.length, 2 ** n,
+  return pFrac('p-eventos', `${pick([`Lançamos ${n} moedas.`, `Uma moeda é lançada ${n} vezes.`])} Qual a probabilidade de sair <b>exatamente ${k}</b> ${k === 1 ? lado.slice(0, -1) : lado}?`, fav.length, 2 ** n,
     `O espaço amostral tem 2${n === 3 ? '³' : '⁴'} = ${2 ** n} resultados. Com exatamente ${k} ${k === 1 ? lado.slice(0, -1) : lado} (K = cara, C = coroa): ${fav.join(', ')} → ${fav.length} casos.`);
 }
 

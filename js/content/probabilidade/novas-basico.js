@@ -22,7 +22,7 @@ function eventoContar() {
   const fav = FACES.filter(ok);
   return {
     skill: 'p-eventos', type: 'num',
-    prompt: `Ao lançar um dado comum, quantos elementos tem o evento “sair ${nome}”?`,
+    prompt: `Ao lançar um dado comum, ${pick(['quantos elementos tem o evento', 'quantos resultados formam o evento'])} “sair ${nome}”?`,
     answer: fav.length,
     solution: `O espaço amostral é {1, 2, 3, 4, 5, 6}. O evento é a parte dele que nos interessa: {${fav.join(', ')}}.<br>São <b>${fav.length}</b> elementos.`,
   };
@@ -59,12 +59,14 @@ function certoImpossivel() {
     ['um número de 1 a 6', () => true],
     [`o número ${k}`, (x) => x === k],
     [`um número maior que 6`, (x) => x > 6],
+    ['um número maior que 0', () => true],
+    ['o número 0', () => false],
   ]);
   const certo = FACES.filter(ok).length === 6;
   const answer = certo ? '1' : '0';
   return {
     skill: 'p-eventos', type: 'mc',
-    prompt: `Ao lançar um dado comum, qual a probabilidade de sair ${nome}?`,
+    prompt: `${pick(['Ao lançar um dado comum', 'Jogando um dado comum, de faces 1 a 6'])}, qual a probabilidade de sair ${nome}?`,
     options: certo ? ['1', '0', '1/6', '5/6'] : ['0', '1', '1/6', `1/${k}`],
     answer,
     solution: certo

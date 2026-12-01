@@ -20,7 +20,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Varredura do código: `npm run varrer` (segredos, e-mails, conflitos, `console.log`, links quebrados, espaços; `-- --corrigir` arruma espaços e última linha; detalhes em `relatorios/varredura.md`)
   - Build: não há (o site publicado é montado por `ferramentas/montar-site.sh`)
 - **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png` e `icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
-- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Em andamento: **banco de questões sem repetição** (Etapa 1: memória do que a aluna viu; Etapa 2: ampliar tipos com poucas versões, meta 15+).
+- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco de questões sem repetição: Etapas 1 e 2 feitas (aguardam o dono testar); banco escrito à mão adiado.
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
@@ -61,7 +61,7 @@ sw.js, manifest.json, icons/
 - **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
 - **A fazer**: `PLANO.md` — banco de questões sem repetição:
   - Etapa 1 ✅ feita: `js/memoria.js`, chave `conta-comigo-vistas`; `criarSessao` prefere inéditas (prática, Treino e Chefão). ⏸️ dono testa.
-  - Etapa 2: motor `npm run variedade` ✅; Fatorial ✅ e Combinações ✅ (33 tipos cada com 15+, travado no teste) ⏸️ dono confere; depois Probabilidade (15 tipos abaixo de 15).
+  - Etapa 2 ✅: motor `npm run variedade`; Fatorial, Combinações e Probabilidade com os 99 tipos em 15+ versões (travado no teste) ⏸️ dono confere.
   - Depois: banco escrito à mão (adiado).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 

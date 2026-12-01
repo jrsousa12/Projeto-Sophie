@@ -25,7 +25,9 @@ Medição: ~5.700 enunciados no total, mas 35 dos 99 tipos geram 8 ou menos (Fat
 - ⏸️ Dono confere: abrir o Fatorial nos 3 níveis e ver se as perguntas novas estão claras.
 - ✅ Combinações feito (01/12/2026): os 33 tipos com 15+ versões (números maiores onde a conta segue boa à mão; senhas com vogais, letras e gabarito de V ou F; pódios e cargos em contextos novos; `C(n, 2)` na múltipla escolha). O `tests/combinacoes.test.js` falha se algum tipo cair abaixo de 15.
 - ⏸️ Dono confere: abrir Combinações nos 3 níveis e ver se as perguntas novas estão claras.
-- Depois: Probabilidade (15), com a mesma trava no teste.
+- ✅ Probabilidade feito (01/12/2026): os 33 tipos com 15+ versões (mais objetos para listar o espaço amostral, cartas e naipes novos, moedas e dados com 2 ou 3 jeitos de perguntar, "pelo menos uma" e "duas iguais" na múltipla escolha das duas moedas, nomes e banco na fila). O `tests/probabilidade.test.js` falha se algum tipo cair abaixo de 15.
+- ⏸️ Dono confere: abrir Probabilidade nos 3 níveis e ver se as perguntas novas estão claras.
+- ✅ Meta da Etapa 2 cumprida: os 99 tipos com 15+ versões.
 
 ## 💡 Ideias para depois
 - Banco de questões escritas à mão (contexto do dia a dia, estilo vestibular/ENEM), revisadas pelo dono (Etapa 3 do plano do banco; adiada em 01/12/2026).

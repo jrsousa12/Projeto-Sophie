@@ -27,7 +27,7 @@ function espaco() {
   const v = fatores.reduce((a, b) => a * b, 1);
   return {
     skill: 'p-espaco', type: 'num',
-    prompt: `Lançamos ${partes.join(' e ')} ao mesmo tempo. Quantos elementos tem o espaço amostral?`,
+    prompt: `${pick(['Lançamos', 'Jogamos', 'A Sophie lança'])} ${partes.join(' e ')} ao mesmo tempo. Quantos elementos tem o espaço amostral?`,
     answer: v,
     solution: fatores.length === 1
       ? `São ${v} resultados possíveis: n(Ω) = <b>${v}</b>`
@@ -35,12 +35,18 @@ function espaco() {
   };
 }
 
+// Experimentos com 2 etapas de 2 resultados (para listar o espaço amostral).
+const DUPLAS = [['uma moeda lançada duas vezes (K = cara, C = coroa)', 'K', 'C'], ['duas moedas (K = cara, C = coroa)', 'K', 'C'],
+  ['um casal que terá 2 filhos (M = menino, F = menina)', 'M', 'F'], ['2 questões de certo (C) ou errado (E) respondidas no chute', 'C', 'E'],
+  ['duas lâmpadas que podem estar acesas (A) ou desligadas (D)', 'A', 'D'], ['duas pessoas que respondem sim (S) ou não (N) a uma pesquisa', 'S', 'N'],
+  ['duas rodadas de par (P) ou ímpar (I)', 'P', 'I'], ['dois semáforos que podem estar verdes (G) ou vermelhos (R)', 'G', 'R']];
+
 function listarEspaco() {
-  const [obj, a, b] = pick([['uma moeda duas vezes', 'K', 'C'], ['duas moedas', 'K', 'C'], ['um casal que terá 2 filhos (M = menino, F = menina)', 'M', 'F']]);
+  const [obj, a, b] = pick(DUPLAS);
   const certo = `{${a}${a}, ${a}${b}, ${b}${a}, ${b}${b}}`;
   return {
     skill: 'p-espaco', type: 'mc',
-    prompt: `Qual é o espaço amostral para ${obj}?`,
+    prompt: `${pick(['Qual é o espaço amostral', 'Qual lista mostra todos os resultados possíveis'])} para ${obj}?`,
     answer: certo,
     options: [certo, `{${a}${a}, ${a}${b}, ${b}${b}}`, `{${a}, ${b}}`, `{${a}${a}, ${b}${b}}`],
     solution: `A ordem conta: ${a}${b} e ${b}${a} são resultados diferentes. Ω = <b>${certo}</b>, com 2 · 2 = 4 elementos.`,
@@ -73,24 +79,31 @@ function urna() {
 }
 
 const CARTAS = [
-  ['um ás', 4, 'Há 4 ases (um de cada naipe).'],
-  ['uma carta de copas', 13, 'Cada naipe tem 13 cartas.'],
-  ['uma carta vermelha', 26, 'Copas e ouros são vermelhos: 13 + 13 = 26.'],
+  ['um ás', 4, 'Há 4 ases (um de cada naipe).'], ['um rei', 4, 'Há 4 reis (um de cada naipe).'],
+  ['uma dama', 4, 'Há 4 damas (uma de cada naipe).'], ['um valete', 4, 'Há 4 valetes (um de cada naipe).'],
+  ['uma carta de copas', 13, 'Cada naipe tem 13 cartas.'], ['uma carta de ouros', 13, 'Cada naipe tem 13 cartas.'],
+  ['uma carta de espadas', 13, 'Cada naipe tem 13 cartas.'], ['uma carta de paus', 13, 'Cada naipe tem 13 cartas.'],
+  ['uma carta vermelha', 26, 'Copas e ouros são vermelhos: 13 + 13 = 26.'], ['uma carta preta', 26, 'Espadas e paus são pretos: 13 + 13 = 26.'],
   ['uma figura (valete, dama ou rei)', 12, '3 figuras em cada um dos 4 naipes: 3 · 4 = 12.'],
-  ['o rei de espadas', 1, 'Só existe uma carta assim.'],
+  ['o rei de espadas', 1, 'Só existe uma carta assim.'], ['o 7 de copas', 1, 'Só existe uma carta assim.'],
+  ['um ás vermelho', 2, 'Só o ás de copas e o ás de ouros: 2 cartas.'], ['uma figura de copas', 3, 'Valete, dama e rei de copas: 3 cartas.'],
 ];
 
 function carta() {
   const [nome, fav, why] = pick(CARTAS);
-  return pFrac('p-simples', `De um baralho comum de 52 cartas, tiramos uma ao acaso. Qual a probabilidade de ser ${nome}?`, fav, 52, `${why} Casos possíveis: 52.`);
+  const tirar = pick(['De um baralho comum de 52 cartas, tiramos uma ao acaso.', 'Embaralhamos um baralho comum de 52 cartas e viramos a carta de cima.']);
+  return pFrac('p-simples', `${tirar} Qual a probabilidade de ser ${nome}?`, fav, 52, `${why} Casos possíveis: 52.`);
 }
 
 // ---------- INTERMEDIÁRIO ----------
 
+// Começo das perguntas com dois dados (o texto “dois dados comuns” fica igual, para os testes).
+export const doisDados = () => pick(['Lançando', 'Jogando', 'Ao lançar']) + ' dois dados comuns';
+
 function somaDados() {
   const s = rnd(2, 12);
   const pares = paresDados((a, b) => a + b === s);
-  return pFrac('p-dados', `Lançando dois dados comuns, qual a probabilidade de a soma ser ${s}?`, pares.length, 36,
+  return pFrac('p-dados', `${doisDados()}, qual a probabilidade de a soma ser ${s}?`, pares.length, 36,
     `Pares com soma ${s}: ${pares.join(', ')} → ${pares.length} casos em 6 · 6 = 36.`);
 }
 
@@ -104,7 +117,7 @@ function dadosEvento() {
     ['os dois números serem pares', (a, b) => a % 2 === 0 && b % 2 === 0],
   ]);
   const pares = paresDados(ok);
-  return pFrac('p-dados', `Lançando dois dados comuns, qual a probabilidade de ${nome}?`, pares.length, 36,
+  return pFrac('p-dados', `${doisDados()}, qual a probabilidade de ${nome}?`, pares.length, 36,
     `Contando na tabela de 36 casas: ${pares.length <= 12 ? pares.join(', ') + ' → ' : ''}${pares.length} casos favoráveis em 36.`);
 }
 
@@ -120,19 +133,29 @@ function complementar() {
 }
 
 function peloMenos() {
-  const n = rnd(2, 5), t = 2 ** n, [lado, outro] = pick([['cara', 'coroa'], ['coroa', 'cara']]);
-  return pFrac('p-complementar', `Lançamos ${n} moedas. Qual a probabilidade de sair <b>pelo menos uma</b> ${lado}?`, t - 1, t,
+  const n = rnd(2, 6), t = 2 ** n, [lado, outro] = pick([['cara', 'coroa'], ['coroa', 'cara']]);
+  return pFrac('p-complementar', `${pick([`Lançamos ${n} moedas.`, `Uma moeda é lançada ${n} vezes.`])} Qual a probabilidade de sair <b>pelo menos uma</b> ${lado}?`, t - 1, t,
     `Espaço amostral: 2<sup>${n}</sup> = ${t}. O contrário é “nenhuma ${lado}” (todas ${outro}): só 1 caso.<br>P = 1 − ${frac(1, t)}`);
 }
 
+// Dois resultados igualmente prováveis, duas vezes. Erros típicos: achar que são só 3 resultados (1/3, 2/3).
+const DUAS_VEZES = [
+  ['Lançando duas moedas', ['sair', 'saírem'], ['cara', 'uma', 'duas caras'], ['coroa', 'uma', 'duas coroas']],
+  ['Lançando uma moeda duas vezes', ['sair', 'saírem'], ['cara', 'uma', 'duas caras'], ['coroa', 'uma', 'duas coroas']],
+  ['Se um casal tiver 2 filhos (menino e menina com a mesma chance)', ['nascer', 'nascerem'], ['menino', 'um', 'dois meninos'], ['menina', 'uma', 'duas meninas']],
+];
+const DUAS_RESP = { misto: ['1/2', '1/3', '1/4', '2/3'], dois: ['1/4', '1/3', '1/2', '1/8'], pm: ['3/4', '2/3', '1/2', '1/4'] };
+
 function duasMoedasMC() {
-  const [obj, a, b] = pick([['duas moedas', 'uma cara e uma coroa', '(K, C) e (C, K)'], ['um casal que terá 2 filhos', 'um menino e uma menina', '(M, F) e (F, M)']]);
+  const [ctx, [verbo, verbos], ...lados] = pick(DUAS_VEZES);
+  const [[a, artA, doisA], [b, artB]] = pick([lados, [...lados].reverse()]);
+  const tipo = pick(['misto', 'dois', 'pm']);
+  const evento = { misto: `${verbo} ${artA} ${a} e ${artB} ${b} (em qualquer ordem)`, dois: `${verbos} ${doisA}`, pm: `${verbo} <b>pelo menos ${artA}</b> ${a}` }[tipo];
+  const [answer] = DUAS_RESP[tipo];
+  const porque = { misto: `servem 2 deles (${a}–${b} e ${b}–${a}) → ${frac(2, 4)}`, dois: `só 1 serve (${a}–${a}) → ${frac(1, 4)}`, pm: `só 1 não serve (${b}–${b}) → 1 − ${frac(1, 4)} = ${frac(3, 4)}` }[tipo];
   return {
-    skill: 'p-dados', type: 'mc',
-    prompt: `Para ${obj}, qual a probabilidade de sair ${a} (em qualquer ordem)?`,
-    answer: '1/2',
-    options: ['1/2', '1/3', '1/4', '2/3'],
-    solution: `São 4 resultados igualmente prováveis; servem ${b} → ${frac(2, 4)} = <b>1/2</b>. (1/3 seria achar que só existem 3 resultados.)`,
+    skill: 'p-dados', type: 'mc', prompt: `${ctx}, qual a probabilidade de ${evento}?`, answer, options: DUAS_RESP[tipo],
+    solution: `São 4 resultados igualmente prováveis: ${a}–${a}, ${a}–${b}, ${b}–${a} e ${b}–${b}. Deles, ${porque} = <b>${answer}</b>. (Cuidado: ${a}–${b} e ${b}–${a} são resultados diferentes; quem acha que são só 3 resultados chega em 1/3 ou 2/3.)`,
   };
 }
 

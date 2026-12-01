@@ -7,6 +7,7 @@ import { verificaGeradores, verificaLicoes, verificaSessoes, grupos, plain, conf
 import { NOVAS_BASICO } from '../js/content/probabilidade/novas-basico.js';
 import { NOVAS_INTERMEDIARIO } from '../js/content/probabilidade/novas-intermediario.js';
 import { NOVAS_DIFICIL } from '../js/content/probabilidade/novas-dificil.js';
+import { contarVersoes, META } from '../ferramentas/variedade.js';
 
 const total = verificaGeradores(GERADORES);
 verificaLicoes(LICOES);
@@ -29,7 +30,7 @@ for (let i = 0; i < 200; i++) {
   for (const q of [...sessao('basico', 10), ...sessao('intermediario', 10), ...sessao('dificil', 14)]) {
     const t = plain(q.prompt);
     let m;
-    if ((m = t.match(/^Lançamos (.+) ao mesmo tempo/))) {
+    if ((m = t.match(/^(?:Lançamos|Jogamos|A Sophie lança) (.+) ao mesmo tempo/))) {
       const qtd = (re, um) => { const x = m[1].match(re); return x ? (x[1] === um ? 1 : +x[1]) : 0; };
       const mo = qtd(/(uma|\d+) moedas?/, 'uma'), da = qtd(/(um|\d+) dados?/, 'um');
       let casos = [[]];
@@ -44,7 +45,7 @@ for (let i = 0; i < 200; i++) {
       const cores = [...m[1].matchAll(/(\d+) (\w+)/g)].flatMap(([, k, c]) => Array(+k).fill(singular[c]));
       confere(q.answer, prob(cores, (c) => c === m[2]), t);
     }
-    if ((m = t.match(/de 52 cartas, tiramos uma ao acaso. Qual a probabilidade de ser um ás/))) confere(q.answer, prob(baralho, (c) => c.v === 1), t);
+    if ((m = t.match(/de 52 cartas, tiramos uma ao acaso. Qual a probabilidade de ser um ás\?/))) confere(q.answer, prob(baralho, (c) => c.v === 1), t);
     if ((m = t.match(/dois dados comuns, qual a probabilidade de a soma ser (\d+)\?/))) confere(q.answer, prob(dados2, ([a, b]) => a + b === +m[1]), t);
     if ((m = t.match(/dois dados comuns, qual a probabilidade de a soma ser maior que (\d+)/))) confere(q.answer, prob(dados2, ([a, b]) => a + b > +m[1]), t);
     if ((m = t.match(/dois dados comuns, qual a probabilidade de sair pelo menos um 6/))) confere(q.answer, prob(dados2, ([a, b]) => a === 6 || b === 6), t);
@@ -72,6 +73,11 @@ for (let i = 0; i < 200; i++) {
     if ((m = t.match(/com (\d+) meninas e (\d+) meninos, sorteiam-se 2 alunos/))) confere(q.answer, prob(subconjuntos(+m[1] + +m[2], 2), (s) => s.some((x) => x < +m[1])), t);
     if ((m = t.match(/são sorteados (\d) números entre (\d+)/))) confere(q.answer, [1, grupos(+m[2], +m[1])], t);
     if ((m = t.match(/tem (\d+) bolas brancas e (\d+) pretas. Tirando duas bolas sem reposição/))) confere(q.answer, prob(paresOrdenados(+m[1] + +m[2]), ([i, j]) => i < +m[1] && j < +m[1]), t);
+    if ((m = t.match(/(?:duas moedas|duas vezes|2 filhos).*probabilidade de (?:sair|saírem|nascer|nascerem) (.+)\?$/))) {
+      const duas = [[0, 0], [0, 1], [1, 0], [1, 1]]; // 1 = o lado citado primeiro
+      const ok = m[1].includes('pelo menos') ? ([a, b]) => a || b : m[1].includes(' e ') ? ([a, b]) => a !== b : ([a, b]) => a && b;
+      confere(q.answer, prob(duas, ok), t);
+    }
     if (q.type === 'steps') {
       assert.equal(q.steps[0].answer, paresOrdenados(52).length / 2, t);
       confere(q.steps[2].answer, [q.steps[1].answer, q.steps[0].answer], t);
@@ -133,6 +139,14 @@ const confsP = {
   cartaOu: (q) => { const [, a, b] = q.prompt.match(/de ser (.+) <b>ou<\/b> (.+)\?$/); return igual(q.answer, prob(baralho, (c) => cartaEv(a)(c) || cartaEv(b)(c))); },
 };
 conferidas += conferePorGerador([...NOVAS_BASICO, ...NOVAS_INTERMEDIARIO, ...NOVAS_DIFICIL], confsP, 100);
+
+// Banco sem repetição (PLANO.md, Etapa 2): todo tipo de Probabilidade gera pelo menos META versões diferentes.
+for (const [nivel, gens] of Object.entries(GERADORES)) {
+  for (const g of gens) {
+    const v = contarVersoes(g);
+    assert.ok(v >= META, `${nivel}/${g.name}: só ${v} versões (meta ${META}+; ver npm run variedade)`);
+  }
+}
 
 // Trilha ativa no app não pode ter exemplos do molde.
 if (getTrilha('probabilidade')?.ativa) {
