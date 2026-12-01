@@ -1,27 +1,7 @@
-/* Extras: tema escolhido à mão, tamanho da letra, janela do Pipoca, aviso de versão,
+/* Extras: tamanho da letra, janela do Pipoca, aviso de versão,
    cartões (continuar, instalar), menu do perfil, ajustes, cópia de segurança e treino. */
 
-/* tema escuro escolhido em Ajustes (o automático fica em base.css) */
-:root[data-tema="escuro"] {
-  color-scheme: dark;
-  --bg: #13111b;
-  --card: #1e1b2a;
-  --ink: #eeeaff;
-  --muted: #a39dbb;
-  --pri: #9a84ff;
-  --pri-ink: #13111b;
-  --pri-soft: #2b2545;
-  --ok: #3cc98f;
-  --ok-soft: #163829;
-  --bad: #ff6f7a;
-  --bad-soft: #3f1f28;
-  --warn-soft: #3a2f14;
-  --warn: #f2c25a;
-  --line: #322d45;
-  --shadow: none;
-  --b: #3cc98f; --i: #f2b54a; --d: #ff6f7a;
-}
-:root[data-tema="claro"] { color-scheme: light; }
+/* as cores dos temas (claro e escuro) ficam em tema.css */
 
 /* tamanho da letra (só o conteúdo; a barra de baixo fica igual) */
 :root[data-letra="grande"] #app { zoom: 1.12; }
@@ -40,7 +20,7 @@
 
 /* aviso de versão nova */
 .aviso-versao {
-  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 40;
+  position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40;
   display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px;
   width: max-content; max-width: calc(100% - 32px);
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r);

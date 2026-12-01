@@ -1,0 +1,75 @@
+/* Tema "caderno de missões": cores, sombras e letras. Fonte única, usada pelos dois apps.
+   Claro por padrão; escuro pelo aparelho (automático) ou escolhido em Ajustes. */
+:root {
+  --bg: #f5f3fc;
+  --grade: rgba(108, 76, 241, .07);
+  --card: #ffffff;
+  --card-2: #faf9ff;
+  --ink: #1b1535;
+  --muted: #6d6888;
+  --line: #e7e3f3;
+  --pri: #6c4cf1;
+  --pri-2: #8b6dff;
+  --pri-fundo: #4a2fc4;
+  --pri-ink: #ffffff;
+  --pri-soft: #efeaff;
+  /* botão principal: igual nos dois temas (violeta vivo, letra branca) */
+  --acao: #6c4cf1; --acao-2: #8f72ff; --acao-fundo: #4a2fc4;
+  --ok: #16a06a;
+  --ok-2: #22c483;
+  --ok-fundo: #0d7a50;
+  --ok-soft: #e1f7ec;
+  --bad: #e2475a;
+  --bad-fundo: #b22c3e;
+  --bad-soft: #fde7ea;
+  --warn: #9a6700;
+  --warn-soft: #fff3d1;
+  --ouro: #f6b93b;
+  --ouro-2: #ffd66b;
+  --ouro-ink: #3a2600;
+  --lousa1: #1c1645;
+  --lousa2: #2e2070;
+  --shadow: 0 1px 2px rgba(30, 20, 80, .05), 0 8px 24px -10px rgba(40, 24, 120, .2);
+  --shadow-forte: 0 18px 40px -18px rgba(60, 30, 180, .6);
+  --r: 20px;
+  --b: #16a06a; --i: #c27c0e; --d: #e2475a;
+  /* cores dos mundos (trilhas) */
+  --t-fatorial: #6c4cf1; --t-fatorial-2: #9c7bff;
+  --t-combinacoes: #0e9fb5; --t-combinacoes-2: #45d3c4;
+  --t-probabilidade: #ef6a36; --t-probabilidade-2: #ffac5a;
+  /* letras */
+  --texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: ui-rounded, "SF Pro Rounded", "Inter Display", "Segoe UI Variable Display", system-ui, -apple-system, Roboto, sans-serif;
+  --mat: "Cambria Math", "STIX Two Math", Charter, "Noto Serif", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --bg: #110e22; --grade: rgba(160, 140, 255, .055); --card: #1c1835; --card-2: #221d40;
+    --ink: #f1eeff; --muted: #a8a2c8; --line: #2e2853;
+    --pri: #9a84ff; --pri-2: #b3a1ff; --pri-fundo: #5b44d6; --pri-ink: #140f2c; --pri-soft: #2a2350;
+    --ok: #3cc98f; --ok-2: #5ee0a8; --ok-fundo: #1d8a5e; --ok-soft: #123a2b;
+    --bad: #ff6f7a; --bad-fundo: #c0404d; --bad-soft: #40202a;
+    --warn: #f2c25a; --warn-soft: #3b2d0c;
+    --lousa1: #221a56; --lousa2: #3a2a8a;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 10px 28px -12px rgba(0, 0, 0, .7);
+    --shadow-forte: 0 18px 40px -18px rgba(0, 0, 0, .8);
+    --b: #3cc98f; --i: #f2b54a; --d: #ff6f7a;
+  }
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #110e22; --grade: rgba(160, 140, 255, .055); --card: #1c1835; --card-2: #221d40;
+  --ink: #f1eeff; --muted: #a8a2c8; --line: #2e2853;
+  --pri: #9a84ff; --pri-2: #b3a1ff; --pri-fundo: #5b44d6; --pri-ink: #140f2c; --pri-soft: #2a2350;
+  --ok: #3cc98f; --ok-2: #5ee0a8; --ok-fundo: #1d8a5e; --ok-soft: #123a2b;
+  --bad: #ff6f7a; --bad-fundo: #c0404d; --bad-soft: #40202a;
+  --warn: #f2c25a; --warn-soft: #3b2d0c;
+  --lousa1: #221a56; --lousa2: #3a2a8a;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 10px 28px -12px rgba(0, 0, 0, .7);
+  --shadow-forte: 0 18px 40px -18px rgba(0, 0, 0, .8);
+  --b: #3cc98f; --i: #f2b54a; --d: #ff6f7a;
+}
+:root[data-tema="claro"] { color-scheme: light; }

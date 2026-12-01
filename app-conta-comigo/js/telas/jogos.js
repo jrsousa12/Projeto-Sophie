@@ -5,7 +5,7 @@ import { S, app, topbar } from './comum.js';
 export function telaJogos() {
   const g = S.games;
   app.innerHTML = `
-    ${topbar('Jogos')}
+    ${topbar('Fliperama 🕹️')}
     <div class="lista">
       <a class="card jogo" href="#/jogo/relampago">
         <span class="game-icon sm">⚡</span>

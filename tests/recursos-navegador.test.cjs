@@ -71,7 +71,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.waitForSelector('.escolhas');
   const html = await p.evaluate(() => [document.documentElement.dataset.tema, document.documentElement.dataset.letra, getComputedStyle(document.body).backgroundColor]);
   confere(html[0] === 'escuro' && html[1] === 'maior', `ajustes não ficaram guardados: ${html}`);
-  confere(html[2] === 'rgb(19, 17, 27)', `tema escuro não pintou o fundo: ${html[2]}`);
+  confere(html[2] === 'rgb(17, 14, 34)', `tema escuro não pintou o fundo: ${html[2]}`);
   confere(!(await p.isChecked('[data-k="sons"]')), 'sons não ficou desligado');
   for (const rota of ['#/', '#/perfil', '#/ajustes', '#/copia']) {
     await p.goto(BASE + rota);

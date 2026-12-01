@@ -3,6 +3,13 @@
 O que **falta fazer**, em ordem. O que já foi feito está em `HISTORICO.md`; as decisões, em `NOTAS.md`.
 Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 
+## 🎨 Visual premium "caderno de missões" (aprovado em 01/12/2026; uma parte por vez, o dono testa entre elas)
+- ✅ Parte 1 — base: cores (`css/tema.css`), fundo de caderno, botões com peso, menu flutuante, nomes Caderno e Fliperama.
+- Parte 2 — Início e trilhas: lousa com XP dourado e missão do dia, mundos com anel de progresso e medalhas.
+- Parte 3 — Questão e resultado: barra da rodada, alternativas A–D, comemoração do acerto.
+- Parte 4 — Fliperama, Chefão, perfil e boas-vindas.
+- Parte 5 — página de entrada e app do professor (versão sóbria).
+
 ## ⏸️ Testes do dono (o que já está pronto e falta conferir)
 - **Modo Chefão** no celular da aluna (e os jogos da Fase 3, se ainda não testou).
 - **Sem repetição**: fazer 3 ou 4 rodadas do mesmo nível e ver se as questões mudam.
