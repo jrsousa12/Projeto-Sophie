@@ -16,5 +16,12 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 - ⏸️ Dono testa: fazer rodadas de prática e um Chefão e ver se aparecem as questões com situação (1 ou 2 por rodada).
 - ✅ 2º lote (01/12/2026): mais 54 questões (b7–b12, i7–i12, d7–d12 em cada trilha), aprovadas pelo dono. Banco com 108 no app.
 
+## 🚧 Repaginar as lições e os relatórios do professor (aprovado em 01/12/2026)
+- ✅ **Etapa 1**: lição em cartões (`js/telas/licao.js`, `css/licao.css`), com perguntas rápidas, colinha e teste rápido. Piloto: Fatorial, lição 1. ⏸️ Dono confere no celular.
+- **Etapa 2**: desenhos que a aluna mexe (n! crescendo, árvore de possibilidades, tabela 6×6 de dois dados).
+- **Etapas 3, 4 e 5**: reescrever as lições em cartões (Fatorial, Combinações, Probabilidade), com relatório de revisão (`npm run licoes`).
+- **Etapa 6**: "Minhas colinhas" (todos os resumos num lugar só).
+- **Etapas 7, 8 e 9** (professor): gráfico de acertos por semana, os 3 assuntos com mais erros e botão "mandar tarefa sobre isso".
+
 ## 💡 Ideias para depois
 - Sincronização em tempo real do painel, o que exigiria um backend.

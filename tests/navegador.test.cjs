@@ -31,6 +31,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     await nav.semRolagemLateral(p, `trilha ${trilha}`);
     for (const id of ids) {
       await p.goto(BASE + `#/licao/${trilha}/${id}`);
+      await passarCartoes(p, nav, id);
       await p.locator('#check .opt').first().click();
       await p.click('#check .verificar');
       await p.waitForSelector('#fim .btn');
@@ -152,3 +153,23 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   }
   console.log(`OK navegador: telas, 5 jogos, relatório (${link.length} caracteres) e painel.`);
 })().catch((e) => { console.error('FALHOU navegador:', e.message); process.exit(1); });
+
+// Lição em cartões: responde as perguntas rápidas e avança até o teste rápido (no 2º cartão, testa o Voltar).
+async function passarCartoes(p, nav, id) {
+  if (!(await p.locator('.lc-cartao').count())) return;
+  for (let n = 0; n < 15 && !(await p.locator('#check').count()); n++) {
+    if (await p.locator('.lc-q .verificar').count()) {
+      if (!(await p.locator('.lc-prox').isDisabled())) throw new Error(`lição ${id}: Próximo liberado antes de responder`);
+      await p.locator('.lc-q .opt').first().click();
+      await p.click('.lc-q .verificar');
+    }
+    await nav.semRolagemLateral(p, `lição ${id}, cartão ${n + 1}`);
+    if (n === 0 || (await p.locator('.colinha, .lc-q .feedback').count())) await p.waitForTimeout(350), await nav.foto(p, `02-licao-${id}-cartao${n + 1}`);
+    await p.click('.lc-prox');
+    if (n === 0) {
+      await p.click('.lc-volta');
+      await p.click('.lc-prox');
+    }
+  }
+  if (!(await p.locator('#check').count())) throw new Error(`lição ${id}: não chegou ao teste rápido`);
+}
