@@ -20,7 +20,10 @@ Medição: ~5.700 enunciados no total, mas 35 dos 99 tipos geram 8 ou menos (Fat
 ### Etapa 2 — Ampliar os tipos pobres
 - Motor `npm run variedade` (`ferramentas/variedade.js`): conta as versões de cada tipo; detalhes em `relatorios/variedade.md`. Meta: todo tipo com **15+ versões**; depois de cumprida, vira conferência (o teste falha se algum tipo cair abaixo).
 - Ampliar: mais números onde a conta continua viável à mão; onde os números são poucos por natureza (0!, 1!…), 3 ou 4 jeitos diferentes de perguntar e contextos novos. Conferências independentes dos testes acompanham as frases novas.
-- Ordem: Fatorial (22 dos 35 tipos pobres) → ⏸️ dono confere → Combinações (4) e Probabilidade (9).
+- ✅ Motor feito (01/12/2026). Medição com meta 15: 65 tipos abaixo (Fatorial 30, Combinações 20, Probabilidade 15).
+- ✅ Fatorial feito (01/12/2026): os 33 tipos com 15+ versões (mais números, 2 a 5 jeitos de perguntar, palavras, nomes, matérias e cenas novas). O `tests/fatorial.test.js` falha se algum tipo cair abaixo de 15.
+- ⏸️ Dono confere: abrir o Fatorial nos 3 níveis e ver se as perguntas novas estão claras.
+- Depois: Combinações (20) e Probabilidade (15), com a mesma trava no teste de cada trilha.
 
 ## 💡 Ideias para depois
 - Banco de questões escritas à mão (contexto do dia a dia, estilo vestibular/ENEM), revisadas pelo dono (Etapa 3 do plano do banco; adiada em 01/12/2026).

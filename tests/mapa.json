@@ -208,6 +208,9 @@
       "navegador.test.cjs",
       "recursos-navegador.test.cjs",
       "chefao-navegador.test.cjs"
+    ],
+    "ferramentas/variedade.js": [
+      "fatorial.test.js"
     ]
   }
 }

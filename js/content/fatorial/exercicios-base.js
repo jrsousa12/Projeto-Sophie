@@ -14,40 +14,53 @@ function calcN() {
   const v = fact(n);
   return {
     skill: 'f-calculo', type: 'num',
-    prompt: `Calcule <b>${n}!</b>`,
+    prompt: pick([`Calcule <b>${n}!</b>`, `Quanto vale <b>${n}!</b>?`, `Qual é o valor de <b>${n}!</b> (fatorial de ${n})?`, `Escreva o resultado de <b>${n}!</b>.`]),
     answer: v,
     solution: `${n}! = ${cadeia(n, 0)} = <b>${fmt(v)}</b>`,
   };
 }
 
+const ZERO_MC = [
+  { e: '0!', a: '1', erradas: ['0', 'Não existe', '10'], why: 'Por definição, <b>0! = 1</b>. Faz sentido pelo padrão n! = n · (n − 1)!: como 1! = 1 · 0!, temos 0! = 1 ÷ 1 = 1.' },
+  { e: '1!', a: '1', erradas: ['0', '2', 'Não existe'], why: '1! é o produto de 1 até 1, ou seja, <b>1! = 1</b>.' },
+  { e: '0! + 1!', a: '2', erradas: ['1', '0', '3'], why: '0! = 1 (não é zero!) e 1! = 1. Soma: 1 + 1 = <b>2</b>.' },
+];
+// Somas e produtos com 0!: o erro típico é achar que 0! = 0.
+const ZERO_NUM = [
+  (n) => [`${n}! + 1! + 0!`, fact(n) + 2, `${n}! = ${fact(n)}, 1! = 1 e 0! = 1 (não é zero!). Soma: ${fact(n)} + 1 + 1`],
+  (n) => [`${n}! · 0!`, fact(n), `${n}! = ${fact(n)} e 0! = 1 (não é zero!). Produto: ${fact(n)} · 1`],
+  (n) => [`${n}! − 0!`, fact(n) - 1, `${n}! = ${fact(n)} e 0! = 1 (não é zero!). Diferença: ${fact(n)} − 1`],
+];
+
 function zeroUm() {
-  if (Math.random() < 0.5) {
+  if (Math.random() < 0.25) {
+    const v = pick(ZERO_MC);
     return {
       skill: 'f-zero', type: 'mc',
-      prompt: 'Quanto vale <b>0!</b>?',
-      options: ['1', '0', 'Não existe', '10'],
-      answer: '1',
-      solution: 'Por definição, <b>0! = 1</b>. Faz sentido pelo padrão n! = n · (n − 1)!: como 1! = 1 · 0!, temos 0! = 1 ÷ 1 = 1.',
+      prompt: `Quanto vale <b>${v.e}</b>?`,
+      options: [v.a, ...v.erradas],
+      answer: v.a,
+      solution: v.why,
     };
   }
-  const n = rnd(2, 5);
+  const [e, v, why] = pick(ZERO_NUM)(rnd(2, 6));
   return {
     skill: 'f-zero', type: 'num',
-    prompt: `Calcule <b>${n}! + 1! + 0!</b>`,
-    answer: fact(n) + 2,
-    solution: `${n}! = ${fact(n)}, 1! = 1 e 0! = 1 (não é zero!). Soma: ${fact(n)} + 1 + 1 = <b>${fact(n) + 2}</b>.`,
+    prompt: `Calcule <b>${e}</b>`,
+    answer: v,
+    solution: `${why} = <b>${fmt(v)}</b>.`,
   };
 }
 
 function somaArmadilha() {
-  const a = rnd(2, 4);
+  const a = rnd(2, 5);
   let b;
-  do b = rnd(2, 4); while (b === a);
+  do b = rnd(2, 5); while (b === a);
   const fa = fact(a), fb = fact(b);
   const certa = fmt(fa + fb);
   return {
     skill: 'f-operacoes', type: 'mc',
-    prompt: `<b>${a}! + ${b}!</b> é igual a:`,
+    prompt: pick([`<b>${a}! + ${b}!</b> é igual a:`, `Quanto vale <b>${a}! + ${b}!</b>?`]),
     options: quatroDistintos([certa, fmt(fact(a + b)), fmt(fa * fb), fmt(a + b)]),
     answer: certa,
     solution: `Calcule cada fatorial separadamente: ${a}! = ${fa} e ${b}! = ${fb}. Logo ${a}! + ${b}! = ${fa} + ${fb} = <b>${certa}</b>.<br>Cuidado: ${a}! + ${b}! ≠ ${a + b}! (que vale ${fmt(fact(a + b))}).`,
@@ -55,24 +68,30 @@ function somaArmadilha() {
 }
 
 function produtoArmadilha() {
-  const k = rnd(2, 3), n = rnd(3, 4);
+  const k = rnd(2, 3), n = rnd(3, 5);
   const certa = fmt(k * fact(n));
   return {
     skill: 'f-operacoes', type: 'mc',
-    prompt: `Quanto vale <b>${k} · ${n}!</b>?`,
+    prompt: pick([`Quanto vale <b>${k} · ${n}!</b>?`, `O resultado de <b>${k} · ${n}!</b> é:`, `Calcule <b>${k} · ${n}!</b> e marque a alternativa certa.`]),
     options: quatroDistintos([certa, fmt(fact(k * n)), fmt(fact(n) ** k), fmt(k + fact(n))]),
     answer: certa,
     solution: `O “!” vale só para o ${n}: ${n}! = ${fact(n)}. Então ${k} · ${n}! = ${k} · ${fact(n)} = <b>${certa}</b>.<br>Não confunda com (${k} · ${n})! = ${k * n}!.`,
   };
 }
 
+// Três lacunas diferentes na mesma regra n! = n · (n − 1)!.
 function recursiva() {
   const n = rnd(4, 9);
+  const [lacuna, answer] = pick([
+    [`${n}! = ${n} · ___!`, n - 1],
+    [`${n}! = ___ · ${n - 1}!`, n],
+    [`${n} · ${n - 1}! = ___!`, n],
+  ]);
   return {
     skill: 'f-recursiva', type: 'num',
-    prompt: `Complete: <b>${n}! = ${n} · ___!</b>`,
-    answer: n - 1,
-    solution: `${n}! = ${n} · ${n - 1} · ${n - 2} · … · 1. Tudo que vem depois do ${n} é exatamente ${n - 1}!. Logo ${n}! = ${n} · <b>${n - 1}</b>!`,
+    prompt: `Complete: <b>${lacuna}</b>`,
+    answer,
+    solution: `${n}! = ${n} · ${n - 1} · ${n - 2} · … · 1. Tudo que vem depois do ${n} é exatamente ${n - 1}!.<br>Logo <b>${n}! = ${n} · ${n - 1}!</b>, e a lacuna vale <b>${answer}</b>.`,
   };
 }
 
@@ -90,26 +109,27 @@ function fracSimples() {
 }
 
 function fracDupla() {
-  const a = rnd(4, 8);
-  const c = a >= 6 ? rnd(2, 3) : 2;
+  const a = rnd(4, 9);
+  const c = a >= 5 ? rnd(2, 3) : 2;
   const b = a - c;
   const v = fact(a) / (fact(b) * fact(c));
+  const den = pick([b + '! · ' + c + '!', c + '! · ' + b + '!']);
   return {
     skill: 'f-fracao', type: 'num',
-    prompt: `Calcule ${frac(a + '!', b + '! · ' + c + '!')}`,
+    prompt: `${pick(['Calcule', 'Simplifique e calcule'])} ${frac(a + '!', den)}`,
     answer: v,
-    solution: `${frac(a + '!', b + '! · ' + c + '!')} = ${frac(cadeia(a, b) + ' · ' + b + '!', b + '! · ' + c + '!')} = ${frac(fmt(prod(a, b)), fact(c))} = <b>${fmt(v)}</b><br>👀 Essa conta é a combinação C(${a}, ${c}) — você vai ver na próxima trilha!`,
+    solution: `${frac(a + '!', den)} = ${frac(cadeia(a, b) + ' · ' + b + '!', den)} = ${frac(fmt(prod(a, b)), fact(c))} = <b>${fmt(v)}</b><br>👀 Essa conta é a combinação C(${a}, ${c}) — você vai ver na próxima trilha!`,
   };
 }
 
 function inverso() {
-  const n = rnd(3, 7), v = fact(n);
+  const n = rnd(3, 8), v = fact(n);
   const passos = [];
   let p = 1;
   for (let i = 2; i <= n; i++) { p *= i; passos.push(`· ${i} = ${fmt(p)}`); }
   return {
     skill: 'f-inverso', type: 'num',
-    prompt: `Se <b>n! = ${fmt(v)}</b>, quanto vale n?`,
+    prompt: pick([`Se <b>n! = ${fmt(v)}</b>, quanto vale n?`, `Descubra n sabendo que <b>n! = ${fmt(v)}</b>.`, `Qual número natural n satisfaz <b>n! = ${fmt(v)}</b>?`]),
     answer: n,
     solution: `Vá multiplicando até chegar em ${fmt(v)}: 1 ${passos.join(', ')}.<br>Paramos no ${n}, então <b>n = ${n}</b>.`,
   };
@@ -121,13 +141,14 @@ const LETRAS = [
   { e: frac('(n + 2)!', 'n!'), a: '(n + 2)(n + 1)', erradas: ['n + 2', '2', '(n + 2)(n + 1)n'], why: `${frac('(n + 2)(n + 1) · n!', 'n!')}, e o n! cancela.` },
   { e: frac('n!', '(n − 2)!'), a: 'n(n − 1)', erradas: ['n − 2', 'n', 'n(n − 1)(n − 2)'], why: `${frac('n(n − 1) · (n − 2)!', '(n − 2)!')}, e o (n − 2)! cancela.` },
   { e: frac('(n + 1)!', '(n − 1)!'), a: '(n + 1)n', erradas: ['n + 1', '2', '(n + 1)n(n − 1)'], why: `${frac('(n + 1) · n · (n − 1)!', '(n − 1)!')}, e o (n − 1)! cancela.` },
+  { e: frac('(n + 3)!', '(n + 1)!'), a: '(n + 3)(n + 2)', erradas: ['n + 3', '2', '(n + 3)(n + 2)(n + 1)'], why: `${frac('(n + 3)(n + 2) · (n + 1)!', '(n + 1)!')}, e o (n + 1)! cancela.` },
 ];
 // Cada variação traz os 3 erros típicos dela: um fator a menos, cortar tudo e um fator a mais.
 function letrasMC() {
   const v = pick(LETRAS);
   return {
     skill: 'f-letras', type: 'mc',
-    prompt: `Simplifique: ${v.e}`,
+    prompt: pick([`Simplifique: ${v.e}`, `Qual é a forma simplificada de ${v.e}?`, `A expressão ${v.e} é igual a:`]),
     options: [v.a, ...v.erradas],
     answer: v.a,
     solution: `Expanda o maior até aparecer o menor: ${v.e} = ${v.why}<br>Resultado: <b>${v.a}</b>`,
@@ -135,11 +156,11 @@ function letrasMC() {
 }
 
 function diferenca() {
-  const a = rnd(3, 6);
+  const a = rnd(2, 7);
   const v = fact(a + 1) - fact(a);
   return {
     skill: 'f-operacoes', type: 'num',
-    prompt: `Calcule <b>${a + 1}! − ${a}!</b>`,
+    prompt: pick([`Calcule <b>${a + 1}! − ${a}!</b>`, `Quanto vale <b>${a + 1}! − ${a}!</b>?`, `Calcule <b>${a + 1}! − ${a}!</b> sem calcular cada fatorial (dica: evidência).`]),
     answer: v,
     solution: `Coloque ${a}! em evidência:<br>${a + 1}! − ${a}! = ${a + 1} · ${a}! − ${a}! = ${a}! · (${a + 1} − 1) = ${fact(a)} · ${a} = <b>${fmt(v)}</b>`,
   };

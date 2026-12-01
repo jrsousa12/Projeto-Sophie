@@ -6,6 +6,7 @@ import { verificaGeradores, verificaLicoes, verificaSessoes, plain, conferePorGe
 import { NOVAS_BASICO } from '../js/content/fatorial/novas-basico.js';
 import { NOVAS_INTERMEDIARIO } from '../js/content/fatorial/novas-intermediario.js';
 import { NOVAS_DIFICIL } from '../js/content/fatorial/novas-dificil.js';
+import { contarVersoes, META } from '../ferramentas/variedade.js';
 
 const total = verificaGeradores(GERADORES);
 verificaLicoes(LICOES);
@@ -21,7 +22,7 @@ for (let i = 0; i < 200; i++) {
     if ((m = t.match(/n!\/\(\(n − 2\)!\) = (\d+)/))) confere(q.answer * (q.answer - 1), +m[1], t);
     if ((m = t.match(/\(n \+ 2\)! = (\d+) · n!/))) confere((q.answer + 2) * (q.answer + 1), +m[1], t);
     if ((m = t.match(/\(\(n \+ 1\)!\)\/\(\(n − 1\)!\) = (\d+)/))) confere((q.answer + 1) * q.answer, +m[1], t);
-    if ((m = t.match(/^Calcule (\d+)!\/\((\d+)! · 2!\)$/))) confere(q.answer, fact(+m[1]) / (fact(+m[2]) * 2), t);
+    if ((m = t.match(/^(?:Calcule|Simplifique e calcule) (\d+)!\/\((?:(\d+)! · 2!|2! · (\d+)!)\)$/))) confere(q.answer, fact(+m[1]) / (fact(+(m[2] || m[3])) * 2), t);
   }
 }
 assert.ok(conferidas > 400, `poucas conferências independentes (${conferidas}): algum enunciado mudou?`);
@@ -55,13 +56,16 @@ const confs = {
     const w = palavra(t), [, ini, fim] = t.match(/começam com (?:a letra )?([A-Z])(?: e terminam com ([A-Z]))?/);
     return q.answer === anagramas(w).filter((x) => x[0] === ini && (!fim || x.at(-1) === fim)).length;
   },
-  letrasMC2: (q, t) => [5, 6, 7].every((n) => soUmaCerta(q, avaliar(t.replace('Simplifique: ', ''), n), n)),
+  letrasMC2: (q, t) => [5, 6, 7].every((n) => soUmaCerta(q, avaliar(t.slice(t.indexOf(': ') + 2), n), n)),
   inversoMenos: (q, t) => fact(q.answer - 1) === +t.match(/= ([\d.]+)/)[1].replace(/\./g, ''),
   ordensMC: (q, t) => q.answer === fmt(fact(nums(t)[0])),
   diferenca2: (q, t) => q.answer === fact(nums(t)[0]) - fact(nums(t)[1]),
   razao: (q, t) => { const [a, b, c] = nums(t); return q.answer === fact(a) / (fact(b) + fact(c)); },
   eqN3: (q, t) => (q.answer - 1) * (q.answer - 2) === nums(t).at(-1),
-  eqSoma: (q, t) => { const n = q.answer, K = +t.match(/= (\d+) · n!/)[1]; return fact(n + 1) + fact(n) === K * fact(n); },
+  eqSoma: (q, t) => {
+    const n = q.answer, K = +t.match(/= (\d+) · n!/)[1], s = t.includes('! − n!') ? -1 : 1;
+    return fact(n + 1) + s * fact(n) === K * fact(n);
+  },
   anagramaJuntas: (q, t) => {
     const [, x, y] = t.match(/letras ([A-Z]) e ([A-Z])/), ordem = t.includes('nessa ordem');
     return q.answer === anagramas(palavra(t)).filter((w) => w.includes(x + y) || (!ordem && w.includes(y + x))).length;
@@ -78,6 +82,14 @@ for (let i = 0; i < 500; i++) {
   const p = memoriaPares(6);
   assert.equal(p.length, 6);
   assert.equal(new Set(p.map((x) => x.val)).size, 6, 'memória com valores repetidos');
+}
+
+// Banco sem repetição (PLANO.md, Etapa 2): todo tipo do Fatorial gera pelo menos META versões diferentes.
+for (const [nivel, gens] of Object.entries(GERADORES)) {
+  for (const g of gens) {
+    const v = contarVersoes(g);
+    assert.ok(v >= META, `${nivel}/${g.name}: só ${v} versões (meta ${META}+; ver npm run variedade)`);
+  }
 }
 
 console.log(`OK fatorial: ${total} questões e ${conferidas} conferências independentes.`);
