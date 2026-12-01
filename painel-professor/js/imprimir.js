@@ -1,8 +1,8 @@
 // Lista ou prova para imprimir (para o professor), com gabarito em página separada.
 // As questões vêm dos mesmos geradores do app: cada folha sai com números novos.
-import { TRILHAS, NIVEIS } from './content/index.js';
-import { shuffle, esc } from './util.js';
-import { respostaTexto } from './quiz.js';
+import { TRILHAS, NIVEIS } from '../../app-conta-comigo/js/content/index.js';
+import { shuffle, esc } from '../../app-conta-comigo/js/util.js';
+import { respostaTexto } from '../../app-conta-comigo/js/quiz.js';
 
 const LETRAS = 'abcdefgh';
 const el = document.getElementById('folha');

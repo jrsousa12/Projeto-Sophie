@@ -1,7 +1,7 @@
 // Tarefas do professor (js/tarefas.js): link de ida e volta, validação, sorteio da lista, metas e relatório.
 import assert from 'node:assert/strict';
-import { TRILHAS, SKILLS } from '../js/content/index.js';
-import * as T from '../js/tarefas.js';
+import { TRILHAS, SKILLS } from '../app-conta-comigo/js/content/index.js';
+import * as T from '../app-conta-comigo/js/tarefas.js';
 
 const base = 'https://exemplo.github.io/app/index.html';
 const lista = { v: 1, i: 'abc1', k: 'l', tr: ['combinacoes', 'xyz'], nv: ['dificil', 'basico'], sk: ['nao-existe'], n: 99, p: '2026-12-04', r: 'Capricha!' };

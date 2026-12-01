@@ -181,14 +181,14 @@
 
 ## Jogos
 
-- `js/games/espaco-dados.js` — // Monte o Espaço Amostral: experimentos e regras (funções puras, testadas no Node).
-- `js/games/espaco.js` — Monte o Espaço Amostral — marque todos os resultados possíveis.
-- `js/games/memoria-pares.js` — // Memória: sorteio dos pares de cada modo (função pura, testada no Node).
-- `js/games/memoria.js` — // Jogo da Memória — encontre os pares expressão ↔ valor (fatorial, combinações ou misturado).
-- `js/games/ordem.js` — Importa a ordem? — arranjo ou combinação, decida rápido.
-- `js/games/relampago.js` — Fatorial Relâmpago — 60 segundos de contas rápidas.
-- `js/games/sorte-calc.js` — // Simulador de Sorte: sorteios e contas (funções puras, testadas no Node).
-- `js/games/sorte.js` — Simulador de Sorte — lançar muitas vezes e comparar com a probabilidade teórica.
+- `app-conta-comigo/js/games/espaco-dados.js` — // Monte o Espaço Amostral: experimentos e regras (funções puras, testadas no Node).
+- `app-conta-comigo/js/games/espaco.js` — Monte o Espaço Amostral — marque todos os resultados possíveis.
+- `app-conta-comigo/js/games/memoria-pares.js` — // Memória: sorteio dos pares de cada modo (função pura, testada no Node).
+- `app-conta-comigo/js/games/memoria.js` — // Jogo da Memória — encontre os pares expressão ↔ valor (fatorial, combinações ou misturado).
+- `app-conta-comigo/js/games/ordem.js` — Importa a ordem? — arranjo ou combinação, decida rápido.
+- `app-conta-comigo/js/games/relampago.js` — Fatorial Relâmpago — 60 segundos de contas rápidas.
+- `app-conta-comigo/js/games/sorte-calc.js` — // Simulador de Sorte: sorteios e contas (funções puras, testadas no Node).
+- `app-conta-comigo/js/games/sorte.js` — Simulador de Sorte — lançar muitas vezes e comparar com a probabilidade teórica.
 
 ## Medalhas
 

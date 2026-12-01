@@ -19,5 +19,5 @@ function rota() {
 window.addEventListener('hashchange', rota);
 rota();
 
-// O mesmo service worker do app da aluna guarda os arquivos para funcionar sem internet.
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
+// Service worker próprio: guarda os arquivos para funcionar sem internet.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

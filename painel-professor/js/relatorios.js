@@ -1,7 +1,7 @@
 // App do professor, aba Relatórios: lê o relatório vindo no link e guarda o histórico.
-import { esc, fmt, pct, fromB64Url } from '../util.js';
-import { TRILHAS, NIVEIS, SKILLS } from '../content/index.js';
-import { MEDALHAS } from '../store.js';
+import { esc, fmt, pct, fromB64Url } from '../../app-conta-comigo/js/util.js';
+import { TRILHAS, NIVEIS, SKILLS } from '../../app-conta-comigo/js/content/index.js';
+import { MEDALHAS } from '../../app-conta-comigo/js/store.js';
 import { secaoChefao } from './chefao.js';
 import { secaoTarefas } from './tarefas-lista.js';
 

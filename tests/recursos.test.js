@@ -1,8 +1,8 @@
 // Recursos do app fora das trilhas: cópia de segurança e escolha do treino inteligente.
 import assert from 'node:assert/strict';
-import { gerarCodigo, lerCodigo } from '../js/backup.js';
-import { escolherTreino, niveisLiberados, trilhasDoTreino, prioridade } from '../js/treino.js';
-import { TRILHAS, NIVEIS } from '../js/content/index.js';
+import { gerarCodigo, lerCodigo } from '../app-conta-comigo/js/backup.js';
+import { escolherTreino, niveisLiberados, trilhasDoTreino, prioridade } from '../app-conta-comigo/js/treino.js';
+import { TRILHAS, NIVEIS } from '../app-conta-comigo/js/content/index.js';
 
 const N = Object.keys(NIVEIS);
 const vazio = () => ({ name: 'Sophie', xp: 0, best: {}, tl: {}, lessons: {}, skills: {}, vistos: {}, errors: [] });

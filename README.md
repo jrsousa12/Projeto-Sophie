@@ -10,7 +10,7 @@ App de matemática para o ensino médio (2ª série) focado em **fatorial**, **c
 - **Jogos**: Fatorial Relâmpago (60 segundos), Memória do Fatorial e Importa a ordem? (arranjo ou combinação).
 - **Gamificação**: XP, níveis, sequência de dias, 15 medalhas e o mascote Pipoca 🐶.
 - **Caderno de erros**: toda questão errada vai para lá e só sai depois de 2 acertos na revisão.
-- **Painel do professor** (`painel.html`).
+- **Dois apps separados**, cada um com ícone próprio e funcionando offline: o **app da aluna** (`app-conta-comigo/`) e o **app do professor** (`painel-professor/`: relatórios, tarefas pelo WhatsApp e folha para imprimir). A raiz do site é uma página de entrada com os dois.
 
 ## Como o professor acompanha
 
@@ -39,15 +39,16 @@ Para ligar (uma vez só): **Settings → Pages → Build and deployment → Sour
 ## Estrutura
 
 ```
-index.html            app da aluna
-painel.html           painel do professor
-js/app.js             rotas e inicialização
-js/telas/             telas do app
-js/quiz.js            componente de questão
-js/store.js           progresso, XP, medalhas, relatório
-js/content/           trilhas (uma pasta por trilha: lições, exercícios, jogos)
-js/games/             jogos
-sw.js, manifest.json  funcionamento offline e instalação
+index.html            página de entrada (2 cartões: app da aluna e app do professor)
+app-conta-comigo/     app da aluna (index.html, sw.js, manifest.json, css/, js/, icons/)
+  js/app.js           rotas e inicialização
+  js/telas/           telas do app
+  js/quiz.js          componente de questão
+  js/store.js         progresso, XP, medalhas, relatório
+  js/content/         trilhas (uma pasta por trilha: lições, exercícios, jogos)
+  js/games/           jogos
+painel-professor/     app do professor (index.html, imprimir.html, sw.js, manifest.json, css/, js/, icons/)
+painel.html, professor/, imprimir.html, sw.js   endereços antigos (levam ao app novo)
 ferramentas/          motores (conferência das alternativas, lista offline, catálogo, ícones)
 CATALOGO.md           tudo o que já existe no conteúdo (gerado)
 ```

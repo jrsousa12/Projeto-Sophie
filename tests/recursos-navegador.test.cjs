@@ -7,7 +7,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   const srv = await servidor();
   const nav = await abrir();
   const { erros, foto } = nav;
-  const BASE = srv.url;
+  const BASE = srv.url + 'app-conta-comigo/';
   const confere = (cond, msg) => { if (!cond) erros.push(msg); };
 
   const p = await nav.celular();
@@ -120,7 +120,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
 
   // 7) Folha para imprimir (professor, no computador)
   const pc = await nav.computador();
-  await pc.goto(BASE + 'imprimir.html');
+  await pc.goto(srv.url + 'painel-professor/imprimir.html');
   await pc.waitForSelector('.q-imp');
   await pc.check('input[name="trilha"][value="probabilidade"]');
   await pc.check('input[value="prova"]');

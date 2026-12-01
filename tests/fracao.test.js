@@ -1,6 +1,6 @@
 // Respostas em fração (js/fracao.js): equivalentes, decimal e porcentagem arredondados, dica de simplificar.
 import assert from 'node:assert/strict';
-import { corrigirFracao, fracTexto, textoFracao } from '../js/fracao.js';
+import { corrigirFracao, fracTexto, textoFracao } from '../app-conta-comigo/js/fracao.js';
 
 const aceita = { '1/2': ['1/2', '2/4', '0,5', '0.5', '50%', '50,0%', ' 1 / 2 '], '1/3': ['1/3', '0,33', '0,333', '33,3%', '33,33%'], '3/8': ['0,375', '0,38', '37,5%'], '1/221': ['0,0045', '0,45%', '2/442'], '1/50.063.860': ['1/50063860', '1/50.063.860'], '1': ['1', '100%', '6/6'], '0': ['0', '0%'] };
 const recusa = { '1/2': ['1/3', '2', '5%', 'meio', '1//2', '1/0', ''], '1/3': ['0,3', '33%', '3/1'], '1/221': ['0,00', '0%', '0,01'], '1': ['0,9'] };

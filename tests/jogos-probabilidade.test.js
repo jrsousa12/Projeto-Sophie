@@ -1,7 +1,7 @@
 // Jogos de Probabilidade: Monte o Espaço Amostral e Simulador de Sorte (cálculos, sem navegador).
 import assert from 'node:assert/strict';
-import { EXPERIMENTOS, espaco, adicionar, conferir, escrever } from '../js/games/espaco-dados.js';
-import { SIMULACOES, simular, comparar } from '../js/games/sorte-calc.js';
+import { EXPERIMENTOS, espaco, adicionar, conferir, escrever } from '../app-conta-comigo/js/games/espaco-dados.js';
+import { SIMULACOES, simular, comparar } from '../app-conta-comigo/js/games/sorte-calc.js';
 
 // Espaço amostral: tamanho conferido à mão, sem usar o código do jogo.
 const esperado = { dado: 6, moedas2: 4, moedas3: 8, filhos: 4, moedadado: 12, roleta: 9, chapa: 6, sorvete: 6, urna: 3 };

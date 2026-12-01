@@ -1,6 +1,7 @@
 # Conteúdo (trilhas, lições e geradores)
 
 Regras do domínio de conteúdo, trazidas do `CLAUDE.md` da raiz (protocolo-token, seção 2).
+Os caminhos `js/...` daqui são dentro de `app-conta-comigo/` (o app do professor lê estas trilhas de lá).
 
 ## Questão
 ```js

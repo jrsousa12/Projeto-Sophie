@@ -9,7 +9,7 @@ import { execSync } from 'node:child_process';
 import { join, dirname, normalize } from 'node:path';
 
 const TEXTO = /\.(c?js|json|css|html|md|sh|txt|svg|yml|yaml)$/;
-const GERADOS = ['CATALOGO.md', 'icons/origem.txt'];
+const GERADOS = ['CATALOGO.md', 'app-conta-comigo/icons/origem.txt', 'painel-professor/icons/origem.txt'];
 const LIMITE_KB = 500;
 const SEGREDOS = [
   [/gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/, 'token do GitHub'],
@@ -28,7 +28,7 @@ export function varrerTexto(nome, texto, existe = () => true) {
   const p = (linha, msg) => achados.push({ nivel: 'PROBLEMA', linha, msg });
   const linhas = texto.split('\n');
   const md = nome.endsWith('.md');
-  const appJs = /^js\/.*\.js$/.test(nome) || nome === 'sw.js';
+  const appJs = /^(app-conta-comigo|painel-professor)\/(js\/.*\.js|sw\.js)$/.test(nome) || nome === 'sw.js';
   linhas.forEach((l, i) => {
     const n = i + 1;
     if (/[ \t]+$/.test(l) && !md) p(n, 'espaço no fim da linha');

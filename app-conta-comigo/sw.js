@@ -1,0 +1,103 @@
+// Service worker do app da aluna: guarda os arquivos para funcionar offline.
+// Estratégia "rede primeiro": pega a versão nova quando há internet.
+const CACHE = 'cc-aluna-v2';
+const ARQUIVOS = [
+  './',
+  'index.html',
+  'manifest.json',
+  'css/base.css',
+  'css/chefao.css',
+  'css/extras.css',
+  'css/jogos.css',
+  'css/telas.css',
+  'js/ajustes.js',
+  'js/app.js',
+  'js/atualizar.js',
+  'js/backup.js',
+  'js/chefao.js',
+  'js/content/combinacoes/exercicios-base.js',
+  'js/content/combinacoes/exercicios-dificil.js',
+  'js/content/combinacoes/jogos.js',
+  'js/content/combinacoes/licoes.js',
+  'js/content/combinacoes/novas-basico.js',
+  'js/content/combinacoes/novas-dificil.js',
+  'js/content/combinacoes/novas-intermediario.js',
+  'js/content/combinacoes/situacoes.js',
+  'js/content/combinacoes.js',
+  'js/content/fatorial/exercicios-base.js',
+  'js/content/fatorial/exercicios-dificil.js',
+  'js/content/fatorial/jogos.js',
+  'js/content/fatorial/licoes.js',
+  'js/content/fatorial/novas-basico.js',
+  'js/content/fatorial/novas-dificil.js',
+  'js/content/fatorial/novas-intermediario.js',
+  'js/content/fatorial.js',
+  'js/content/index.js',
+  'js/content/probabilidade/exercicios-base.js',
+  'js/content/probabilidade/exercicios-dificil.js',
+  'js/content/probabilidade/licoes.js',
+  'js/content/probabilidade/novas-basico.js',
+  'js/content/probabilidade/novas-dificil.js',
+  'js/content/probabilidade/novas-intermediario.js',
+  'js/content/probabilidade.js',
+  'js/content/sessao.js',
+  'js/fracao.js',
+  'js/games/espaco-dados.js',
+  'js/games/espaco.js',
+  'js/games/memoria-pares.js',
+  'js/games/memoria.js',
+  'js/games/ordem.js',
+  'js/games/relampago.js',
+  'js/games/sorte-calc.js',
+  'js/games/sorte.js',
+  'js/instalar.js',
+  'js/memoria.js',
+  'js/ondeparou.js',
+  'js/quiz.js',
+  'js/sons.js',
+  'js/store.js',
+  'js/tarefas.js',
+  'js/telas/ajustes.js',
+  'js/telas/chefao-resultado.js',
+  'js/telas/chefao.js',
+  'js/telas/comum.js',
+  'js/telas/copia.js',
+  'js/telas/inicio.js',
+  'js/telas/janela.js',
+  'js/telas/jogos.js',
+  'js/telas/perfil.js',
+  'js/telas/sessao.js',
+  'js/telas/tarefas.js',
+  'js/telas/treino.js',
+  'js/telas/trilha.js',
+  'js/treino.js',
+  'js/util.js',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon.svg',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(e.request)
+      .then((r) => {
+        const copia = r.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copia));
+        return r;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
+  );
+});

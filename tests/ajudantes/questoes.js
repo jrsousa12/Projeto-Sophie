@@ -1,7 +1,7 @@
 // Ajudantes comuns dos testes de conteúdo.
 import assert from 'node:assert/strict';
-import { plain } from '../../js/util.js';
-import { lerFracao, mdc } from '../../js/fracao.js';
+import { plain } from '../../app-conta-comigo/js/util.js';
+import { lerFracao, mdc } from '../../app-conta-comigo/js/fracao.js';
 
 // Resposta em fração: texto simplificado, entre 0 e 1 (ex.: '1/2', '0', '1').
 export function verificaFrac(q, onde) {
