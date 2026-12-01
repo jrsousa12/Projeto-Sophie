@@ -19,8 +19,8 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 ## 🚧 Repaginar as lições e os relatórios do professor (aprovado em 01/12/2026)
 - ✅ **Etapa 1**: lição em cartões (`js/telas/licao.js`, `css/licao.css`), com perguntas rápidas, colinha e teste rápido. Piloto: Fatorial, lição 1. ⏸️ Dono confere no celular.
 - ✅ **Etapa 2**: peças que a aluna mexe (`js/pecas/`): n! crescendo (Fatorial 1), árvore de possibilidades (Combinações 1) e tabela 6×6 de dois dados (Probabilidade 1). ⏸️ Dono confere no celular.
-- ⚠️ Antes da etapa 3: os `licoes.js` passaram de 200 linhas; dividir cada um em `licoes/` (uma lição por arquivo).
-- **Etapas 3, 4 e 5**: reescrever as lições em cartões (Fatorial, Combinações, Probabilidade), com relatório de revisão (`npm run licoes`).
+- ✅ **Etapa 3**: lições separadas (`<trilha>/licoes/<id>.js`), as 6 de Fatorial em cartões e relatório de revisão (`npm run licoes` → `relatorios/licoes.md`). ⏸️ Dono revisa o relatório.
+- **Etapas 4 e 5**: Combinações e Probabilidade em cartões (c1 e p1 já estão).
 - **Etapa 6**: "Minhas colinhas" (todos os resumos num lugar só).
 - **Etapas 7, 8 e 9** (professor): gráfico de acertos por semana, os 3 assuntos com mais erros e botão "mandar tarefa sobre isso".
 

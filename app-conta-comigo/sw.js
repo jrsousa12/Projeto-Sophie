@@ -1,6 +1,6 @@
 // Service worker do app da aluna: guarda os arquivos para funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'cc-aluna-v9';
+const CACHE = 'cc-aluna-v10';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -27,6 +27,12 @@ const ARQUIVOS = [
   'js/content/combinacoes/exercicios-base.js',
   'js/content/combinacoes/exercicios-dificil.js',
   'js/content/combinacoes/jogos.js',
+  'js/content/combinacoes/licoes/c1.js',
+  'js/content/combinacoes/licoes/c2.js',
+  'js/content/combinacoes/licoes/c3.js',
+  'js/content/combinacoes/licoes/c4.js',
+  'js/content/combinacoes/licoes/c5.js',
+  'js/content/combinacoes/licoes/c6.js',
   'js/content/combinacoes/licoes.js',
   'js/content/combinacoes/novas-basico.js',
   'js/content/combinacoes/novas-dificil.js',
@@ -39,6 +45,12 @@ const ARQUIVOS = [
   'js/content/fatorial/exercicios-base.js',
   'js/content/fatorial/exercicios-dificil.js',
   'js/content/fatorial/jogos.js',
+  'js/content/fatorial/licoes/f1.js',
+  'js/content/fatorial/licoes/f2.js',
+  'js/content/fatorial/licoes/f3.js',
+  'js/content/fatorial/licoes/f4.js',
+  'js/content/fatorial/licoes/f5.js',
+  'js/content/fatorial/licoes/f6.js',
   'js/content/fatorial/licoes.js',
   'js/content/fatorial/novas-basico.js',
   'js/content/fatorial/novas-dificil.js',
@@ -50,6 +62,12 @@ const ARQUIVOS = [
   'js/content/probabilidade/banco-intermediario.js',
   'js/content/probabilidade/exercicios-base.js',
   'js/content/probabilidade/exercicios-dificil.js',
+  'js/content/probabilidade/licoes/p1.js',
+  'js/content/probabilidade/licoes/p2.js',
+  'js/content/probabilidade/licoes/p3.js',
+  'js/content/probabilidade/licoes/p4.js',
+  'js/content/probabilidade/licoes/p5.js',
+  'js/content/probabilidade/licoes/p6.js',
   'js/content/probabilidade/licoes.js',
   'js/content/probabilidade/novas-basico.js',
   'js/content/probabilidade/novas-dificil.js',

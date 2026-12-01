@@ -1,6 +1,6 @@
 // Service worker do app do professor: guarda os arquivos para funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'cc-professor-v4';
+const CACHE = 'cc-professor-v5';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -27,6 +27,12 @@ const ARQUIVOS = [
   '../app-conta-comigo/js/content/combinacoes/exercicios-base.js',
   '../app-conta-comigo/js/content/combinacoes/exercicios-dificil.js',
   '../app-conta-comigo/js/content/combinacoes/licoes.js',
+  '../app-conta-comigo/js/content/combinacoes/licoes/c1.js',
+  '../app-conta-comigo/js/content/combinacoes/licoes/c2.js',
+  '../app-conta-comigo/js/content/combinacoes/licoes/c3.js',
+  '../app-conta-comigo/js/content/combinacoes/licoes/c4.js',
+  '../app-conta-comigo/js/content/combinacoes/licoes/c5.js',
+  '../app-conta-comigo/js/content/combinacoes/licoes/c6.js',
   '../app-conta-comigo/js/content/combinacoes/novas-basico.js',
   '../app-conta-comigo/js/content/combinacoes/novas-dificil.js',
   '../app-conta-comigo/js/content/combinacoes/novas-intermediario.js',
@@ -39,6 +45,12 @@ const ARQUIVOS = [
   '../app-conta-comigo/js/content/fatorial/exercicios-dificil.js',
   '../app-conta-comigo/js/content/fatorial/jogos.js',
   '../app-conta-comigo/js/content/fatorial/licoes.js',
+  '../app-conta-comigo/js/content/fatorial/licoes/f1.js',
+  '../app-conta-comigo/js/content/fatorial/licoes/f2.js',
+  '../app-conta-comigo/js/content/fatorial/licoes/f3.js',
+  '../app-conta-comigo/js/content/fatorial/licoes/f4.js',
+  '../app-conta-comigo/js/content/fatorial/licoes/f5.js',
+  '../app-conta-comigo/js/content/fatorial/licoes/f6.js',
   '../app-conta-comigo/js/content/fatorial/novas-basico.js',
   '../app-conta-comigo/js/content/fatorial/novas-dificil.js',
   '../app-conta-comigo/js/content/fatorial/novas-intermediario.js',
@@ -50,6 +62,12 @@ const ARQUIVOS = [
   '../app-conta-comigo/js/content/probabilidade/exercicios-base.js',
   '../app-conta-comigo/js/content/probabilidade/exercicios-dificil.js',
   '../app-conta-comigo/js/content/probabilidade/licoes.js',
+  '../app-conta-comigo/js/content/probabilidade/licoes/p1.js',
+  '../app-conta-comigo/js/content/probabilidade/licoes/p2.js',
+  '../app-conta-comigo/js/content/probabilidade/licoes/p3.js',
+  '../app-conta-comigo/js/content/probabilidade/licoes/p4.js',
+  '../app-conta-comigo/js/content/probabilidade/licoes/p5.js',
+  '../app-conta-comigo/js/content/probabilidade/licoes/p6.js',
   '../app-conta-comigo/js/content/probabilidade/novas-basico.js',
   '../app-conta-comigo/js/content/probabilidade/novas-dificil.js',
   '../app-conta-comigo/js/content/probabilidade/novas-intermediario.js',

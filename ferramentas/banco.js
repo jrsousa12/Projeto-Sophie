@@ -4,21 +4,11 @@
 // Para aprovar, o dono diz os códigos (ex.: fat-b1) e o Claude troca revisada: false por true.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { TRILHAS, NIVEIS } from '../app-conta-comigo/js/content/index.js';
-import { plain } from '../app-conta-comigo/js/util.js';
+import { texto } from './texto-md.js';
 import { respostaTexto } from '../app-conta-comigo/js/quiz.js';
 
 const raiz = new URL('..', import.meta.url).pathname;
 const TIPO = { mc: 'múltipla escolha', num: 'resposta numérica', frac: 'resposta em fração' };
-
-// Tabela HTML vira tabela em Markdown; o resto vira texto simples.
-function texto(html) {
-  const tabela = (t) => {
-    const linhas = [...t.matchAll(/<tr>(.*?)<\/tr>/gs)].map((m) => [...m[1].matchAll(/<t[hd]>(.*?)<\/t[hd]>/g)].map((c) => plain(c[1])));
-    const [cab, ...corpo] = linhas;
-    return `\n\n| ${cab.join(' | ')} |\n|${cab.map(() => '---').join('|')}|\n${corpo.map((l) => `| ${l.join(' | ')} |`).join('\n')}\n\n`;
-  };
-  return html.split(/(<table[\s\S]*?<\/table>)/).map((p) => (p.startsWith('<table') ? tabela(p) : plain(p))).join('');
-}
 
 function questao(q) {
   const l = [`### ${q.revisada ? '✅' : '⏳'} ${q.id} · ${TIPO[q.type]}`, '', texto(q.prompt), ''];

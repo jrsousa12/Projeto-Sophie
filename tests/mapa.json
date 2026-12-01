@@ -309,6 +309,13 @@
     ],
     "tests/pecas.test.js": [
       "pecas.test.js"
+    ],
+    "ferramentas/licoes.js": [
+      "ferramentas.test.js"
+    ],
+    "ferramentas/texto-md.js": [
+      "banco.test.js",
+      "ferramentas.test.js"
     ]
   }
 }
