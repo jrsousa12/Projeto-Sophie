@@ -14,9 +14,8 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 ## ✅ Apps separados (01/12/2026, ramo `apps-separados`; falta publicar e o dono testar)
 - ⏸️ Dono testa: abrir a página de entrada, instalar os 2 apps e conferir que o ícone antigo da aluna abre o app dela.
 
-## ✅ Proposta A — Banco à mão, 1º lote (01/12/2026; ⏸️ falta o dono revisar)
-- 54 questões prontas (6 por nível em cada trilha), todas com `revisada: false`: **ainda não aparecem no app**.
-- ⏸️ Dono revisa: abrir `relatorios/banco.md` (gerado por `npm run banco`) e dizer os códigos aprovados (ex.: "aprovo fat-b1, fat-b2") ou o que mudar. Só as aprovadas entram (1 ou 2 por rodada de prática; 1 por trilha no Chefão).
+## ✅ Proposta A — Banco à mão, 1º lote (01/12/2026; 54 aprovadas pelo dono)
+- ⏸️ Dono testa: fazer rodadas de prática e um Chefão e ver se aparecem as questões com situação (1 ou 2 por rodada).
 - Depois: 2º lote, se o dono gostar.
 
 ## 💡 Ideias para depois

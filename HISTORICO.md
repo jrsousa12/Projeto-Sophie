@@ -83,3 +83,4 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Só entram as aprovadas** (`revisada: true`). Na prática de cada nível, **1 ou 2 por rodada** de 10; no Chefão, **1 por trilha** (`js/banco.js`). A memória prefere as inéditas.
 - **Revisão do dono**: `npm run banco` gera `relatorios/banco.md` (enunciado, alternativas A–E, gabarito e resolução). Também roda no `npm run preparar`.
 - **Conferência**: `tests/banco.test.js` refaz cada gabarito por **força bruta** (lista todos os casos, sem fórmula; `tests/banco/<trilha>.js` e `tests/ajudantes/contagem.js`), confere 5 alternativas distintas e que nenhuma errada também esteja certa. O motor de teoria passou a olhar as alternativas do banco.
+- Em 01/12/2026, o dono aprovou as 54 questões do 1º lote (todas com `revisada: true`).
