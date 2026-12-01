@@ -62,3 +62,14 @@
 .pd-casa.sobra { background: var(--bad-soft); border-color: var(--bad); animation: pisca-lc 1s 3; }
 @keyframes pisca-lc { 50% { opacity: .45; } }
 .pd-conta { margin: 10px 0 0; line-height: 2; }
+
+/* Minhas colinhas (js/telas/colinhas.js) */
+.col-filtro { flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.col-filtro .btn { padding: 6px 12px; font-size: .9rem; }
+.col-item { display: flex; flex-direction: column; gap: 10px; }
+.col-topo { display: flex; align-items: center; gap: 10px; }
+.col-imprimir { margin: 16px 0; }
+@media print {
+  #nav, .topbar, .mascote, .col-filtro, .col-imprimir, .col-item > a { display: none !important; }
+  .col-item { break-inside: avoid; box-shadow: none; }
+}

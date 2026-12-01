@@ -4,6 +4,7 @@ import { perguntar } from './telas/janela.js';
 import { telaBoasVindas, telaInicio } from './telas/inicio.js';
 import { telaTrilha } from './telas/trilha.js';
 import { telaLicao } from './telas/licao.js';
+import { telaColinhas } from './telas/colinhas.js';
 import { telaPratica, telaErros, telaRevisao } from './telas/sessao.js';
 import { telaJogos } from './telas/jogos.js';
 import { telaPerfil, telaRelatorio } from './telas/perfil.js';
@@ -29,6 +30,7 @@ const rotas = [
   [/^#\/?$/, telaInicio],
   [/^#\/trilha\/(\w+)$/, telaTrilha],
   [/^#\/licao\/(\w+)\/(\w+)$/, telaLicao],
+  [/^#\/colinhas(?:\/(\w+))?$/, telaColinhas],
   [/^#\/praticar\/(\w+)\/(\w+)$/, telaPratica],
   [/^#\/jogos$/, telaJogos],
   [/^#\/jogo\/relampago$/, () => jogoRelampago(ctx)],

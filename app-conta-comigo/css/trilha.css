@@ -22,7 +22,7 @@
   border-left: 3px dashed var(--line);
 }
 .caminho .card { position: relative; z-index: 1; }
-.licao-item .num { background: var(--card); font-family: var(--display); color: var(--muted); }
+.licao-item .num, .col-topo .num { background: var(--card); font-family: var(--display); color: var(--muted); }
 .licao-item.feita .num { box-shadow: 0 0 0 4px var(--ok-soft); }
 .licao-item b { font-family: var(--display); }
 

@@ -1,6 +1,6 @@
 // Service worker do app da aluna: guarda os arquivos para funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'cc-aluna-v10';
+const CACHE = 'cc-aluna-v11';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -98,6 +98,7 @@ const ARQUIVOS = [
   'js/telas/ajustes.js',
   'js/telas/chefao-resultado.js',
   'js/telas/chefao.js',
+  'js/telas/colinhas.js',
   'js/telas/comum.js',
   'js/telas/copia.js',
   'js/telas/inicio.js',

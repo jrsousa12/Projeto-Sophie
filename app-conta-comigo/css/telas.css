@@ -31,11 +31,11 @@
 .licao-item { display: flex !important; gap: 12px; align-items: center; }
 .licao-item b, .licao-item span.muted { display: block; }
 .licao-item .muted { font-size: 14px; }
-.licao-item .num {
+.licao-item .num, .col-topo .num {
   width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center;
   border: 2px solid var(--line); font-weight: 800;
 }
-.licao-item.feita .num { background: var(--ok); border-color: var(--ok); color: #fff; }
+.licao-item.feita .num, .col-item.feita .num { background: var(--ok); border-color: var(--ok); color: #fff; }
 
 .nivel-item { display: flex !important; justify-content: space-between; align-items: center; gap: 12px; border-left: 6px solid var(--line); }
 .nivel-item b, .nivel-item .muted { display: block; }

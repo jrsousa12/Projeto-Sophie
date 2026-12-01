@@ -26,6 +26,7 @@ export function telaTrilha(tid) {
           <div><b>${l.titulo}</b><span class="muted">${l.resumo}</span></div>
         </a>`).join('')}
     </div>
+    <a class="card atalho largo" href="#/colinhas/${tid}"><span>📌</span><b>Colinhas deste mundo</b><small class="muted">Os resumos das ${t.licoes.length} lições, para reler antes da prova</small></a>
     <h2 class="sec">⚔️ Desafios por nível</h2>
     <div class="lista">
       ${Object.entries(NIVEIS).map(([k, n]) => {

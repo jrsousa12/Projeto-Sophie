@@ -22,7 +22,7 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 - ✅ **Etapa 3**: lições separadas (`<trilha>/licoes/<id>.js`), as 6 de Fatorial em cartões e relatório de revisão (`npm run licoes` → `relatorios/licoes.md`). ⏸️ Dono revisa o relatório.
 - ✅ **Etapa 4**: as 6 lições de Combinações em cartões (c2 a c6 reescritas, com 2 perguntas rápidas e colinha cada). ⏸️ Dono revisa em `relatorios/licoes.md`.
 - ✅ **Etapa 5**: as 6 lições de Probabilidade em cartões (p2 a p6 reescritas, com 2 perguntas rápidas e colinha cada; p5 ganhou a tabela de dois dados para marcar). ⏸️ Dono revisa em `relatorios/licoes.md`.
-- **Etapa 6**: "Minhas colinhas" (todos os resumos num lugar só).
+- ✅ **Etapa 6**: "Minhas colinhas" (`js/telas/colinhas.js`, rota `#/colinhas`): as 18 colinhas num lugar só, com ✓ nas lições estudadas, filtro por mundo e botão de imprimir. Atalhos no início e em cada trilha. ⏸️ Dono confere no celular.
 - **Etapas 7, 8 e 9** (professor): gráfico de acertos por semana, os 3 assuntos com mais erros e botão "mandar tarefa sobre isso".
 
 ## 💡 Ideias para depois

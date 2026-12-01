@@ -40,6 +40,16 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   }
   await foto(p, '02-licao');
 
+  // Minhas colinhas: as 18, todas com ✓ (lições concluídas acima), e o filtro por mundo
+  await p.goto(BASE + '#/colinhas');
+  if ((await p.locator('.col-item.feita').count()) !== 18) erros.push('Minhas colinhas: deveria mostrar 18 colinhas com ✓');
+  await nav.semRolagemLateral(p, '#/colinhas');
+  await foto(p, '02-colinhas');
+  await p.goto(BASE + '#/trilha/combinacoes');
+  await p.click('a[href="#/colinhas/combinacoes"]');
+  await p.waitForSelector('.col-item');
+  if ((await p.locator('.col-item').count()) !== 6) erros.push('Colinhas de um mundo: deveria mostrar 6');
+
   // Uma sessão de cada nível em cada trilha
   for (const trilha of ['fatorial', 'combinacoes', 'probabilidade']) {
     for (const nivel of ['basico', 'intermediario', 'dificil']) {
