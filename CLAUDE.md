@@ -14,6 +14,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
   - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 4 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
+  - Código feito por outra IA: colar o roteiro `ferramentas/roteiro-outra-ia.md` na outra IA e trazer a resposta para cá (eu confiro, encaixo e testo)
   - Lições à mão: `npm run licoes` (relatório de revisão em `relatorios/licoes.md`: cartão por cartão, perguntas rápidas, peças, colinha e teste rápido)
   - Banco à mão: `npm run banco` (relatório de revisão do dono em `relatorios/banco.md`: enunciado, alternativas, gabarito e resolução; só as `revisada: true` entram no app)
   - Motor de variedade: `npm run variedade` (quantas versões diferentes cada tipo de questão gera; meta 15+; detalhes em `relatorios/variedade.md`)
