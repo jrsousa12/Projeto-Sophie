@@ -8,7 +8,8 @@
     "recursos.test.js",
     "teoria.test.js",
     "estrutura.test.js",
-    "ferramentas.test.js"
+    "ferramentas.test.js",
+    "varrer.test.js"
   ],
   "mapa": {
     "js/fracao.js": [
@@ -155,6 +156,15 @@
     ],
     "css/imprimir.css": [
       "recursos-navegador.test.cjs"
+    ],
+    "ferramentas/varrer.js": [
+      "varrer.test.js"
+    ],
+    "ferramentas/montar-site.sh": [
+      "ferramentas.test.js"
+    ],
+    ".github/": [
+      "ferramentas.test.js"
     ]
   }
 }

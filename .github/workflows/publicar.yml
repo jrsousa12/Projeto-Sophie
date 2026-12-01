@@ -1,0 +1,64 @@
+# Conferência e publicação automáticas.
+# - A cada envio (push) e pull request: roda `npm run conferir` (gerados em dia, teoria, varredura e
+#   todos os testes, inclusive os de navegador). Se algo quebrar, aparece um X vermelho no GitHub.
+# - No ramo principal, se tudo passou: publica no GitHub Pages. A versão do cache do sw.js ganha a
+#   "impressão digital" dos arquivos do site, então o celular só baixa de novo quando algo mudou de fato.
+# Ligar uma vez: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Conferir e publicar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar o navegador dos testes
+        run: |
+          npm install --no-save --no-package-lock --silent playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Conferir tudo
+        run: npm run conferir
+      - name: Guardar os relatórios (para ver o que falhou)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios
+          path: relatorios/
+          if-no-files-found: ignore
+
+  publicar:
+    needs: conferir
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar o site (só os arquivos do app)
+        run: bash ferramentas/montar-site.sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

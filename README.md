@@ -26,8 +26,15 @@ O progresso da aluna fica salvo apenas no celular dela.
 npm start     # abre um servidor em http://localhost:8080
 npm test           # testes rápidos: conteúdo e estrutura
 npm run test:tudo  # todos, inclusive o teste no navegador
-npm run preparar   # antes de publicar: atualiza os gerados, confere as alternativas e roda tudo
+npm run preparar   # antes de enviar: atualiza os gerados, confere as alternativas, faz a varredura e roda tudo
+npm run varrer     # faxina: segredos, e-mails, links quebrados, console.log esquecido
 ```
+
+## Publicação (automática)
+
+A cada envio ao GitHub, o **GitHub Actions** confere tudo (os mesmos testes do `npm run preparar`). Se algo quebrar, aparece um ❌ vermelho na aba **Actions**, e nada é publicado. No ramo principal, se tudo passou, o app é publicado no **GitHub Pages** sozinho, e o celular da aluna mostra "Tem novidade no app!".
+
+Para ligar (uma vez só): **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Estrutura
 

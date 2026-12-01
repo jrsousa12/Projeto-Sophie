@@ -1,7 +1,7 @@
 // Ferramentas: barra de contexto, trava dos gerados, lista offline, catálogo, ícones e molde de trilha nova.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, cpSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, cpSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { criarTrilha } from '../ferramentas/nova-trilha.js';
@@ -65,4 +65,17 @@ try {
   assert.throws(() => criarTrilha({ id: 'Prob ção', titulo: 'X', raiz: copia }), /id inválido/);
 } finally { rmSync(copia, { recursive: true, force: true }); }
 
-console.log('OK ferramentas: barra, trava dos gerados, lista offline, catálogo, ícones e molde de trilha em dia.');
+// Site publicado (ferramentas/montar-site.sh): só arquivos do app, tudo da lista offline e cache com impressão digital.
+const site = mkdtempSync(join(tmpdir(), 'site-'));
+try {
+  const m = rodar('bash', ['ferramentas/montar-site.sh', site]);
+  assert.equal(m.status, 0, 'montar-site falhou: ' + m.stdout + m.stderr);
+  const swSite = readFileSync(join(site, 'sw.js'), 'utf8');
+  assert.match(swSite, /const CACHE = 'conta-comigo-v\d+-[0-9a-f]{8}';/);
+  for (const f of listaEsperada().filter((x) => x !== './')) assert.ok(existsSync(join(site, f)), `site publicado sem ${f}`);
+  for (const f of ['tests', 'ferramentas', 'CLAUDE.md', 'js/content/CLAUDE.md', 'package.json']) assert.ok(!existsSync(join(site, f)), `site publicado com ${f}`);
+  const wf = readFileSync(join(raiz, '.github/workflows/publicar.yml'), 'utf8');
+  assert.ok(wf.includes('npm run conferir') && wf.includes('montar-site.sh') && wf.includes('playwright@'), 'workflow sem conferir, montar-site ou Playwright');
+} finally { rmSync(site, { recursive: true, force: true }); }
+
+console.log('OK ferramentas: barra, trava dos gerados, lista offline, catálogo, ícones, molde de trilha e site publicado em dia.');

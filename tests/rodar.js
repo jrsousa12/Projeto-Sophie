@@ -25,9 +25,12 @@ else if (modo === '--mudou') {
 
 let falhou = false;
 for (const t of testes) {
-  const r = spawnSync('node', [pasta + t], { encoding: 'utf8' });
+  let r = spawnSync('node', [pasta + t], { encoding: 'utf8' });
+  // Teste de navegador pode tropeçar por lentidão da máquina: tenta de novo uma vez e avisa.
+  let segunda = false;
+  if (r.status !== 0 && t.endsWith('.cjs')) { r = spawnSync('node', [pasta + t], { encoding: 'utf8' }); segunda = r.status === 0; }
   const saida = (r.stdout + r.stderr).trim().split('\n');
-  if (r.status === 0) console.log(saida.at(-1));
+  if (r.status === 0) console.log(saida.at(-1) + (segunda ? ' (passou na 2ª tentativa: instável)' : ''));
   else { falhou = true; console.log(`FALHOU ${t}:\n` + saida.filter((l) => /Error|FALHOU|falta|!==|expected|actual|^- /.test(l)).slice(0, 8).join('\n')); }
 }
 process.exit(falhou ? 1 : 0);

@@ -6,6 +6,8 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - 30/11/2026: público é uma aluna da 2ª série do ensino médio; acompanhamento pelo professor de reforço via painel.
 - 30/11/2026: painel sem servidor; o relatório vai por link no WhatsApp.
 - 30/11/2026: publicação no GitHub Pages, feita pelo professor.
+- 01/12/2026: publicação passou a ser automática (GitHub Actions): confere tudo a cada envio e publica pelo ramo principal. Versão do cache = impressão digital dos arquivos do site (só muda quando o app muda). O dono precisa ligar uma vez: Settings → Pages → Source: GitHub Actions.
+- 01/12/2026: o dono pediu do lado de projeto (feito): publicação automática, conferência a cada envio, `HISTORICO.md` + `PLANO.md` e motor de varredura. Ficaram de fora: fotos de todas as telas e `FONTES-CONFIAVEIS.md`.
 - 30/11/2026: protocolo-token aplicado (origem: `jrsousa12/projeto-plataforma-de-fisica`).
 - 30/11/2026: o dono aprovou dividir os 4 arquivos acima de 300 linhas (feito: conteúdo por pasta de trilha, `js/telas/`, CSS em 3 arquivos).
 - 30/11/2026: o dono aprovou os testes guardados (feito: um teste por assunto, teste de navegador, mapa de testes seletivos).
