@@ -11,6 +11,9 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 ## ✅ App do professor com tarefas (01/12/2026, ramo `painel-professor`; falta o dono testar)
 - Ver `HISTORICO.md`. ⏸️ Dono testa: instalar o app do professor no celular, mandar uma lista e uma meta para a aluna pelo WhatsApp e, depois do relatório dela, ver ✅ e ⏳ na aba Tarefas.
 
+## ✅ Apps separados (01/12/2026, ramo `apps-separados`; falta publicar e o dono testar)
+- ⏸️ Dono testa: abrir a página de entrada, instalar os 2 apps e conferir que o ícone antigo da aluna abre o app dela.
+
 ## 📝 Proposta A — Banco de questões escritas à mão (aprovada em 01/12/2026: 5 alternativas, 54 questões no 1º lote) — próxima
 Questões fixas, com contexto do dia a dia no estilo ENEM/vestibular, escritas pelo Claude e **revisadas pelo dono** antes de entrarem no app.
 1. **Arquivos**: `js/content/<trilha>/banco-<nível>.js` (9 arquivos, abaixo de 200 linhas). Cada questão no formato de sempre + `id` fixo e `revisada: false`.

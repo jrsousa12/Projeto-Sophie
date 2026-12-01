@@ -1,6 +1,6 @@
 // App do professor: tentativas do Modo Chefão (simulado das 3 trilhas).
-import { esc, pct } from '../util.js';
-import { TRILHAS, getTrilha } from '../content/index.js';
+import { esc, pct } from '../../app-conta-comigo/js/util.js';
+import { TRILHAS, getTrilha } from '../../app-conta-comigo/js/content/index.js';
 
 const data = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
 const tempo = (s) => `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`;

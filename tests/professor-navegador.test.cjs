@@ -1,5 +1,5 @@
 // Teste no navegador do app do professor e das tarefas: o professor monta uma lista e uma meta,
-// a aluna abre os links, faz a lista, manda o relatório e o professor vê ✅ e ⏳. Link antigo painel.html continua valendo.
+// a aluna abre os links, faz a lista, manda o relatório e o professor vê ✅ e ⏳. Endereços antigos e a página de entrada também.
 // Rodar: node tests/professor-navegador.test.cjs   (FOTOS=pasta salva capturas de tela)
 const { servidor, abrir } = require('./ajudantes/navegador.cjs');
 
@@ -7,12 +7,14 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   const srv = await servidor();
   const nav = await abrir();
   const { erros, foto } = nav;
-  const BASE = srv.url;
+  const RAIZ = srv.url;
+  const BASE = RAIZ + 'app-conta-comigo/';
+  const PROF = RAIZ + 'painel-professor/';
   const confere = (cond, msg) => { if (!cond) erros.push(msg); };
 
   // 1) Professor (sem relatórios ainda) monta uma lista de 5 questões com prazo e recado.
   const pc = await nav.computador();
-  await pc.goto(BASE + 'professor/index.html#/tarefas');
+  await pc.goto(PROF + 'index.html#/tarefas');
   await pc.waitForSelector('#ft');
   confere(await pc.locator('#abas a.ativo[data-aba="tarefas"]').count(), 'aba Tarefas não ficou marcada');
   await pc.fill('#ft [name="novo"]', 'Sophie');
@@ -25,7 +27,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   const linkLista = await pc.locator('.link-tarefa').inputValue();
   const wa = decodeURIComponent(await pc.locator('.pronto a.whatsapp').getAttribute('href'));
   confere(wa.includes(linkLista) && wa.includes('Oi, Sophie!'), 'mensagem do WhatsApp sem o link ou sem o nome');
-  confere(/index\.html#t=/.test(linkLista) && !linkLista.includes('professor/'), `link da tarefa errado: ${linkLista}`);
+  confere(linkLista.startsWith(BASE + 'index.html#t='), `link da tarefa errado: ${linkLista}`);
   await foto(pc, '30-professor-tarefa');
 
   // Uma meta: acertar 7 de 10 no Básico de Fatorial.
@@ -70,7 +72,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.goto(BASE + 'index.html#/relatorio');
   const href = await p.locator('a.whatsapp').getAttribute('href');
   const link = decodeURIComponent(href.split('text=')[1]).match(/http\S+/)[0];
-  confere(link.includes('professor/index.html#r='), `relatório não aponta para o app do professor: ${link}`);
+  confere(link.startsWith(PROF + 'index.html#r='), `relatório não aponta para o app do professor: ${link}`);
   await pc.goto(link);
   await pc.waitForSelector('.kpis');
   confere(await pc.locator('text=Tarefas do professor (1 de 2 feitas)').count(), 'relatório sem o resumo das tarefas');
@@ -80,16 +82,47 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   confere(!(await pc.locator('#ft [name="novo"]').isVisible()), 'campo "Nome do aluno" aparece com o aluno já escolhido');
   await foto(pc, '32-professor-situacao');
 
-  // 5) Endereço antigo painel.html leva ao app do professor (com o relatório).
-  await pc.goto(BASE + 'painel.html' + link.slice(link.indexOf('#')));
-  await pc.waitForSelector('.kpis');
-  confere(pc.url().includes('professor/index.html'), 'painel.html não levou ao app do professor');
+  // 5) Endereços antigos levam ao app certo: painel.html e professor/ (relatório), raiz com #t= (tarefa).
+  const hashRel = link.slice(link.indexOf('#'));
+  for (const velho of ['painel.html', 'professor/index.html', 'index.html']) {
+    await pc.goto(RAIZ + velho + hashRel);
+    await pc.waitForSelector('.kpis');
+    confere(pc.url().startsWith(PROF + 'index.html'), `${velho} não levou ao app do professor`);
+  }
+  const outro = await nav.celular();
+  await outro.goto(RAIZ + 'index.html' + linkMeta.slice(linkMeta.indexOf('#')));
+  await outro.waitForSelector('#nome');
+  confere(outro.url().startsWith(BASE + 'index.html'), 'link antigo de tarefa na raiz não levou ao app da aluna');
 
-  // 6) App do professor no celular, sem rolagem lateral.
+  // 6) Página de entrada com os 2 apps.
+  await outro.goto(RAIZ);
+  confere((await outro.locator('a.cartao').count()) === 2, 'página de entrada sem os 2 cartões');
+  await foto(outro, '33-entrada');
+  await nav.semRolagemLateral(outro, 'página de entrada');
+
+  // 7) App do professor no celular, sem rolagem lateral.
   const cel = await nav.celular();
-  await cel.goto(BASE + 'professor/index.html#/tarefas');
+  await cel.goto(PROF + 'index.html#/tarefas');
   await cel.waitForSelector('#ft');
   await nav.semRolagemLateral(cel, 'professor/tarefas no celular');
+
+  // 8) Cada app abre sem internet depois do primeiro acesso (service worker próprio ligado).
+  const { chromium } = require('playwright');
+  const b2 = await chromium.launch();
+  for (const [url, seletor] of [[BASE + 'index.html', '#nome'], [PROF + 'index.html#/tarefas', '#ft']]) {
+    const ctx = await b2.newContext();
+    const pg = await ctx.newPage();
+    await pg.goto(url);
+    await pg.evaluate(() => navigator.serviceWorker.ready);
+    await pg.reload();
+    await pg.waitForSelector(seletor);
+    await pg.waitForTimeout(300);
+    await ctx.setOffline(true);
+    await pg.reload();
+    confere(await pg.locator(seletor).count(), `${url} não abriu sem internet`);
+    await ctx.close();
+  }
+  await b2.close();
 
   await nav.fechar();
   srv.fechar();
@@ -97,5 +130,5 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     console.log('FALHOU professor-navegador:\n- ' + erros.join('\n- '));
     process.exit(1);
   }
-  console.log('OK professor-navegador: lista e meta pelo link, aluna cumpre, relatório volta com ✅ e ⏳.');
+  console.log('OK professor-navegador: lista e meta pelo link, aluna cumpre, relatório volta com ✅ e ⏳, endereços antigos e offline dos 2 apps.');
 })().catch((e) => { console.error('FALHOU professor-navegador:', e.message); process.exit(1); });

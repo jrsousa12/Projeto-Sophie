@@ -26,13 +26,14 @@ if (rodar('jq', ['--version']).status === 0) {
     JSON.stringify({ tool_name, tool_input: { file_path: raiz + rel, ...extra } })).status;
   assert.equal(trava('Edit', 'CATALOGO.md', { old_string: 'a' }), 2);
   assert.equal(trava('Write', 'relatorios/teoria.md'), 2);
-  assert.equal(trava('Edit', 'icons/icon-192.png'), 2);
-  assert.equal(trava('Write', 'sw.js'), 2);
-  assert.equal(trava('Edit', 'sw.js', { old_string: "  'js/app.js'," }), 2);
-  assert.equal(trava('MultiEdit', 'sw.js', { edits: [{ old_string: 'const ARQUIVOS = [' }] }), 2);
-  assert.equal(trava('Edit', 'sw.js', { old_string: "self.addEventListener('fetch'" }), 0);
-  assert.equal(trava('Edit', 'icons/icon.svg', { old_string: 'a' }), 0);
-  assert.equal(trava('Write', 'js/app.js'), 0);
+  assert.equal(trava('Edit', 'app-conta-comigo/icons/icon-192.png'), 2);
+  assert.equal(trava('Write', 'app-conta-comigo/sw.js'), 2);
+  assert.equal(trava('Edit', 'painel-professor/sw.js', { old_string: "  'js/app.js'," }), 2);
+  assert.equal(trava('MultiEdit', 'app-conta-comigo/sw.js', { edits: [{ old_string: 'const ARQUIVOS = [' }] }), 2);
+  assert.equal(trava('Edit', 'app-conta-comigo/sw.js', { old_string: "self.addEventListener('fetch'" }), 0);
+  assert.equal(trava('Edit', 'app-conta-comigo/icons/icon.svg', { old_string: 'a' }), 0);
+  assert.equal(trava('Write', 'app-conta-comigo/js/app.js'), 0);
+  assert.equal(trava('Edit', 'sw.js', { old_string: 'a' }), 0, 'sw.js da raiz (limpeza) não é gerado');
 }
 
 // Lista offline: o bloco gerado troca só a lista e detecta quando está desatualizada
@@ -41,7 +42,10 @@ const { mudou, novo } = montarSw(sw, ['./', 'a.js']);
 assert.ok(mudou);
 assert.equal(novo, "const CACHE = 'x';\nconst ARQUIVOS = [\n  './',\n  'a.js',\n];\nself.addEventListener();");
 assert.equal(montarSw(novo, ['./', 'a.js']).mudou, false);
-assert.ok(listaEsperada().includes('js/app.js') && listaEsperada().includes('icons/icon-512.png'));
+assert.ok(listaEsperada('app-conta-comigo').includes('js/app.js') && listaEsperada('app-conta-comigo').includes('icons/icon-512.png'));
+const prof = listaEsperada('painel-professor');
+assert.ok(prof.includes('js/tarefas.js') && prof.includes('../app-conta-comigo/js/content/index.js') && prof.includes('../app-conta-comigo/css/base.css'), 'professor sem os arquivos da aluna que ele usa');
+assert.ok(!prof.includes('../app-conta-comigo/js/telas/inicio.js'), 'professor guardando telas da aluna que não usa');
 assert.equal(rodar('node', ['ferramentas/offline.js', '--conferir']).status, 0, 'lista do sw.js desatualizada: rode npm run offline');
 
 // Catálogo em dia com o conteúdo
@@ -53,12 +57,12 @@ assert.equal(rodar('node', ['ferramentas/icones.cjs', '--conferir']).status, 0, 
 // Molde de trilha nova: cria numa cópia do projeto e o teste gerado precisa passar
 const copia = mkdtempSync(join(tmpdir(), 'trilha-'));
 try {
-  for (const d of ['js', 'package.json', 'tests/ajudantes', 'tests/mapa.json', 'ferramentas/moldes']) cpSync(join(raiz, d), join(copia, d), { recursive: true });
+  for (const d of ['app-conta-comigo/js', 'package.json', 'tests/ajudantes', 'tests/mapa.json', 'ferramentas/moldes']) cpSync(join(raiz, d), join(copia, d), { recursive: true });
   const r = criarTrilha({ id: 'teste-molde', titulo: 'Teste do molde', raiz: copia, usados: ['t'] });
   assert.equal(r.prefixo, 'te');
   assert.equal(r.criados.length, 5);
   const mapa = JSON.parse(readFileSync(join(copia, 'tests/mapa.json'), 'utf8'));
-  assert.ok(mapa.rapidos.includes('teste-molde.test.js') && mapa.mapa['js/content/teste-molde']);
+  assert.ok(mapa.rapidos.includes('teste-molde.test.js') && mapa.mapa['app-conta-comigo/js/content/teste-molde']);
   const t = spawnSync('node', [join(copia, 'tests/teste-molde.test.js')], { encoding: 'utf8' });
   assert.equal(t.status, 0, 'teste gerado pelo molde falhou:\n' + t.stderr.slice(0, 400));
   assert.throws(() => criarTrilha({ id: 'teste-molde', titulo: 'X', raiz: copia }), /já existe/);
@@ -70,10 +74,12 @@ const site = mkdtempSync(join(tmpdir(), 'site-'));
 try {
   const m = rodar('bash', ['ferramentas/montar-site.sh', site]);
   assert.equal(m.status, 0, 'montar-site falhou: ' + m.stdout + m.stderr);
-  const swSite = readFileSync(join(site, 'sw.js'), 'utf8');
-  assert.match(swSite, /const CACHE = 'conta-comigo-v\d+-[0-9a-f]{8}';/);
-  for (const f of listaEsperada().filter((x) => x !== './')) assert.ok(existsSync(join(site, f)), `site publicado sem ${f}`);
-  for (const f of ['tests', 'ferramentas', 'CLAUDE.md', 'js/content/CLAUDE.md', 'package.json']) assert.ok(!existsSync(join(site, f)), `site publicado com ${f}`);
+  for (const app of ['app-conta-comigo', 'painel-professor']) {
+    assert.match(readFileSync(join(site, app, 'sw.js'), 'utf8'), /const CACHE = 'cc-[a-z]+-v\d+-[0-9a-f]{8}';/);
+    for (const f of listaEsperada(app).filter((x) => x !== './')) assert.ok(existsSync(join(site, app, f)), `site publicado sem ${app}/${f}`);
+  }
+  for (const f of ['index.html', 'painel.html', 'professor/index.html', 'imprimir.html', 'sw.js']) assert.ok(existsSync(join(site, f)), `site sem o endereço ${f}`);
+  for (const f of ['tests', 'ferramentas', 'CLAUDE.md', 'app-conta-comigo/js/content/CLAUDE.md', 'package.json']) assert.ok(!existsSync(join(site, f)), `site publicado com ${f}`);
   const wf = readFileSync(join(raiz, '.github/workflows/publicar.yml'), 'utf8');
   assert.ok(wf.includes('npm run conferir') && wf.includes('montar-site.sh') && wf.includes('playwright@'), 'workflow sem conferir, montar-site ou Playwright');
 } finally { rmSync(site, { recursive: true, force: true }); }

@@ -1,10 +1,10 @@
 // Memória do que a aluna já viu: o sorteio prefere inéditas e só repete ao esgotar.
 import assert from 'node:assert/strict';
-import { impressao, criarMemoria, escolherVersao, LIMITE } from '../js/memoria.js';
-import { criarSessao } from '../js/content/sessao.js';
-import { TRILHAS } from '../js/content/index.js';
-import { escolherTreino } from '../js/treino.js';
-import { montarProva } from '../js/chefao.js';
+import { impressao, criarMemoria, escolherVersao, LIMITE } from '../app-conta-comigo/js/memoria.js';
+import { criarSessao } from '../app-conta-comigo/js/content/sessao.js';
+import { TRILHAS } from '../app-conta-comigo/js/content/index.js';
+import { escolherTreino } from '../app-conta-comigo/js/treino.js';
+import { montarProva } from '../app-conta-comigo/js/chefao.js';
 
 // Impressão digital curta e estável.
 assert.equal(impressao('5! = ?'), impressao('5! = ?'));

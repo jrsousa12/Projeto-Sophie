@@ -1,0 +1,2 @@
+GERADO por ferramentas/icones.cjs: impressão digital (sha256) do professor.svg usado nos PNG.
+92c1ddd4d049df528bbc71048271a83e1a9ad7a0710e711b11e202e4e79b721a

@@ -1,7 +1,7 @@
 // App do professor, aba Tarefas: montar uma lista ou meta, gerar o link para o WhatsApp e acompanhar.
-import { esc, hoje } from '../util.js';
-import { TRILHAS, NIVEIS, SKILLS } from '../content/index.js';
-import { validar, novoId, linkTarefa, descrever, textoPrazo, habilidades, QTD, META } from '../tarefas.js';
+import { esc, hoje } from '../../app-conta-comigo/js/util.js';
+import { TRILHAS, NIVEIS, SKILLS } from '../../app-conta-comigo/js/content/index.js';
+import { validar, novoId, linkTarefa, descrever, textoPrazo, habilidades, QTD, META } from '../../app-conta-comigo/js/tarefas.js';
 import { alunos, ultimoRelatorio } from './relatorios.js';
 import { guardarEnviada, removerEnviada, juntar, linhaTarefa } from './tarefas-lista.js';
 
@@ -72,7 +72,7 @@ function gerar(form, nome) {
   if (!t) return alert('Escolha pelo menos uma trilha e um nível.');
   aluno = nome;
   guardarEnviada(nome, t, hoje());
-  const link = linkTarefa(t, new URL('../index.html', location.href).href);
+  const link = linkTarefa(t, new URL('../app-conta-comigo/index.html', location.href).href);
   const texto = `Oi, ${nome}! 📋 Tarefa nova no Conta Comigo: ${descrever(t, TRILHAS)} (${textoPrazo(t)}). Toque no link para abrir:\n${link}`;
   const pronto = el.querySelector('#pronto');
   pronto.innerHTML = `

@@ -1,11 +1,11 @@
 // Trilha Fatorial: formato das questões, lições, sessões, jogos e conferência das respostas.
 import assert from 'node:assert/strict';
-import { GERADORES, LICOES, sessao, relampagoQ, memoriaPares } from '../js/content/fatorial.js';
-import { fact, fmt } from '../js/util.js';
+import { GERADORES, LICOES, sessao, relampagoQ, memoriaPares } from '../app-conta-comigo/js/content/fatorial.js';
+import { fact, fmt } from '../app-conta-comigo/js/util.js';
 import { verificaGeradores, verificaLicoes, verificaSessoes, plain, conferePorGerador, avaliar, anagramas } from './ajudantes/questoes.js';
-import { NOVAS_BASICO } from '../js/content/fatorial/novas-basico.js';
-import { NOVAS_INTERMEDIARIO } from '../js/content/fatorial/novas-intermediario.js';
-import { NOVAS_DIFICIL } from '../js/content/fatorial/novas-dificil.js';
+import { NOVAS_BASICO } from '../app-conta-comigo/js/content/fatorial/novas-basico.js';
+import { NOVAS_INTERMEDIARIO } from '../app-conta-comigo/js/content/fatorial/novas-intermediario.js';
+import { NOVAS_DIFICIL } from '../app-conta-comigo/js/content/fatorial/novas-dificil.js';
 import { contarVersoes, META } from '../ferramentas/variedade.js';
 
 const total = verificaGeradores(GERADORES);

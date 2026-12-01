@@ -1,0 +1,2 @@
+GERADO por ferramentas/icones.cjs: impressão digital (sha256) do icon.svg usado nos PNG.
+58982f540a31d55cfbcbb516a803d6914114157cdc2385bff358e7f73eae195d

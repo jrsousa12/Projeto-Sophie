@@ -1,7 +1,7 @@
 // Trilha __TITULO__: formato, lições, sessões e conferência independente das respostas.
 import assert from 'node:assert/strict';
-import { GERADORES, LICOES, sessao } from '../js/content/__ID__.js';
-import { getTrilha } from '../js/content/index.js';
+import { GERADORES, LICOES, sessao } from '../app-conta-comigo/js/content/__ID__.js';
+import { getTrilha } from '../app-conta-comigo/js/content/index.js';
 import { verificaGeradores, verificaLicoes, verificaSessoes, plain } from './ajudantes/questoes.js';
 
 const total = verificaGeradores(GERADORES);

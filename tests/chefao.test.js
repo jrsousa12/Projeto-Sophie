@@ -1,8 +1,8 @@
 // Modo Chefão: sorteio da prova, correção no fim, nota por trilha e relógio (sem navegador).
 import assert from 'node:assert/strict';
-import { TEMPO, POR_NIVEL, montarProva, corrigirProva, restante, relogio } from '../js/chefao.js';
-import { respostaTexto } from '../js/quiz.js';
-import { TRILHAS } from '../js/content/index.js';
+import { TEMPO, POR_NIVEL, montarProva, corrigirProva, restante, relogio } from '../app-conta-comigo/js/chefao.js';
+import { respostaTexto } from '../app-conta-comigo/js/quiz.js';
+import { TRILHAS } from '../app-conta-comigo/js/content/index.js';
 
 const ativas = TRILHAS.filter((t) => t.ativa);
 const porTrilha = Object.values(POR_NIVEL).reduce((a, b) => a + b, 0);

@@ -7,7 +7,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   const srv = await servidor();
   const nav = await abrir();
   const { erros, foto } = nav;
-  const BASE = srv.url;
+  const BASE = srv.url + 'app-conta-comigo/';
   const confere = (cond, msg) => { if (!cond) erros.push(msg); };
 
   const p = await nav.celular();

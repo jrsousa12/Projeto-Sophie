@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { conferir, checarFicha } from '../ferramentas/teoria/regras.js';
 import { coletar } from '../ferramentas/teoria.js';
-import { TRILHAS } from '../js/content/index.js';
+import { TRILHAS } from '../app-conta-comigo/js/content/index.js';
 
 const tipos = (it, ficha) => conferir({ explicacao: 'Resolução comentada com mais de vinte letras.', ...it }, ficha).map((a) => a.tipo);
 const tem = (it, tipo, ficha) => assert.ok(tipos(it, ficha).includes(tipo), `deveria avisar "${tipo}": ${JSON.stringify(it)}`);

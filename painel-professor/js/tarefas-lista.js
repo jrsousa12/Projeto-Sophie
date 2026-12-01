@@ -1,7 +1,7 @@
 // App do professor: tarefas enviadas (guardadas neste aparelho) e a situação de cada uma pelo último relatório.
-import { esc } from '../util.js';
-import { TRILHAS, SKILLS } from '../content/index.js';
-import { descrever, textoPrazo, situacao } from '../tarefas.js';
+import { esc } from '../../app-conta-comigo/js/util.js';
+import { TRILHAS, SKILLS } from '../../app-conta-comigo/js/content/index.js';
+import { descrever, textoPrazo, situacao } from '../../app-conta-comigo/js/tarefas.js';
 
 const KEY = 'conta-comigo-professor-tarefas';
 const carregar = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };

@@ -9,61 +9,57 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 - **Objetivos**: atividades em 3 níveis (**básico, intermediário, difícil**); **explicações em texto** (fundamentais); **joguinhos** para memorização; **painel do professor**.
 - **Stack**: app web estático (PWA) em HTML, CSS e JavaScript puro, com módulos ES. Não tem build, framework nem backend. Publicação **automática** no GitHub Pages pelo GitHub Actions (`.github/workflows/publicar.yml`): a cada envio confere tudo; no ramo principal, publica se passou (ligar uma vez: Settings → Pages → Source: GitHub Actions).
 - **Comandos úteis**:
-  - Servidor local: `npm start` (http://localhost:8080)
+  - Servidor local: `npm start` (http://localhost:8080: página de entrada; aluna em `/app-conta-comigo/`, professor em `/painel-professor/`)
   - Testes rápidos: `npm test` (conteúdo das trilhas e estrutura, menos de 1 segundo)
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
-  - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 3 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
+  - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 4 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
   - Motor de variedade: `npm run variedade` (quantas versões diferentes cada tipo de questão gera; meta 15+; detalhes em `relatorios/variedade.md`)
-  - Gerados: `npm run offline` (lista do `sw.js`), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG de `icons/icon.svg` e `icons/professor.svg`; `npm run preparar` avisa se um SVG mudou)
+  - Gerados: `npm run offline` (lista do `sw.js` de cada app; o do professor inclui os arquivos da aluna que ele importa), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG de `app-conta-comigo/icons/icon.svg` e `painel-professor/icons/professor.svg`; `npm run preparar` avisa se um SVG mudou)
   - Trilha nova: `npm run nova-trilha -- <id> "Título"` (cria os arquivos a partir de `ferramentas/moldes/trilha/`, com exemplos `[MODELO]`, o teste e a entrada no mapa)
   - Varredura do código: `npm run varrer` (segredos, e-mails, conflitos, `console.log`, links quebrados, espaços; `-- --corrigir` arruma espaços e última linha; detalhes em `relatorios/varredura.md`)
   - Build: não há (o site publicado é montado por `ferramentas/montar-site.sh`)
-- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png` e `icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
-- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); app do professor com tarefas pronto no ramo `painel-professor`; Proposta A (banco à mão) aprovada, é a próxima.
+- **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `app-conta-comigo/js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` de `app-conta-comigo/sw.js` e `painel-professor/sw.js`, `CATALOGO.md`, `<app>/icons/*.png` e `<app>/icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
+- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); apps separados (aluna e professor) como no projeto do 9º ano; Proposta A (banco à mão) aprovada, é a próxima.
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
 ### Arquitetura
-- Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro".
+- **Dois apps separados** (como o projeto do 9º ano): `app-conta-comigo/` (aluna) e `painel-professor/` (professor), cada um com `index.html`, `manifest.json`, `sw.js`, `css/`, `js/` e `icons/` próprios. O professor **lê as trilhas da pasta da aluna** (`../app-conta-comigo/js/...`): uma cópia só do conteúdo. A raiz tem a página de entrada (`index.html`) e os endereços antigos (`painel.html`, `professor/`, `imprimir.html`, e o `sw.js` da raiz, que só apaga o cache antigo e se desliga); o app da aluna instalado na raiz abre direto o app dela.
+- Funciona **offline**, com o `sw.js` de cada app usando a estratégia "rede primeiro" (caches `cc-aluna-vN` e `cc-professor-vN`).
 - O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-chefao` (prova do Modo Chefão em andamento), `conta-comigo-vistas` (enunciados já vistos, `js/memoria.js`), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
-- **App do professor sem servidor**: a aluna envia pelo WhatsApp o link `professor/index.html#r=<relatório em base64url>`; o professor guarda o histórico no `localStorage` (chave `conta-comigo-painel-v1`) e aceita vários alunos. No caminho de volta, o professor manda `index.html#t=<tarefa>`; a tarefa fica no progresso da aluna (`tarefas`) e a situação volta no relatório (`tf`). Tarefas enviadas: chave `conta-comigo-professor-tarefas`.
+- **App do professor sem servidor**: a aluna envia pelo WhatsApp o link `painel-professor/index.html#r=<relatório em base64url>`; o professor guarda o histórico no `localStorage` (chave `conta-comigo-painel-v1`) e aceita vários alunos. No caminho de volta, o professor manda `app-conta-comigo/index.html#t=<tarefa>`; a tarefa fica no progresso da aluna (`tarefas`) e a situação volta no relatório (`tf`). Tarefas enviadas: chave `conta-comigo-professor-tarefas`.
 - **Exercícios gerados por funções**, com números sorteados, para evitar que a aluna decore respostas.
 
 ### Estrutura
 ```
-index.html                   app da aluna
-professor/                   app do professor (index.html + manifest.json próprio; instala à parte): abas Relatórios e Tarefas
-painel.html                  endereço antigo: redireciona para professor/ (links velhos continuam valendo)
-imprimir.html                lista ou prova para imprimir, com gabarito (aba Imprimir do professor)
-css/base.css, telas.css, jogos.css, extras.css, chefao.css, painel.css, professor.css, imprimir.css
-js/app.js                    rotas (hash) e inicialização
-js/telas/*.js                telas (comum.js: toast, medalhas, trechos de HTML e guarda de saída; janela.js: perguntar())
-js/quiz.js                   componente de questão (mc, num, frac, steps)
-js/fracao.js                 respostas em fração (equivalentes, decimal e %)
-js/store.js                  estado, XP, medalhas, caderno de erros, relatório
-js/util.js                   fatorial, combinação, frações em HTML, base64url…
-js/backup.js, ondeparou.js   cópia de segurança (código CC…) / rodada em andamento
-js/memoria.js                questões já vistas (o sorteio prefere inéditas; prática, Treino e Chefão)
-js/treino.js                 escolha do treino inteligente: TAMANHO = 15 questões (função pura, testada no Node)
-js/chefao.js                 Modo Chefão: 15 questões (5 por trilha, 1/2/2 por nível) em 25 min, vence com 75%; sorteio, correção no fim e relógio (telas: telas/chefao*.js; professor: professor/chefao.js)
-js/tarefas.js                tarefas do professor (lista ou meta, link #t=...): lógica pura dos dois apps (aluna: telas/tarefas.js)
-js/professor/                app do professor: app.js (abas), relatorios.js, chefao.js, tarefas.js (formulário), tarefas-lista.js
-js/ajustes.js, sons.js       letra, tema, sons e vibração (preferências do aparelho)
-js/instalar.js, atualizar.js botão Instalar / service worker e aviso de versão nova
-js/imprimir.js               folha para imprimir
-js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (exercicios-*.js e novas-*.js; + CLAUDE.md)
-js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
+index.html                   página de entrada (2 cartões); painel.html, professor/, imprimir.html, sw.js: endereços antigos
+app-conta-comigo/            APP DA ALUNA: index.html, manifest.json, sw.js, icons/, css/ (base, telas, jogos, extras, chefao)
+  js/app.js                  rotas (hash) e inicialização
+  js/telas/*.js              telas (comum.js: toast, medalhas, trechos de HTML e guarda de saída; janela.js: perguntar(); tarefas.js)
+  js/quiz.js, fracao.js      componente de questão (mc, num, frac, steps) / respostas em fração
+  js/store.js                estado, XP, medalhas, caderno de erros, relatório
+  js/util.js                 fatorial, combinação, frações em HTML, base64url…
+  js/backup.js, ondeparou.js cópia de segurança (código CC…) / rodada em andamento
+  js/memoria.js              questões já vistas (o sorteio prefere inéditas; prática, Treino e Chefão)
+  js/treino.js               treino inteligente: TAMANHO = 15 questões (função pura, testada no Node)
+  js/chefao.js               Modo Chefão: 15 questões (5 por trilha, 1/2/2) em 25 min, vence com 75% (telas: telas/chefao*.js)
+  js/tarefas.js              tarefas do professor (lista ou meta, link #t=...): lógica pura usada pelos dois apps
+  js/ajustes.js, sons.js     letra, tema, sons e vibração
+  js/instalar.js, atualizar.js  botão Instalar / service worker e aviso de versão nova
+  js/content/                trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
+  js/games/*.js              jogos (recebem ctx = { app, St, toast, checar, setCleanup })
+painel-professor/            APP DO PROFESSOR: index.html (abas), imprimir.html, manifest.json, sw.js, icons/, css/ (painel, professor, imprimir)
+  js/app.js                  abas Relatórios e Tarefas; relatorios.js, chefao.js, tarefas.js (formulário), tarefas-lista.js, imprimir.js
 tests/                       um teste por assunto, ajudantes/ (conferePorGerador, avaliar, anagramas…), mapa.json e rodar.js
 ferramentas/                 motores: teoria (+ fichas/), offline, catalogo, icones, varrer, preparar, montar-site.sh
 .github/workflows/           conferência a cada envio e publicação no Pages
 HISTORICO.md / PLANO.md      feito / a fazer (NOTAS.md: decisões)
-sw.js, manifest.json, icons/
 ```
 
 ## Planejamento
 - **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
-- **A fazer**: `PLANO.md` — testes do dono; app do professor com tarefas feito no ramo `painel-professor` (aguarda o dono testar); depois, banco escrito à mão (Proposta A, aprovada).
+- **A fazer**: `PLANO.md` — testes do dono (app do professor e apps separados); depois, banco escrito à mão (Proposta A, aprovada).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
 ---
@@ -78,7 +74,7 @@ sw.js, manifest.json, icons/
 
 ## 2. Hierarquia de Contexto (CLAUDE.md)
 - **Raiz**: só regras globais, comandos, convenções e o planejamento.
-- **Subdiretórios**: um `CLAUDE.md` por pasta-chave (hoje: `js/content/CLAUDE.md`).
+- **Subdiretórios**: um `CLAUDE.md` por pasta-chave (hoje: `app-conta-comigo/js/content/CLAUDE.md`).
 - **Concisão**: bullets e cabeçalhos; nada de prosa longa.
 
 ## 3. Edição e Leitura de Código

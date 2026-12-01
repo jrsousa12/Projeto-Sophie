@@ -16,9 +16,9 @@ Math.random = () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-const { TRILHAS, NIVEIS, SKILLS } = await import('../js/content/index.js');
-const { plain } = await import('../js/util.js');
-const { MEDALHAS } = await import('../js/store.js');
+const { TRILHAS, NIVEIS, SKILLS } = await import('../app-conta-comigo/js/content/index.js');
+const { plain } = await import('../app-conta-comigo/js/util.js');
+const { MEDALHAS } = await import('../app-conta-comigo/js/store.js');
 
 const curto = (s, n = 90) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
@@ -41,8 +41,8 @@ function gerar() {
     L.push('');
   }
   L.push('## Habilidades', '', ...Object.entries(SKILLS).map(([k, v]) => `- \`${k}\` ${v}`), '');
-  const jogos = readdirSync(`${raiz}js/games`).filter((f) => f.endsWith('.js')).sort();
-  L.push('## Jogos', '', ...jogos.map((f) => `- \`js/games/${f}\` — ${readFileSync(`${raiz}js/games/${f}`, 'utf8').split('\n')[0].replace(/^\/\/\s*Jogo:\s*/, '')}`), '');
+  const jogos = readdirSync(`${raiz}app-conta-comigo/js/games`).filter((f) => f.endsWith('.js')).sort();
+  L.push('## Jogos', '', ...jogos.map((f) => `- \`app-conta-comigo/js/games/${f}\` — ${readFileSync(`${raiz}app-conta-comigo/js/games/${f}`, 'utf8').split('\n')[0].replace(/^\/\/\s*Jogo:\s*/, '')}`), '');
   L.push('## Medalhas', '', ...MEDALHAS.map((m) => `- ${m.icon} \`${m.id}\` ${m.nome} — ${m.desc}`), '');
   return L.join('\n');
 }

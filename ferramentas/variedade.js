@@ -3,8 +3,8 @@
 //   node ferramentas/variedade.js <trilha>   → só uma trilha (ex.: fatorial)
 // Meta do banco sem repetição: todo tipo com 15+ versões (PLANO.md, Etapa 2). Só mede; nunca altera questões.
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { TRILHAS, NIVEIS } from '../js/content/index.js';
-import { plain } from '../js/util.js';
+import { TRILHAS, NIVEIS } from '../app-conta-comigo/js/content/index.js';
+import { plain } from '../app-conta-comigo/js/util.js';
 
 const raiz = new URL('..', import.meta.url).pathname;
 export const META = 15;

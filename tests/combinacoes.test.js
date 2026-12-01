@@ -1,13 +1,13 @@
 // Trilha Combinações: formato, lições, sessões, situações do jogo e conferência por força bruta.
 import assert from 'node:assert/strict';
-import { GERADORES, LICOES, SITUACOES, sessao } from '../js/content/combinacoes.js';
-import { memoriaParesComb } from '../js/content/combinacoes/jogos.js';
-import { paresDoModo, MODOS_MEMORIA } from '../js/games/memoria-pares.js';
+import { GERADORES, LICOES, SITUACOES, sessao } from '../app-conta-comigo/js/content/combinacoes.js';
+import { memoriaParesComb } from '../app-conta-comigo/js/content/combinacoes/jogos.js';
+import { paresDoModo, MODOS_MEMORIA } from '../app-conta-comigo/js/games/memoria-pares.js';
 import { verificaGeradores, verificaLicoes, verificaSessoes, grupos, plain, conferePorGerador } from './ajudantes/questoes.js';
-import { NOVAS_BASICO } from '../js/content/combinacoes/novas-basico.js';
-import { NOVAS_INTERMEDIARIO } from '../js/content/combinacoes/novas-intermediario.js';
-import { NOVAS_DIFICIL } from '../js/content/combinacoes/novas-dificil.js';
-import { fact, fmt } from '../js/util.js';
+import { NOVAS_BASICO } from '../app-conta-comigo/js/content/combinacoes/novas-basico.js';
+import { NOVAS_INTERMEDIARIO } from '../app-conta-comigo/js/content/combinacoes/novas-intermediario.js';
+import { NOVAS_DIFICIL } from '../app-conta-comigo/js/content/combinacoes/novas-dificil.js';
+import { fact, fmt } from '../app-conta-comigo/js/util.js';
 import { contarVersoes, META } from '../ferramentas/variedade.js';
 
 const total = verificaGeradores(GERADORES);

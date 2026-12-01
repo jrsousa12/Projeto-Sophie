@@ -16,61 +16,61 @@
     "tarefas.test.js"
   ],
   "mapa": {
-    "js/fracao.js": [
-      "fracao.test.js",
-      "probabilidade.test.js",
-      "navegador.test.cjs"
-    ],
-    "js/quiz.js": [
+    "app-conta-comigo/js/fracao.js": [
       "fracao.test.js",
       "navegador.test.cjs",
-      "recursos-navegador.test.cjs",
+      "probabilidade.test.js"
+    ],
+    "app-conta-comigo/js/quiz.js": [
+      "chefao-navegador.test.cjs",
       "chefao.test.js",
-      "chefao-navegador.test.cjs"
+      "fracao.test.js",
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
     ],
-    "js/content/probabilidade": [
+    "app-conta-comigo/js/content/probabilidade": [
+      "ferramentas.test.js",
       "probabilidade.test.js",
-      "teoria.test.js",
-      "ferramentas.test.js"
+      "teoria.test.js"
     ],
-    "js/content/fatorial": [
+    "app-conta-comigo/js/content/fatorial": [
       "fatorial.test.js",
-      "teoria.test.js",
-      "ferramentas.test.js"
+      "ferramentas.test.js",
+      "teoria.test.js"
     ],
-    "js/content/combinacoes": [
+    "app-conta-comigo/js/content/combinacoes": [
       "combinacoes.test.js",
-      "teoria.test.js",
-      "ferramentas.test.js"
+      "ferramentas.test.js",
+      "teoria.test.js"
     ],
-    "js/content/sessao.js": [
+    "app-conta-comigo/js/content/sessao.js": [
+      "combinacoes.test.js",
       "fatorial.test.js",
-      "combinacoes.test.js",
-      "probabilidade.test.js",
-      "memoria.test.js"
+      "memoria.test.js",
+      "probabilidade.test.js"
     ],
-    "js/content/index.js": [
-      "fatorial.test.js",
+    "app-conta-comigo/js/content/index.js": [
+      "chefao.test.js",
       "combinacoes.test.js",
-      "probabilidade.test.js",
-      "teoria.test.js",
+      "fatorial.test.js",
       "ferramentas.test.js",
       "navegador.test.cjs",
+      "probabilidade.test.js",
       "recursos-navegador.test.cjs",
       "recursos.test.js",
-      "chefao.test.js"
+      "teoria.test.js"
     ],
-    "js/util.js": [
-      "fatorial.test.js",
+    "app-conta-comigo/js/util.js": [
       "combinacoes.test.js",
-      "probabilidade.test.js",
+      "fatorial.test.js",
       "navegador.test.cjs",
+      "probabilidade.test.js",
       "recursos-navegador.test.cjs",
       "recursos.test.js"
     ],
     "tests/ajudantes/questoes.js": [
-      "fatorial.test.js",
       "combinacoes.test.js",
+      "fatorial.test.js",
       "probabilidade.test.js"
     ],
     "tests/ajudantes/navegador.cjs": [
@@ -78,32 +78,56 @@
       "recursos-navegador.test.cjs"
     ],
     "tests/": [],
-    "js/": [
-      "estrutura.test.js",
-      "navegador.test.cjs",
-      "recursos-navegador.test.cjs",
-      "chefao-navegador.test.cjs"
-    ],
-    "css/": [
+    "app-conta-comigo/js/": [
+      "chefao-navegador.test.cjs",
       "estrutura.test.js",
       "navegador.test.cjs",
       "recursos-navegador.test.cjs"
+    ],
+    "painel-professor/js/": [
+      "chefao-navegador.test.cjs",
+      "estrutura.test.js",
+      "navegador.test.cjs",
+      "professor-navegador.test.cjs",
+      "recursos-navegador.test.cjs"
+    ],
+    "app-conta-comigo/css/": [
+      "estrutura.test.js",
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
+    ],
+    "painel-professor/css/": [
+      "estrutura.test.js",
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs"
+    ],
+    "app-conta-comigo/sw.js": [
+      "estrutura.test.js",
+      "ferramentas.test.js"
+    ],
+    "painel-professor/sw.js": [
+      "estrutura.test.js",
+      "ferramentas.test.js"
     ],
     "sw.js": [
       "estrutura.test.js",
       "ferramentas.test.js"
     ],
-    "index.html": [
+    "app-conta-comigo/index.html": [
       "estrutura.test.js",
       "navegador.test.cjs",
       "recursos-navegador.test.cjs"
+    ],
+    "index.html": [
+      "estrutura.test.js",
+      "professor-navegador.test.cjs"
     ],
     "painel.html": [
       "estrutura.test.js",
       "navegador.test.cjs",
       "professor-navegador.test.cjs"
     ],
-    "js/store.js": [
+    "app-conta-comigo/js/store.js": [
       "chefao-navegador.test.cjs",
       "ferramentas.test.js",
       "navegador.test.cjs",
@@ -111,15 +135,15 @@
       "recursos.test.js",
       "tarefas.test.js"
     ],
-    "js/games/espaco-dados.js": [
+    "app-conta-comigo/js/games/espaco-dados.js": [
       "jogos-probabilidade.test.js",
       "navegador.test.cjs"
     ],
-    "js/games/sorte-calc.js": [
+    "app-conta-comigo/js/games/sorte-calc.js": [
       "jogos-probabilidade.test.js",
       "navegador.test.cjs"
     ],
-    "js/games/": [
+    "app-conta-comigo/js/games/": [
       "ferramentas.test.js",
       "navegador.test.cjs"
     ],
@@ -130,52 +154,59 @@
       "teoria.test.js"
     ],
     "ferramentas/": [
-      "ferramentas.test.js",
-      "estrutura.test.js"
+      "estrutura.test.js",
+      "ferramentas.test.js"
     ],
     ".claude/": [
       "ferramentas.test.js"
     ],
-    "icons/": [
+    "app-conta-comigo/icons/": [
       "estrutura.test.js",
       "ferramentas.test.js"
     ],
-    "js/backup.js": [
-      "recursos.test.js",
-      "recursos-navegador.test.cjs"
+    "painel-professor/icons/": [
+      "estrutura.test.js",
+      "ferramentas.test.js"
     ],
-    "js/treino.js": [
-      "recursos.test.js",
+    "app-conta-comigo/js/backup.js": [
       "recursos-navegador.test.cjs",
-      "memoria.test.js"
+      "recursos.test.js"
     ],
-    "js/telas/": [
+    "app-conta-comigo/js/treino.js": [
+      "memoria.test.js",
+      "recursos-navegador.test.cjs",
+      "recursos.test.js"
+    ],
+    "app-conta-comigo/js/telas/": [
       "navegador.test.cjs",
       "recursos-navegador.test.cjs"
     ],
-    "js/ondeparou.js": [
+    "app-conta-comigo/js/ondeparou.js": [
       "recursos-navegador.test.cjs"
     ],
-    "js/ajustes.js": [
+    "app-conta-comigo/js/ajustes.js": [
       "recursos-navegador.test.cjs"
     ],
-    "js/sons.js": [
+    "app-conta-comigo/js/sons.js": [
       "recursos-navegador.test.cjs"
     ],
-    "js/instalar.js": [
+    "app-conta-comigo/js/instalar.js": [
       "recursos-navegador.test.cjs"
     ],
-    "js/atualizar.js": [
+    "app-conta-comigo/js/atualizar.js": [
       "recursos-navegador.test.cjs"
     ],
-    "js/imprimir.js": [
+    "painel-professor/js/imprimir.js": [
       "recursos-navegador.test.cjs"
     ],
-    "imprimir.html": [
+    "painel-professor/imprimir.html": [
       "estrutura.test.js",
       "recursos-navegador.test.cjs"
     ],
-    "css/imprimir.css": [
+    "imprimir.html": [
+      "estrutura.test.js"
+    ],
+    "painel-professor/css/imprimir.css": [
       "recursos-navegador.test.cjs"
     ],
     "ferramentas/varrer.js": [
@@ -187,49 +218,48 @@
     ".github/": [
       "ferramentas.test.js"
     ],
-    "js/chefao.js": [
-      "chefao.test.js",
+    "app-conta-comigo/js/chefao.js": [
       "chefao-navegador.test.cjs",
+      "chefao.test.js",
       "memoria.test.js"
     ],
-    "js/telas/chefao": [
+    "app-conta-comigo/js/telas/chefao": [
       "chefao-navegador.test.cjs"
     ],
-    "css/chefao.css": [
+    "app-conta-comigo/css/chefao.css": [
       "chefao-navegador.test.cjs"
     ],
-    "js/games/memoria": [
+    "app-conta-comigo/js/games/memoria": [
       "combinacoes.test.js",
       "fatorial.test.js",
       "navegador.test.cjs"
     ],
-    "js/memoria.js": [
+    "app-conta-comigo/js/memoria.js": [
+      "chefao-navegador.test.cjs",
       "memoria.test.js",
       "navegador.test.cjs",
-      "recursos-navegador.test.cjs",
-      "chefao-navegador.test.cjs"
+      "recursos-navegador.test.cjs"
     ],
     "ferramentas/variedade.js": [
       "fatorial.test.js"
     ],
-    "js/professor/": [
-      "chefao-navegador.test.cjs",
+    "painel-professor/": [
+      "estrutura.test.js",
       "navegador.test.cjs",
       "professor-navegador.test.cjs"
     ],
     "professor/": [
       "estrutura.test.js",
-      "navegador.test.cjs",
       "professor-navegador.test.cjs"
     ],
-    "css/professor.css": [
+    "painel-professor/css/professor.css": [
       "professor-navegador.test.cjs"
     ],
-    "js/tarefas.js": [
-      "tarefas.test.js",
-      "professor-navegador.test.cjs"
+    "app-conta-comigo/js/tarefas.js": [
+      "professor-navegador.test.cjs",
+      "tarefas.test.js"
     ],
-    "js/telas/tarefas.js": [
+    "app-conta-comigo/js/telas/tarefas.js": [
       "professor-navegador.test.cjs"
     ],
     "tests/tarefas.test.js": [
@@ -240,6 +270,12 @@
     ],
     "ferramentas/icones.cjs": [
       "ferramentas.test.js"
+    ],
+    "manifest.json": [
+      "estrutura.test.js"
+    ],
+    "app-conta-comigo/manifest.json": [
+      "estrutura.test.js"
     ]
   }
 }

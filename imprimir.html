@@ -2,38 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lista para imprimir — Conta Comigo</title>
-  <meta name="theme-color" content="#6c4cf1">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/imprimir.css">
+  <title>Abrir a folha para imprimir</title>
+  <!-- Endereço antigo: continua valendo para links já enviados. -->
+  <script>location.replace('painel-professor/imprimir.html' + location.hash);</script>
 </head>
-<body>
-  <main class="container">
-    <header class="topbar nao-imprime"><a href="professor/index.html" class="voltar" aria-label="Voltar">←</a><h1>🖨️ Lista ou prova para imprimir</h1></header>
-    <form id="opcoes" class="card nao-imprime">
-      <label class="campo">Título <input name="titulo" value="Lista de exercícios" maxlength="80"></label>
-      <fieldset><legend>Trilhas</legend><div id="trilhas"></div></fieldset>
-      <fieldset><legend>Níveis</legend><div id="niveis"></div></fieldset>
-      <label class="campo">Número de questões <input name="qtd" type="number" min="1" max="30" value="10"></label>
-      <fieldset><legend>Formato</legend>
-        <label><input type="radio" name="formato" value="lista" checked> Lista</label>
-        <label><input type="radio" name="formato" value="prova"> Prova (com cabeçalho)</label>
-      </fieldset>
-      <fieldset><legend>Gabarito</legend>
-        <label><input type="checkbox" name="gabarito" value="1" checked> Gabarito em página separada</label>
-        <label><input type="checkbox" name="resolucao" value="1"> Com resolução comentada</label>
-      </fieldset>
-      <div class="row">
-        <button class="btn">🎲 Sortear outra</button>
-        <button class="btn primary" type="button" id="imprimir" disabled>Imprimir</button>
-      </div>
-      <p class="small muted">Os números mudam a cada sorteio. Para salvar em PDF, escolha “Salvar como PDF” na janela de impressão.</p>
-    </form>
-    <div id="folha"></div>
-  </main>
-  <script type="module" src="js/imprimir.js"></script>
-</body>
+<body><p><a href="painel-professor/imprimir.html">Abrir a folha para imprimir</a></p></body>
 </html>

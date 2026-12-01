@@ -2,24 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conta Comigo · Professor</title>
-  <meta name="theme-color" content="#0f8a7e">
   <meta name="robots" content="noindex">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="../icons/professor.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../icons/professor-192.png">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/painel.css">
-  <link rel="stylesheet" href="../css/professor.css">
+  <title>Abrir o app do professor</title>
+  <!-- Endereço antigo: continua valendo para links já enviados. -->
+  <script>location.replace('../painel-professor/index.html' + location.hash);</script>
 </head>
-<body class="app-professor">
-  <nav id="abas" class="abas">
-    <a href="#/relatorios" data-aba="relatorios">📊 Relatórios</a>
-    <a href="#/tarefas" data-aba="tarefas">📋 Tarefas</a>
-    <a href="../imprimir.html">🖨️ Imprimir</a>
-  </nav>
-  <main id="painel" class="container painel"></main>
-  <script type="module" src="../js/professor/app.js"></script>
-</body>
+<body><p><a href="../painel-professor/index.html">Abrir o app do professor</a></p></body>
 </html>

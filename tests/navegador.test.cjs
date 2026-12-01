@@ -7,7 +7,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   const nav = await abrir();
   const { erros, foto } = nav;
   const p = await nav.celular();
-  const BASE = srv.url;
+  const BASE = srv.url + 'app-conta-comigo/';
 
   // Boas-vindas e início
   await p.goto(BASE);

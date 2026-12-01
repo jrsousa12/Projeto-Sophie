@@ -6,10 +6,10 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
 const MOLDES = {
-  'juntar.js.molde': 'js/content/__ID__.js',
-  'licoes.js.molde': 'js/content/__ID__/licoes.js',
-  'exercicios-base.js.molde': 'js/content/__ID__/exercicios-base.js',
-  'exercicios-dificil.js.molde': 'js/content/__ID__/exercicios-dificil.js',
+  'juntar.js.molde': 'app-conta-comigo/js/content/__ID__.js',
+  'licoes.js.molde': 'app-conta-comigo/js/content/__ID__/licoes.js',
+  'exercicios-base.js.molde': 'app-conta-comigo/js/content/__ID__/exercicios-base.js',
+  'exercicios-dificil.js.molde': 'app-conta-comigo/js/content/__ID__/exercicios-dificil.js',
   'teste.js.molde': 'tests/__ID__.test.js',
 };
 
@@ -38,7 +38,7 @@ export function criarTrilha({ id, titulo, raiz, usados = [] }) {
   const mapa = JSON.parse(readFileSync(arqMapa, 'utf8'));
   const teste = `${id}.test.js`;
   if (!mapa.rapidos.includes(teste)) mapa.rapidos.splice(mapa.rapidos.indexOf('teoria.test.js') >>> 0, 0, teste);
-  mapa.mapa = { [`js/content/${id}`]: [teste, 'teoria.test.js', 'ferramentas.test.js'], ...mapa.mapa };
+  mapa.mapa = { [`app-conta-comigo/js/content/${id}`]: [teste, 'teoria.test.js', 'ferramentas.test.js'], ...mapa.mapa };
   writeFileSync(arqMapa, JSON.stringify(mapa, null, 2) + '\n');
   return { criados: alvos.map(([, a]) => a), prefixo: troca.__P__, ficha: existsSync(join(raiz, `ferramentas/fichas/${id}.json`)) };
 }
@@ -46,17 +46,17 @@ export function criarTrilha({ id, titulo, raiz, usados = [] }) {
 async function main() {
   const [id, titulo] = process.argv.slice(2);
   const raiz = new URL('..', import.meta.url).pathname;
-  const { SKILLS } = await import('../js/content/index.js');
+  const { SKILLS } = await import('../app-conta-comigo/js/content/index.js');
   const usados = [...new Set(Object.keys(SKILLS).map((s) => s.split('-')[0]))];
   try {
     const r = criarTrilha({ id, titulo, raiz, usados });
     console.log(`Trilha "${titulo}" criada (habilidades com prefixo "${r.prefixo}-"):`);
     r.criados.forEach((a) => console.log('  + ' + a));
     console.log('  + entrada em tests/mapa.json');
-    console.log('\nFalta (à mão, ver js/content/CLAUDE.md, "Trilha nova"):');
+    console.log('\nFalta (à mão, ver app-conta-comigo/js/content/CLAUDE.md, "Trilha nova"):');
     console.log('  1. Trocar os exemplos [MODELO] pelas lições e questões reais (e as conferências do teste).');
-    console.log(`  2. Ativar em js/content/index.js (import, licoes, sessao, geradores, niveis, SKILLS).`);
-    console.log('  3. Medalhas em js/store.js.');
+    console.log(`  2. Ativar em app-conta-comigo/js/content/index.js (import, licoes, sessao, geradores, niveis, SKILLS).`);
+    console.log('  3. Medalhas em app-conta-comigo/js/store.js.');
     console.log(r.ficha ? `  4. Ficha ferramentas/fichas/${id}.json já existe: revisar com o dono.` : `  4. Criar a ficha ferramentas/fichas/${id}.json (6 a 10 ideias erradas).`);
     console.log('  5. npm run preparar');
   } catch (e) {

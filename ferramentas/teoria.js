@@ -4,8 +4,8 @@
 // Usa as fichas de ferramentas/fichas/<trilha>.json. Só avisa; nunca altera questões.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { conferir, checarFicha, TIPOS } from './teoria/regras.js';
-import { TRILHAS } from '../js/content/index.js';
-import { plain } from '../js/util.js';
+import { TRILHAS } from '../app-conta-comigo/js/content/index.js';
+import { plain } from '../app-conta-comigo/js/util.js';
 
 const raiz = new URL('..', import.meta.url).pathname;
 const AMOSTRAS = 150; // questões sorteadas por gerador

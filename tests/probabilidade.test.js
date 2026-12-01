@@ -1,12 +1,12 @@
 // Trilha Probabilidade: formato, lições, sessões e conferência por força bruta (listando os resultados).
 import assert from 'node:assert/strict';
-import { GERADORES, LICOES, sessao } from '../js/content/probabilidade.js';
-import { getTrilha } from '../js/content/index.js';
-import { lerFracao } from '../js/fracao.js';
+import { GERADORES, LICOES, sessao } from '../app-conta-comigo/js/content/probabilidade.js';
+import { getTrilha } from '../app-conta-comigo/js/content/index.js';
+import { lerFracao } from '../app-conta-comigo/js/fracao.js';
 import { verificaGeradores, verificaLicoes, verificaSessoes, grupos, plain, conferePorGerador } from './ajudantes/questoes.js';
-import { NOVAS_BASICO } from '../js/content/probabilidade/novas-basico.js';
-import { NOVAS_INTERMEDIARIO } from '../js/content/probabilidade/novas-intermediario.js';
-import { NOVAS_DIFICIL } from '../js/content/probabilidade/novas-dificil.js';
+import { NOVAS_BASICO } from '../app-conta-comigo/js/content/probabilidade/novas-basico.js';
+import { NOVAS_INTERMEDIARIO } from '../app-conta-comigo/js/content/probabilidade/novas-intermediario.js';
+import { NOVAS_DIFICIL } from '../app-conta-comigo/js/content/probabilidade/novas-dificil.js';
 import { contarVersoes, META } from '../ferramentas/variedade.js';
 
 const total = verificaGeradores(GERADORES);
