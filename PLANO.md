@@ -7,6 +7,5 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 - Falta só o dono testar o Modo Chefão no celular da aluna.
 
 ## 💡 Ideias para depois
-- Jogo da Memória também com pares de combinações, por exemplo C(6,2) ↔ 15.
 - Professor criar listas de exercícios específicas ou definir a próxima meta da aluna.
 - Sincronização em tempo real do painel, o que exigiria um backend.

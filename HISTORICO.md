@@ -44,6 +44,10 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - Histórico das tentativas na tela do Chefão e no painel do professor (data, nota por trilha, tempo).
 - Testes: `tests/chefao.test.js` e `tests/chefao-navegador.test.cjs`.
 
+### ✅ Jogo da Memória com combinações
+- O jogo virou **Jogo da Memória**, com 3 modos: Fatorial, Combinações (pares como C(6, 2) ↔ 15) e Misturado (3 + 3). O modo escolhido fica guardado; o recorde é um só.
+- Pares de combinações em `js/content/combinacoes/jogos.js` e sorteio dos modos em `js/games/memoria-pares.js`, conferidos por contagem de subconjuntos em `tests/combinacoes.test.js`.
+
 ### ✅ Projeto (ferramentas e processo)
 - Protocolo-token: arquivos pequenos, testes guardados e seletivos (`tests/mapa.json`), barra de contexto, trava dos gerados.
 - Motores: teoria, lista offline, catálogo, ícones, molde de trilha nova, comando único `npm run preparar`.

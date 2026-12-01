@@ -13,7 +13,7 @@ export function telaJogos() {
       </a>
       <a class="card jogo" href="#/jogo/memoria">
         <span class="game-icon sm">🧠</span>
-        <div><b>Memória do Fatorial</b><span class="muted">Junte cada expressão ao seu valor.</span><span class="small">Recorde: ${g.memoria.best != null ? g.memoria.best + ' jogadas' : '—'}</span></div>
+        <div><b>Jogo da Memória</b><span class="muted">Junte cada expressão ao seu valor: fatorial, combinações ou misturado.</span><span class="small">Recorde: ${g.memoria.best != null ? g.memoria.best + ' jogadas' : '—'}</span></div>
       </a>
       <a class="card jogo" href="#/jogo/ordem">
         <span class="game-icon sm">🔀</span>

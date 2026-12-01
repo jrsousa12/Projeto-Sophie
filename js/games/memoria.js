@@ -1,5 +1,5 @@
-// Jogo: Memória do Fatorial — encontre os pares expressão ↔ valor.
-import { memoriaPares } from '../content/fatorial.js';
+// Jogo da Memória — encontre os pares expressão ↔ valor (fatorial, combinações ou misturado).
+import { paresDoModo, MODOS_MEMORIA } from './memoria-pares.js';
 import { shuffle, fmt } from '../util.js';
 
 export function jogoMemoria(ctx) {
@@ -7,7 +7,8 @@ export function jogoMemoria(ctx) {
   const S = St.S;
 
   function jogar() {
-    const pares = memoriaPares(6);
+    const modo = MODOS_MEMORIA[S.games.memoria.modo] ? S.games.memoria.modo : 'fatorial';
+    const pares = paresDoModo(modo);
     const cartas = shuffle(
       pares.flatMap((p, i) => [
         { par: i, html: p.expr, tipo: 'expr' },
@@ -18,12 +19,23 @@ export function jogoMemoria(ctx) {
     const inicio = Date.now();
 
     app.innerHTML = `
-      <header class="topbar"><a href="#/jogos" class="voltar" aria-label="Voltar">←</a><h1>Memória do Fatorial</h1></header>
+      <header class="topbar"><a href="#/jogos" class="voltar" aria-label="Voltar">←</a><h1>Jogo da Memória</h1></header>
+      <div class="modos" role="group" aria-label="Modo do jogo">
+        ${Object.entries(MODOS_MEMORIA).map(([id, nome]) => `<button class="btn${id === modo ? ' primary' : ''}" data-modo="${id}" aria-pressed="${id === modo}">${nome}</button>`).join('')}
+      </div>
       <p class="muted center">Junte cada expressão com o seu valor. Jogadas: <b id="jog">0</b> · Recorde: ${S.games.memoria.best ?? '—'}</p>
       <div class="memoria">
         ${cartas.map((c, i) => `<button class="carta" data-i="${i}" aria-label="Carta"><span class="frente ${c.tipo}">${c.html}</span><span class="verso">?</span></button>`).join('')}
       </div>`;
 
+    app.querySelectorAll('[data-modo]').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (b.dataset.modo === modo) return;
+        S.games.memoria.modo = b.dataset.modo;
+        St.save();
+        jogar();
+      })
+    );
     const $jog = app.querySelector('#jog');
     app.querySelectorAll('.carta').forEach((el) =>
       el.addEventListener('click', () => {

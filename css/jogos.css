@@ -92,3 +92,5 @@
 .sim-val { white-space: nowrap; }
 .sim-hist { width: 100%; border-collapse: collapse; font-size: 15px; }
 .sim-hist th, .sim-hist td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.modos { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 4px 0 8px; }
+.modos .btn { padding: 6px 12px; font-size: 14px; }

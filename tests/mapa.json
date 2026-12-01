@@ -193,6 +193,11 @@
     ],
     "css/chefao.css": [
       "chefao-navegador.test.cjs"
+    ],
+    "js/games/memoria": [
+      "combinacoes.test.js",
+      "fatorial.test.js",
+      "navegador.test.cjs"
     ]
   }
 }

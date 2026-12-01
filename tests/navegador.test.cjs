@@ -60,8 +60,11 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.click('.keypad [data-k="1"]');
   await foto(p, '04-relampago');
 
-  // Jogo: Memória (abre todos os pares por tentativa)
+  // Jogo: Memória no modo Combinações (abre todos os pares por tentativa)
   await p.goto(BASE + '#/jogo/memoria');
+  await p.click('[data-modo="comb"]');
+  await p.waitForSelector('[data-modo="comb"][aria-pressed="true"]');
+  await foto(p, '04b-memoria-comb');
   const cartas = () => p.locator('.carta');
   const n = await cartas().count();
   fora: for (let i = 0; i < n; i++) {
