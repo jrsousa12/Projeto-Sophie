@@ -73,7 +73,7 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Volta**: o relatório leva a situação das 10 últimas tarefas; o professor vê ✅ feita (com acertos), ⏳ pendente, ⚠️ prazo passou ou 📨 enviada.
 - Testes: `tests/tarefas.test.js` e `tests/professor-navegador.test.cjs`.
 
-### ✅ Apps separados, como no projeto do 9º ano (01/12/2026, ramo `apps-separados`)
+### ✅ Apps separados, como no projeto do 9º ano (01/12/2026, ramo `apps-separados`; publicado e testado pelo dono)
 - **`app-conta-comigo/`** (aluna) e **`painel-professor/`** (professor), cada um com página, manifesto, ícone, modo offline (`sw.js`) e CSS próprios. O professor lê as trilhas da pasta da aluna (uma cópia só do conteúdo).
 - **Página de entrada** na raiz com os dois cartões. Endereços antigos continuam valendo: `painel.html`, `professor/` e `imprimir.html` levam ao professor; links de tarefa e o app da aluna já instalado abrem direto o app dela; o `sw.js` da raiz só apaga o cache antigo.
 - Motores e testes ajustados às duas pastas (lista offline por app, ícones por app, montagem do site). O `tests/professor-navegador.test.cjs` confere também os endereços antigos, a página de entrada e os 2 apps abrindo sem internet.
