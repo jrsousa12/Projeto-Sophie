@@ -72,29 +72,59 @@
 /* erros */
 .erro-q { margin-bottom: 6px; line-height: 1.8; }
 
-/* perfil */
-.perfil { display: flex; gap: 14px; align-items: center; }
-.avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--pri); color: var(--pri-ink); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+/* perfil: cabeçalho em lousa, números com ícone e medalhas que brilham */
+.perfil {
+  position: relative; overflow: hidden; color: #fff; border: 0; display: flex; gap: 14px; align-items: center;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(110, 80, 255, .55), transparent 55%), linear-gradient(160deg, var(--lousa2), var(--lousa1));
+  box-shadow: var(--shadow-forte);
+}
+.perfil h2 { font-size: 22px; }
+.perfil-sub { font-size: 13.5px; opacity: .8; }
+.avatar {
+  width: 62px; height: 62px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  font: 800 28px var(--display); color: #7a4a00; background: linear-gradient(145deg, #fff4d6, var(--ouro-2));
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .22), 0 0 0 6px rgba(246, 185, 59, .35);
+}
 .kpi { text-align: center; padding: 12px 6px; }
-.kpi b { display: block; font-size: 22px; }
-.kpi span { font-size: 13px; color: var(--muted); }
-.relatorio-cta { display: flex !important; gap: 12px; align-items: center; margin-top: 12px; border: 2px solid var(--pri); }
+.kpi i { display: block; font-style: normal; font-size: 20px; }
+.kpi b { display: block; font: 800 22px var(--display); }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.relatorio-cta { display: flex !important; gap: 12px; align-items: center; margin-top: 12px; border: 2px solid var(--pri); background: linear-gradient(90deg, var(--pri-soft), var(--card)); }
 .relatorio-cta > span { font-size: 30px; }
 .relatorio-cta b, .relatorio-cta .muted { display: block; }
+.relatorio-cta b { font-family: var(--display); }
 .medalhas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.medalha { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; filter: grayscale(1); opacity: .45; }
-.medalha.tem { filter: none; opacity: 1; border-color: var(--pri); }
-.medalha span { font-size: 30px; display: block; }
-.medalha b { display: block; font-size: 14px; }
+.medalha {
+  background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 14px 10px; text-align: center;
+}
+.medalha span { font-size: 30px; display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 50%; background: var(--pri-soft); filter: grayscale(1); opacity: .5; }
+.medalha b { display: block; font: 700 14px var(--display); color: var(--muted); }
 .medalha small { color: var(--muted); font-size: 12px; }
+.medalha.tem { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.medalha.tem span {
+  filter: none; opacity: 1; background: radial-gradient(circle at 35% 30%, #fff6d6, var(--ouro-2) 60%, var(--ouro));
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ouro), 0 8px 18px -6px rgba(246, 185, 59, .7);
+}
+.medalha.tem b { color: var(--ink); }
 
 /* boas-vindas */
-.welcome { text-align: center; padding-top: 40px; }
-.welcome .logo { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 24px; background: var(--pri); color: var(--pri-ink); display: grid; place-items: center; font-size: 36px; font-weight: 900; }
-.welcome h1 { font-size: 30px; }
-.welcome .mascote { text-align: left; margin-top: 24px; }
-
-
+.welcome { text-align: center; padding-top: 18px; }
+.welcome-lousa {
+  position: relative; overflow: hidden; color: #fff; padding: 30px 18px 22px; border-radius: 28px;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(110, 80, 255, .55), transparent 55%), linear-gradient(160deg, var(--lousa2), var(--lousa1));
+  box-shadow: var(--shadow-forte);
+}
+.welcome-lousa p { margin: 6px 0 14px; opacity: .85; }
+.welcome .logo {
+  position: relative; width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 26px; display: grid; place-items: center;
+  font: italic 800 38px var(--mat); color: var(--ouro-ink);
+  background: linear-gradient(145deg, #fff4d6, var(--ouro-2) 55%, var(--ouro));
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .15), 0 14px 30px -10px rgba(246, 185, 59, .8), inset 0 -4px 0 rgba(0, 0, 0, .12);
+}
+.welcome h1 { position: relative; font-size: 32px; }
+.welcome-chips { position: relative; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.welcome-chips span { padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .12); font: 700 13px var(--display); }
+.welcome .mascote { text-align: left; margin-top: 22px; }
 
 @media (max-width: 360px) {
   .q-prompt { font-size: 17px; }

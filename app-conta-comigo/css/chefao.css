@@ -6,13 +6,29 @@
 
 .chefao-mapa { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 12px; }
 .chefao-mapa button {
-  min-height: 36px; border-radius: 10px; border: 2px solid var(--line);
-  background: var(--card); color: var(--muted); font-weight: 700; cursor: pointer;
+  min-height: 38px; border-radius: 12px; border: 2px solid var(--line);
+  background: var(--card); color: var(--muted); font: 700 14px var(--display); cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
 }
 .chefao-mapa button.feita { background: var(--pri-soft); color: var(--pri); border-color: var(--pri-soft); }
-.chefao-mapa button.atual { border-color: var(--pri); color: var(--ink); }
+.chefao-mapa button.atual { border-color: var(--pri); color: var(--ink); box-shadow: 0 0 0 3px var(--pri-soft); }
+.relogio { padding: 3px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-family: var(--display); }
 
-.chefao-atalho { border: 2px solid var(--pri-soft); }
+/* abertura: arena do Chefão */
+.arena {
+  position: relative; overflow: hidden; color: #fff; padding: 22px 18px 18px; border-radius: 26px; text-align: center;
+  background: radial-gradient(90% 120% at 50% 110%, rgba(255, 110, 60, .55), transparent 60%), linear-gradient(160deg, #3a1d4f, #160d26);
+  box-shadow: 0 18px 36px -18px #3a1d4f;
+}
+.arena-dragao { display: block; font-size: 76px; line-height: 1; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)); animation: respira 2.4s ease-in-out infinite; }
+.arena b { display: block; font: 800 21px var(--display); margin: 8px 0 12px; }
+.arena-chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.arena-chips span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); font: 700 12.5px var(--display); }
+@keyframes respira { 50% { transform: scale(1.06) rotate(-3deg); } }
+
+/* resultado */
+.chefao-res-ic { position: relative; font-size: 64px; line-height: 1; }
+.chefao-res.venceu .chefao-res-ic { animation: estrela .6s cubic-bezier(.2, 1.6, .4, 1) both; filter: drop-shadow(0 8px 16px rgba(246, 185, 59, .6)); }
 .chefao-hist { padding: 12px 14px; }
 .aviso-chefao { background: var(--warn-soft); color: var(--ink); }
 

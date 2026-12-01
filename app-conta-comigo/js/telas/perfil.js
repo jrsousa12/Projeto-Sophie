@@ -3,6 +3,7 @@ import { esc, fmt, pct, toB64Url } from '../util.js';
 import { St, S, app, toast, pipoca, topbar } from './comum.js';
 import { perguntar } from './janela.js';
 import { podeInstalar, instalar } from '../instalar.js';
+import { tituloNivel } from './lousa.js';
 
 
 export function telaPerfil() {
@@ -12,17 +13,17 @@ export function telaPerfil() {
     ${topbar('Perfil')}
     <section class="card perfil">
       <div class="avatar">${esc(S.name.slice(0, 1).toUpperCase())}</div>
-      <div><h2>${esc(S.name)}</h2><span class="muted">Nível ${St.nivelJogador()} · ${fmt(S.xp)} XP</span></div>
+      <div><h2>${esc(S.name)}</h2><span class="perfil-sub">Nível ${St.nivelJogador()} · ${tituloNivel(St.nivelJogador())} · ${fmt(S.xp)} XP</span></div>
     </section>
     <div class="grid3">
-      <div class="card kpi"><b>${tot[1]}</b><span>questões</span></div>
-      <div class="card kpi"><b>${pct(tot[0], tot[1])}%</b><span>de acerto</span></div>
-      <div class="card kpi"><b>${minutos}</b><span>minutos</span></div>
+      <div class="card kpi"><i aria-hidden="true">✏️</i><b>${tot[1]}</b><span>questões</span></div>
+      <div class="card kpi"><i aria-hidden="true">🎯</i><b>${pct(tot[0], tot[1])}%</b><span>de acerto</span></div>
+      <div class="card kpi"><i aria-hidden="true">⏱️</i><b>${minutos}</b><span>minutos</span></div>
     </div>
     <a class="card relatorio-cta" href="#/relatorio">
       <span>📤</span><div><b>Enviar progresso ao professor</b><span class="muted">Gera um link para mandar pelo WhatsApp.</span></div>
     </a>
-    <h2 class="sec">Medalhas</h2>
+    <div class="sec-linha"><h2 class="sec">Medalhas</h2><span>${St.MEDALHAS.filter((m) => S.medals[m.id]).length} de ${St.MEDALHAS.length}</span></div>
     <div class="medalhas">
       ${St.MEDALHAS.map((m) => `
         <div class="medalha ${S.medals[m.id] ? 'tem' : ''}">

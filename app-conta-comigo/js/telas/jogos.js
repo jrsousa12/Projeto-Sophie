@@ -1,31 +1,29 @@
-// Lista de jogos.
+// Fliperama: lista de jogos em cartões coloridos, cada um com seu recorde.
 import { S, app, topbar } from './comum.js';
 
+// [rota, ícone, título, descrição, recorde, cores, largura (1 = meia, 2 = inteira)]
+function jogos() {
+  const g = S.games;
+  return [
+    ['relampago', '⚡', 'Fatorial Relâmpago', '60 segundos de contas rápidas.', `🏆 Recorde: ${g.relampago.best} pontos`, '#6c4cf1, #b06bff', 2],
+    ['memoria', '🧠', 'Jogo da Memória', 'Junte cada expressão ao seu valor.', `🏆 ${g.memoria.best != null ? `${g.memoria.best} jogadas` : 'Sem recorde'}`, '#0e9fb5, #44d3c3', 2],
+    ['ordem', '🔀', 'Importa a ordem?', 'Arranjo ou combinação?', `🏆 ${g.ordem.best}/15`, '#e5533d, #ff9a5a', 1],
+    ['espaco', '🧺', 'Espaço Amostral', 'Ache todos os resultados.', `🏆 ${g.espaco.best}/5`, '#d1497e, #ff86b0', 1],
+    ['sorte', '🎲', 'Simulador de Sorte', 'Jogue dados mil vezes e veja a probabilidade aparecer.', `🎲 ${g.sorte.lanc.toLocaleString('pt-BR')} lançamentos`, '#2f63e0, #5aa8ff', 2],
+  ];
+}
 
 export function telaJogos() {
-  const g = S.games;
   app.innerHTML = `
     ${topbar('Fliperama 🕹️')}
-    <div class="lista">
-      <a class="card jogo" href="#/jogo/relampago">
-        <span class="game-icon sm">⚡</span>
-        <div><b>Fatorial Relâmpago</b><span class="muted">60 segundos de contas rápidas.</span><span class="small">Recorde: ${g.relampago.best} pontos</span></div>
-      </a>
-      <a class="card jogo" href="#/jogo/memoria">
-        <span class="game-icon sm">🧠</span>
-        <div><b>Jogo da Memória</b><span class="muted">Junte cada expressão ao seu valor: fatorial, combinações ou misturado.</span><span class="small">Recorde: ${g.memoria.best != null ? g.memoria.best + ' jogadas' : '—'}</span></div>
-      </a>
-      <a class="card jogo" href="#/jogo/ordem">
-        <span class="game-icon sm">🔀</span>
-        <div><b>Importa a ordem?</b><span class="muted">Arranjo ou combinação? Decida em cada situação.</span><span class="small">Recorde: ${g.ordem.best}/15</span></div>
-      </a>
-      <a class="card jogo" href="#/jogo/espaco">
-        <span class="game-icon sm">🧺</span>
-        <div><b>Monte o Espaço Amostral</b><span class="muted">Encontre todos os resultados possíveis.</span><span class="small">Recorde: ${g.espaco.best}/5 rodadas sem erro</span></div>
-      </a>
-      <a class="card jogo" href="#/jogo/sorte">
-        <span class="game-icon sm">🎲</span>
-        <div><b>Simulador de Sorte</b><span class="muted">Jogue dados mil vezes e veja a probabilidade aparecer.</span><span class="small">${g.sorte.lanc.toLocaleString('pt-BR')} lançamentos até agora</span></div>
-      </a>
+    <p class="muted fliperama-sub">Treine a memória jogando. Bata seus recordes!</p>
+    <div class="fliperama">
+      ${jogos().map(([id, ic, tit, desc, rec, cores, larg]) => `
+        <a class="jogo ${larg === 2 ? 'largo' : ''}" href="#/jogo/${id}" style="--j:${cores}">
+          <b>${tit}</b>
+          <span class="jogo-desc">${desc}</span>
+          <span class="jogo-rec">${rec}</span>
+          <span class="jogo-ic" aria-hidden="true">${ic}</span>
+        </a>`).join('')}
     </div>`;
 }
