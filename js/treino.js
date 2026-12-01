@@ -1,10 +1,11 @@
-// Treino inteligente: escolhe 10 questões para a aluna.
+// Treino inteligente: escolhe TAMANHO (15) questões para a aluna.
 // Prioridade: caderno de erros (até 4), habilidades com mais erros,
 // habilidades nunca vistas e as que ela não vê há mais tempo.
 // Função pura (recebe o estado), para poder ser testada fora do navegador.
 import { shuffle } from './util.js';
 
 const DIA = 864e5;
+export const TAMANHO = 15;
 
 // Níveis liberados numa trilha: o próximo abre com 5+ acertos no anterior
 // ou quando ela já treinou nele.
@@ -33,7 +34,7 @@ export function prioridade(S, skill, agora = Date.now(), sorte = Math.random()) 
   return 0.8 * erro + 0.4 * (dias / 14) + 0.3 * sorte;
 }
 
-export function escolherTreino(S, trilhas, niveis, n = 10, sorte = Math.random) {
+export function escolherTreino(S, trilhas, niveis, n = TAMANHO, sorte = Math.random) {
   const doCaderno = [...S.errors]
     .sort((a, b) => a.hits - b.hits || a.at - b.at)
     .slice(0, Math.min(4, Math.floor(n / 2)))

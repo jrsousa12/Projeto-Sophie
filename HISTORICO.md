@@ -36,17 +36,23 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - Medalhas "Nada escapa" e "Grandes números"; recordes no relatório e no painel; teste `tests/jogos-probabilidade.test.js` e navegador com os 5 jogos.
 
 ### ✅ Fase 3, Etapa C — Modo Chefão
-- **Simulado cronometrado** (`#/chefao`; `js/chefao.js` + `js/telas/chefao.js` e `chefao-resultado.js`): 12 questões, 4 de cada trilha (1 básica, 2 intermediárias e 1 difícil; sem passo a passo), em 20 minutos.
+- **Simulado cronometrado** (`#/chefao`; `js/chefao.js` + `js/telas/chefao.js` e `chefao-resultado.js`): 12 questões, 4 de cada trilha (1 básica, 2 intermediárias e 1 difícil; sem passo a passo), em 20 minutos (desde 01/12/2026: 15 questões, 5 por trilha com 1/2/2, em 25 minutos).
 - Correção **só no fim**, como prova: pode pular e voltar pelo mapa das questões; avisa das questões em branco ao entregar; o tempo esgotado entrega sozinho.
 - A prova continua depois de fechar o app (o relógio segue correndo); se o tempo acabou fora, corrige ao voltar.
 - Resultado por trilha, correção comentada de cada questão, sugestão da trilha a reforçar. As respostas contam no progresso e os erros vão para o caderno.
-- 75% (9 de 12) derrota o Chefão: +50 XP e medalha "Chefão derrotado" 🐉.
+- 75% (hoje 12 de 15) derrota o Chefão: +50 XP e medalha "Chefão derrotado" 🐉.
 - Histórico das tentativas na tela do Chefão e no painel do professor (data, nota por trilha, tempo).
 - Testes: `tests/chefao.test.js` e `tests/chefao-navegador.test.cjs`.
 
 ### ✅ Jogo da Memória com combinações
 - O jogo virou **Jogo da Memória**, com 3 modos: Fatorial, Combinações (pares como C(6, 2) ↔ 15) e Misturado (3 + 3). O modo escolhido fica guardado; o recorde é um só.
 - Pares de combinações em `js/content/combinacoes/jogos.js` e sorteio dos modos em `js/games/memoria-pares.js`, conferidos por contagem de subconjuntos em `tests/combinacoes.test.js`.
+
+### ✅ Mais variedade de questões (01/12/2026)
+- **45 tipos novos** (5 por nível em cada trilha), de 54 para 99. Ficam em `js/content/<trilha>/novas-basico.js`, `novas-intermediario.js` e `novas-dificil.js`.
+- Novidades: anagramas, contas e equações novas com fatorial; arranjos, Stifel, campeonatos, retas e triângulos, comissões com presidente ou restrições; eventos, união (A ou B), roleta, letras de palavras, moedas, “pelo menos um” em vários lançamentos e probabilidade em filas.
+- Cada tipo novo tem conferência independente da resposta (força bruta) nos testes de cada trilha.
+- **Treino inteligente com 15 questões** e **Modo Chefão com 15 questões (5 por trilha) em 25 minutos**.
 
 ### ✅ Projeto (ferramentas e processo)
 - Protocolo-token: arquivos pequenos, testes guardados e seletivos (`tests/mapa.json`), barra de contexto, trava dos gerados.

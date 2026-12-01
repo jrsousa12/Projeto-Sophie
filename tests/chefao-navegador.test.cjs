@@ -21,8 +21,8 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.waitForSelector('#comecar');
   await p.click('#comecar');
   await p.waitForSelector('.chefao-mapa');
-  confere((await p.locator('.chefao-mapa button').count()) === 12, 'prova sem 12 questões');
-  confere(/1[89]:[0-5]\d|20:00/.test(await p.locator('#relogio').innerText()), 'relógio não começou perto de 20:00');
+  confere((await p.locator('.chefao-mapa button').count()) === 15, 'prova sem 15 questões');
+  confere(/24:[0-5]\d|25:00/.test(await p.locator('#relogio').innerText()), 'relógio não começou perto de 25:00');
   confere(!(await p.locator('.feedback, .verificar').count()), 'prova mostrou correção ou botão Verificar');
 
   // Responde as 3 primeiras sem ver correção.
@@ -40,7 +40,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.reload();
   await p.waitForSelector('.chefao-mapa');
   confere((await p.locator('.chefao-mapa button.feita').count()) === 3, 'respostas perdidas ao recarregar');
-  confere(await p.locator('text=Questão 4 de 12').count(), 'não voltou para a questão em que parou');
+  confere(await p.locator('text=Questão 4 de 15').count(), 'não voltou para a questão em que parou');
 
   // 3) Sair pede confirmação; "Continuar aqui" mantém a prova.
   await p.click('.topbar .voltar');
@@ -52,12 +52,12 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   // 4) Entregar com questões em branco.
   await p.click('#entregar');
   await p.waitForSelector('.janela');
-  confere(/9 questões em branco/.test(await p.locator('.janela').innerText()), 'não avisou das 9 em branco');
+  confere(/12 questões em branco/.test(await p.locator('.janela').innerText()), 'não avisou das 12 em branco');
   await p.click('.janela [data-r="1"]');
   await p.waitForSelector('.placar');
-  confere((await p.locator('.chefao-corr').count()) === 12, 'correção sem as 12 questões');
+  confere((await p.locator('.chefao-corr').count()) === 15, 'correção sem as 15 questões');
   confere((await p.locator('.chefao-trilha').count()) === 3, 'resultado sem as 3 trilhas');
-  confere((await p.locator('.chefao-corr >> text=em branco').count()) >= 9, 'questões em branco não aparecem na correção');
+  confere((await p.locator('.chefao-corr >> text=em branco').count()) >= 12, 'questões em branco não aparecem na correção');
   await foto(p, '21-chefao-resultado');
 
   // 5) Tempo esgotado com o app fechado: corrige ao voltar.
@@ -70,7 +70,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.waitForSelector('.chefao-atalho');
   await p.evaluate(() => {
     const k = 'conta-comigo-chefao', pr = JSON.parse(localStorage.getItem(k));
-    pr.ini = Date.now() - 21 * 60 * 1000;
+    pr.ini = Date.now() - 26 * 60 * 1000;
     localStorage.setItem(k, JSON.stringify(pr));
   });
   await p.reload();

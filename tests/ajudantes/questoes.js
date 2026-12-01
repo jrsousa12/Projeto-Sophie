@@ -79,3 +79,36 @@ export function grupos(n, p) {
 }
 
 export { plain };
+
+// Chama cada gerador da lista várias vezes e aplica a conferência do mesmo nome:
+// confs[nome](q, texto) deve devolver true. Falha se algum gerador ficar sem conferência.
+export function conferePorGerador(lista, confs, vezes = 200) {
+  let n = 0;
+  for (const g of lista) {
+    const c = confs[g.name];
+    assert.ok(c, `gerador ${g.name} sem conferência independente`);
+    for (let i = 0; i < vezes; i++) {
+      const q = g();
+      assert.ok(c(q, plain(q.prompt)), `${g.name}: resposta errada em "${plain(q.prompt)}" (${q.answer})`);
+      n++;
+    }
+  }
+  return n;
+}
+
+// Avalia expressões como "7 · 6!", "(n + 1) · n!", "(n + 2)(n + 1)" ou "n² − n" para um valor de n.
+export function avaliar(expr, n) {
+  let e = expr.replace(/·/g, '*').replace(/−/g, '-').replace(/²/g, '**2').replace(/\s+/g, '');
+  e = e.replace(/\)\(/g, ')*(').replace(/(\d|n)\(/g, '$1*(').replace(/\)n/g, ')*n');
+  while (e.includes('!')) e = e.replace(/(\d+|n|\([^()]*\))!/, 'f($1)');
+  const f = (k) => (k <= 1 ? 1 : k * f(k - 1));
+  return new Function('n', 'f', `return ${e};`)(n, f);
+}
+
+// Todos os anagramas (sem repetição) de uma palavra, por força bruta.
+export function anagramas(w) {
+  if (w.length <= 1) return [w];
+  const out = new Set();
+  for (let i = 0; i < w.length; i++) for (const r of anagramas(w.slice(0, i) + w.slice(i + 1))) out.add(w[i] + r);
+  return [...out];
+}

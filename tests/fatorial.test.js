@@ -1,8 +1,11 @@
 // Trilha Fatorial: formato das questões, lições, sessões, jogos e conferência das respostas.
 import assert from 'node:assert/strict';
 import { GERADORES, LICOES, sessao, relampagoQ, memoriaPares } from '../js/content/fatorial.js';
-import { fact } from '../js/util.js';
-import { verificaGeradores, verificaLicoes, verificaSessoes, plain } from './ajudantes/questoes.js';
+import { fact, fmt } from '../js/util.js';
+import { verificaGeradores, verificaLicoes, verificaSessoes, plain, conferePorGerador, avaliar, anagramas } from './ajudantes/questoes.js';
+import { NOVAS_BASICO } from '../js/content/fatorial/novas-basico.js';
+import { NOVAS_INTERMEDIARIO } from '../js/content/fatorial/novas-intermediario.js';
+import { NOVAS_DIFICIL } from '../js/content/fatorial/novas-dificil.js';
 
 const total = verificaGeradores(GERADORES);
 verificaLicoes(LICOES);
@@ -12,7 +15,7 @@ verificaSessoes(sessao);
 let conferidas = 0;
 const confere = (a, b, t) => { assert.equal(a, b, t); conferidas++; };
 for (let i = 0; i < 200; i++) {
-  for (const q of sessao('dificil', 7)) {
+  for (const q of sessao('dificil', 12)) {
     const t = plain(q.prompt);
     let m;
     if ((m = t.match(/n!\/\(\(n − 2\)!\) = (\d+)/))) confere(q.answer * (q.answer - 1), +m[1], t);
@@ -22,6 +25,51 @@ for (let i = 0; i < 200; i++) {
   }
 }
 assert.ok(conferidas > 400, `poucas conferências independentes (${conferidas}): algum enunciado mudou?`);
+
+// Conferência independente dos geradores novos (força bruta ou outra conta)
+const nums = (t) => (t.match(/\d+/g) || []).map(Number);
+const palavra = (t) => t.match(/palavra ([A-Z]+)/)[1];
+const blocoMemo = new Map();
+function blocosBruto(a, b) { // permutações de a livros M e b livros H com cada matéria junta
+  const k = a + ',' + b;
+  if (!blocoMemo.has(k)) {
+    const itens = [...Array(a)].map((_, i) => 'M' + i).concat([...Array(b)].map((_, i) => 'H' + i));
+    let c = 0;
+    const perm = (resto, seq) => {
+      if (!resto.length) { const s = seq.map((x) => x[0]).join(''); if (/^(M+H+|H+M+)$/.test(s)) c++; return; }
+      resto.forEach((x, i) => perm(resto.filter((_, j) => j !== i), [...seq, x]));
+    };
+    perm(itens, []);
+    blocoMemo.set(k, c);
+  }
+  return blocoMemo.get(k);
+}
+const soUmaCerta = (q, valor, n) => q.options.filter((o) => avaliar(o, n) === valor).join() === q.answer;
+const confs = {
+  fatMC: (q, t) => q.answer === fmt(fact(nums(t)[0])),
+  produtoFat: (q, t) => q.answer === fact(nums(t)[0]) * fact(nums(t)[1]),
+  igualA: (q, t) => soUmaCerta(q, fact(nums(t)[0]), 0),
+  proximo: (q, t) => q.answer === fact(nums(t).at(-1)),
+  anagrama: (q, t) => q.answer === anagramas(palavra(t)).length,
+  anagramaFixo: (q, t) => {
+    const w = palavra(t), [, ini, fim] = t.match(/começam com (?:a letra )?([A-Z])(?: e terminam com ([A-Z]))?/);
+    return q.answer === anagramas(w).filter((x) => x[0] === ini && (!fim || x.at(-1) === fim)).length;
+  },
+  letrasMC2: (q, t) => [5, 6, 7].every((n) => soUmaCerta(q, avaliar(t.replace('Simplifique: ', ''), n), n)),
+  inversoMenos: (q, t) => fact(q.answer - 1) === +t.match(/= ([\d.]+)/)[1].replace(/\./g, ''),
+  ordensMC: (q, t) => q.answer === fmt(fact(nums(t)[0])),
+  diferenca2: (q, t) => q.answer === fact(nums(t)[0]) - fact(nums(t)[1]),
+  razao: (q, t) => { const [a, b, c] = nums(t); return q.answer === fact(a) / (fact(b) + fact(c)); },
+  eqN3: (q, t) => (q.answer - 1) * (q.answer - 2) === nums(t).at(-1),
+  eqSoma: (q, t) => { const n = q.answer, K = +t.match(/= (\d+) · n!/)[1]; return fact(n + 1) + fact(n) === K * fact(n); },
+  anagramaJuntas: (q, t) => {
+    const [, x, y] = t.match(/letras ([A-Z]) e ([A-Z])/), ordem = t.includes('nessa ordem');
+    return q.answer === anagramas(palavra(t)).filter((w) => w.includes(x + y) || (!ordem && w.includes(y + x))).length;
+  },
+  blocos: (q, t) => q.answer === blocosBruto(nums(t)[0], nums(t)[1]),
+};
+const novas = conferePorGerador([...NOVAS_BASICO, ...NOVAS_INTERMEDIARIO, ...NOVAS_DIFICIL], confs);
+conferidas += novas;
 
 // Jogos
 for (let i = 0; i < 500; i++) {

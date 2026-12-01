@@ -11,6 +11,10 @@ Regras do domínio de conteúdo, trazidas do `CLAUDE.md` da raiz (protocolo-toke
 - **Múltipla escolha:** 4 alternativas distintas, que precisam incluir a resposta. A única exceção é "a ordem importa?", com 2. O app **embaralha** as alternativas. As erradas devem ser **erros típicos** do caso (não sorteadas de uma lista genérica); o motor de teoria sugere os que faltam.
 - Toda questão tem **resolução comentada** em `solution`.
 
+## Tipos extras de uma trilha
+- Além de `exercicios-base.js` e `exercicios-dificil.js`, cada trilha tem `novas-basico.js`, `novas-intermediario.js` e `novas-dificil.js` (5 tipos cada). O `js/content/<trilha>.js` junta tudo em `GERADORES`.
+- Tipo novo: conferência independente em `tests/<trilha>.test.js` via `conferePorGerador()` (o teste falha se um gerador ficar sem conferência).
+
 ## Lição
 ```js
 { id, titulo, resumo, html, check }

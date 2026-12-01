@@ -1,4 +1,4 @@
-// Tela do treino inteligente: 10 questões escolhidas pelo histórico da aluna.
+// Tela do treino inteligente: 15 questões escolhidas pelo histórico da aluna.
 import { TRILHAS, NIVEIS } from '../content/index.js';
 import { escolherTreino } from '../treino.js';
 import { S } from './comum.js';

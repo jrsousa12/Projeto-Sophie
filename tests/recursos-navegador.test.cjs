@@ -58,8 +58,8 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
 
   // 3) Treino inteligente
   await p.goto(BASE + '#/treino');
-  await nav.responderSessao(p, '10');
-  confere((await p.locator('.placar').innerText()).includes('/10'), 'treino sem 10 questões');
+  await nav.responderSessao(p, '10', null, 15);
+  confere((await p.locator('.placar').innerText()).includes('/15'), 'treino sem 15 questões');
 
   // 4) Ajustes: tema escuro, letra maior e sons
   await p.goto(BASE + '#/ajustes');

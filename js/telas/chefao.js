@@ -3,7 +3,7 @@ import { esc } from '../util.js';
 import { TRILHAS, NIVEIS, getTrilha } from '../content/index.js';
 import { St, S, app, checar, pipoca, topbar, definirGuarda } from './comum.js';
 import { perguntar } from './janela.js';
-import { TEMPO, XP_BONUS, montarProva, corrigirProva, restante, relogio, vazia, guardarProva, lerProva, limparProva } from '../chefao.js';
+import { TEMPO, POR_TRILHA, XP_BONUS, montarProva, corrigirProva, restante, relogio, vazia, guardarProva, lerProva, limparProva } from '../chefao.js';
 import { telaResultadoChefao } from './chefao-resultado.js';
 
 const MSG_SAIR = 'Sair do Modo Chefão? O relógio <b>continua correndo</b>. Para voltar, toque no atalho do Chefão na tela inicial.';
@@ -27,7 +27,7 @@ function telaEntrada(ctx) {
   const n = TRILHAS.filter((t) => t.ativa).length;
   app.innerHTML = `
     ${topbar('Modo Chefão 🐉', '#/')}
-    ${pipoca(`Um simulado de verdade! São <b>${4 * n} questões</b> (4 de cada trilha, dos 3 níveis) em <b>${TEMPO / 60} minutos</b>.
+    ${pipoca(`Um simulado de verdade! São <b>${POR_TRILHA * n} questões</b> (${POR_TRILHA} de cada trilha, dos 3 níveis) em <b>${TEMPO / 60} minutos</b>.
       Você só vê a correção <b>no fim</b>, como numa prova. Dá para pular e voltar.
       Acertou <b>75% ou mais</b>? Derrotou o Chefão e ganha <b>+${XP_BONUS} XP</b> de bônus!`)}
     <button class="btn primary big" id="comecar">⚔️ Enfrentar o Chefão</button>
