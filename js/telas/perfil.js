@@ -54,7 +54,7 @@ export function telaPerfil() {
 
 export function telaRelatorio() {
   const r = St.montarRelatorio();
-  const base = new URL('painel.html', location.href.split('#')[0]).href;
+  const base = new URL('professor/index.html', location.href.split('#')[0]).href;
   const link = `${base}#r=${toB64Url(r)}`;
   const texto = `Oi, professor! Segue meu progresso no Conta Comigo 📊\n${link}`;
   app.innerHTML = `

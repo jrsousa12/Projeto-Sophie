@@ -6,7 +6,7 @@
 set -euo pipefail
 destino="${1:-_site}"
 rm -rf "$destino" && mkdir -p "$destino"
-cp -r index.html painel.html imprimir.html manifest.json sw.js css js icons "$destino/"
+cp -r index.html painel.html imprimir.html manifest.json sw.js css js icons professor "$destino/"
 find "$destino" -name '*.md' -delete
 digital=$(cd "$destino" && find . -type f ! -name sw.js -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-8)
 sed -i "s/const CACHE = '\(conta-comigo-v[0-9]*\)'/const CACHE = '\1-$digital'/" "$destino/sw.js"

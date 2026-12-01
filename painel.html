@@ -2,17 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel do Professor</title>
-  <meta name="theme-color" content="#6c4cf1">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/painel.css">
+  <title>Painel do Professor</title>
+  <!-- O painel virou o app do professor (pasta professor/). Este endereço continua valendo para links antigos. -->
+  <script>location.replace('professor/index.html' + location.hash);</script>
 </head>
-<body>
-  <main id="painel" class="container painel"></main>
-  <p class="container center" style="padding-top:0"><a class="btn" href="imprimir.html">🖨️ Lista ou prova para imprimir</a></p>
-  <script type="module" src="js/painel.js"></script>
-</body>
+<body><p><a href="professor/index.html">Abrir o app do professor</a></p></body>
 </html>

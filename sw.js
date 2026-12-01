@@ -1,18 +1,21 @@
 // Service worker: guarda os arquivos para o app funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'conta-comigo-v12';
+const CACHE = 'conta-comigo-v13';
 const ARQUIVOS = [
   './',
   'index.html',
   'painel.html',
   'imprimir.html',
   'manifest.json',
+  'professor/index.html',
+  'professor/manifest.json',
   'css/base.css',
   'css/chefao.css',
   'css/extras.css',
   'css/imprimir.css',
   'css/jogos.css',
   'css/painel.css',
+  'css/professor.css',
   'css/telas.css',
   'js/ajustes.js',
   'js/app.js',
@@ -58,11 +61,15 @@ const ARQUIVOS = [
   'js/instalar.js',
   'js/memoria.js',
   'js/ondeparou.js',
-  'js/painel-chefao.js',
-  'js/painel.js',
+  'js/professor/app.js',
+  'js/professor/chefao.js',
+  'js/professor/relatorios.js',
+  'js/professor/tarefas-lista.js',
+  'js/professor/tarefas.js',
   'js/quiz.js',
   'js/sons.js',
   'js/store.js',
+  'js/tarefas.js',
   'js/telas/ajustes.js',
   'js/telas/chefao-resultado.js',
   'js/telas/chefao.js',
@@ -73,6 +80,7 @@ const ARQUIVOS = [
   'js/telas/jogos.js',
   'js/telas/perfil.js',
   'js/telas/sessao.js',
+  'js/telas/tarefas.js',
   'js/telas/treino.js',
   'js/telas/trilha.js',
   'js/treino.js',
@@ -80,6 +88,9 @@ const ARQUIVOS = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon.svg',
+  'icons/professor-192.png',
+  'icons/professor-512.png',
+  'icons/professor.svg',
 ];
 
 self.addEventListener('install', (e) => {

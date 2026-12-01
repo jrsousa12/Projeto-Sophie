@@ -12,7 +12,8 @@
     "estrutura.test.js",
     "ferramentas.test.js",
     "varrer.test.js",
-    "memoria.test.js"
+    "memoria.test.js",
+    "tarefas.test.js"
   ],
   "mapa": {
     "js/fracao.js": [
@@ -99,14 +100,16 @@
     ],
     "painel.html": [
       "estrutura.test.js",
-      "navegador.test.cjs"
+      "navegador.test.cjs",
+      "professor-navegador.test.cjs"
     ],
     "js/store.js": [
+      "chefao-navegador.test.cjs",
       "ferramentas.test.js",
       "navegador.test.cjs",
       "recursos-navegador.test.cjs",
       "recursos.test.js",
-      "chefao-navegador.test.cjs"
+      "tarefas.test.js"
     ],
     "js/games/espaco-dados.js": [
       "jogos-probabilidade.test.js",
@@ -192,9 +195,6 @@
     "js/telas/chefao": [
       "chefao-navegador.test.cjs"
     ],
-    "js/painel-chefao.js": [
-      "chefao-navegador.test.cjs"
-    ],
     "css/chefao.css": [
       "chefao-navegador.test.cjs"
     ],
@@ -211,6 +211,35 @@
     ],
     "ferramentas/variedade.js": [
       "fatorial.test.js"
+    ],
+    "js/professor/": [
+      "chefao-navegador.test.cjs",
+      "navegador.test.cjs",
+      "professor-navegador.test.cjs"
+    ],
+    "professor/": [
+      "estrutura.test.js",
+      "navegador.test.cjs",
+      "professor-navegador.test.cjs"
+    ],
+    "css/professor.css": [
+      "professor-navegador.test.cjs"
+    ],
+    "js/tarefas.js": [
+      "tarefas.test.js",
+      "professor-navegador.test.cjs"
+    ],
+    "js/telas/tarefas.js": [
+      "professor-navegador.test.cjs"
+    ],
+    "tests/tarefas.test.js": [
+      "tarefas.test.js"
+    ],
+    "tests/professor-navegador.test.cjs": [
+      "professor-navegador.test.cjs"
+    ],
+    "ferramentas/icones.cjs": [
+      "ferramentas.test.js"
     ]
   }
 }

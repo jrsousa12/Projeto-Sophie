@@ -65,3 +65,10 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Memória do que a aluna viu** (`js/memoria.js`, chave `conta-comigo-vistas`, fora do progresso): guarda até ~2.000 enunciados; o sorteio da prática, do Treino e do Chefão prefere questões inéditas e só repete quando o tipo se esgota. Fora: caderno de erros e lista para imprimir. Teste: `tests/memoria.test.js`.
 - **Motor de variedade** (`npm run variedade`, `ferramentas/variedade.js`, relatório em `relatorios/variedade.md`): conta as versões de cada tipo de questão.
 - **Os 99 tipos com 15+ versões** (Fatorial, Combinações e Probabilidade): mais números, 2 a 5 jeitos de perguntar e contextos novos. Os testes de cada trilha falham se algum tipo cair abaixo de 15.
+
+### ✅ App do professor com listas e metas (01/12/2026, ramo `painel-professor`)
+- O painel virou um **app separado do professor** (`professor/`), com nome, cor e ícone próprios (`icons/professor.svg`), que instala à parte no celular. Abas: 📊 Relatórios, 📋 Tarefas e 🖨️ Imprimir. O endereço antigo `painel.html` redireciona.
+- **Tarefas pelo WhatsApp** (`js/tarefas.js`): **lista** (trilhas, níveis, assuntos opcionais, 5 a 20 questões) ou **meta** (acertar X de 10 numa rodada de um nível), com prazo e recado opcionais. O professor gera o link `index.html#t=...` com mensagem pronta.
+- **Na aluna** (`js/telas/tarefas.js`): cartão "Tarefas do professor" no início, tela com o recado; questões sorteadas com números novos. Ao cumprir: **+30 XP** e medalhas 📋 "Combinado é combinado" (1ª) e 🏅 "Aluna exemplar" (5).
+- **Volta**: o relatório leva a situação das 10 últimas tarefas; o professor vê ✅ feita (com acertos), ⏳ pendente, ⚠️ prazo passou ou 📨 enviada.
+- Testes: `tests/tarefas.test.js` e `tests/professor-navegador.test.cjs`.

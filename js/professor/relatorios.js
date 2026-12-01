@@ -1,8 +1,9 @@
-// Painel do professor: lê o relatório vindo no link e guarda o histórico.
-import { esc, fmt, pct, fromB64Url } from './util.js';
-import { TRILHAS, NIVEIS, SKILLS } from './content/index.js';
-import { MEDALHAS } from './store.js';
-import { secaoChefao } from './painel-chefao.js';
+// App do professor, aba Relatórios: lê o relatório vindo no link e guarda o histórico.
+import { esc, fmt, pct, fromB64Url } from '../util.js';
+import { TRILHAS, NIVEIS, SKILLS } from '../content/index.js';
+import { MEDALHAS } from '../store.js';
+import { secaoChefao } from './chefao.js';
+import { secaoTarefas } from './tarefas-lista.js';
 
 const KEY = 'conta-comigo-painel-v1';
 const el = document.getElementById('painel');
@@ -12,6 +13,8 @@ const salvar = (h) => { try { localStorage.setItem(KEY, JSON.stringify(h)); } ca
 
 // historico = { [nomeAluno]: [relatório, ...] (ordenado por data) }
 let historico = carregar();
+export const alunos = () => Object.keys(historico);
+export const ultimoRelatorio = (nome) => historico[nome]?.at(-1) || null;
 
 function importar(codigo) {
   const m = String(codigo).match(/#r=([A-Za-z0-9_-]+)/);
@@ -34,7 +37,7 @@ function barRow(rotulo, c, t) {
   return `<div class="bar-row"><span>${rotulo}</span><div class="bar"><div class="${classe(p, t)}" style="width:${t ? Math.max(p, 3) : 0}%"></div></div><span class="v">${t ? `${p}% <small class="muted">(${c}/${t})</small>` : '—'}</span></div>`;
 }
 
-function render(nome) {
+export function render(nome) {
   const alunos = Object.keys(historico);
   if (!alunos.length) return telaVazia();
   nome = nome && historico[nome] ? nome : alunos[0];
@@ -130,6 +133,7 @@ function render(nome) {
       </section>
 
       ${secaoChefao(r)}
+      ${secaoTarefas(r)}
 
       <section class="card full">
         <h2>Erros recentes (${r.ne} no caderno de erros)</h2>
@@ -191,17 +195,15 @@ function telaVazia(comVoltar) {
   el.querySelector('#voltar')?.addEventListener('click', () => render());
 }
 
-function iniciar() {
+// Abre a aba; se veio um link #r=..., guarda o relatório e mostra esse aluno.
+export function abrirRelatorios(hash) {
   let nome;
-  if (location.hash.startsWith('#r=')) {
+  if (hash?.startsWith('#r=')) {
     try {
-      nome = importar(location.hash).n;
+      nome = importar(hash).n;
     } catch {
       alert('Este link de relatório parece estar incompleto.');
     }
-    history.replaceState(null, '', location.pathname + location.search);
   }
   render(nome);
 }
-
-iniciar();

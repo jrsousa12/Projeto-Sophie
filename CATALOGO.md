@@ -211,6 +211,8 @@
 - 🔀 `ordem13` Olho clínico — 13+ acertos no Importa a ordem?
 - 🧺 `espaco5` Nada escapa — 5 rodadas sem erro no Monte o Espaço Amostral
 - 📊 `sorte1000` Grandes números — Lançou 1.000 vezes no Simulador de Sorte
-- 🐉 `chefao` Chefão derrotado — 9+ acertos (de 12) no Modo Chefão
+- 🐉 `chefao` Chefão derrotado — 12+ acertos (de 15) no Modo Chefão
+- 📋 `tarefa1` Combinado é combinado — Cumpriu uma tarefa do professor
+- 🏅 `tarefa5` Aluna exemplar — Cumpriu 5 tarefas do professor
 - 🧹 `faxina` Faxina — Zerou o caderno de erros
 - 📅 `streak3` Constância — Estudou 3 dias seguidos

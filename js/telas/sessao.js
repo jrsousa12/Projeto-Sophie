@@ -6,6 +6,7 @@ import { St, S, app, checar, pipoca, topbar, barra, definirGuarda } from './comu
 import { salvarRodada, lerRodada, limparRodada } from '../ondeparou.js';
 import { avisar } from '../sons.js';
 import { lerMemoria, marcarVistas } from '../memoria.js';
+import { conferirMetas } from './tarefas.js';
 
 
 const MSG_SAIR = 'Sair do exercício? Pode ficar tranquila: <b>eu guardo onde você parou</b> e dá para continuar depois. 🐾';
@@ -101,7 +102,7 @@ export function telaPratica(tid, nivel, novo) {
   const opcoes = {
     titulo: `${t.titulo} · ${NIVEIS[nivel].nome}`,
     voltar: `#/trilha/${tid}`,
-    aoFim: (a) => St.registrarMelhor(tid, nivel, a),
+    aoFim: (a) => { St.registrarMelhor(tid, nivel, a); conferirMetas(tid, nivel, a); },
     refazer: () => telaPratica(tid, nivel, true),
   };
   const id = `pratica/${tid}/${nivel}`;

@@ -6,6 +6,7 @@ import { lerRodada } from '../ondeparou.js';
 import { lerProva, restante, relogio, POR_TRILHA, TEMPO } from '../chefao.js';
 import { TAMANHO } from '../treino.js';
 import { cartaoInstalar } from '../instalar.js';
+import { cartaoTarefas } from './tarefas.js';
 
 
 export function telaBoasVindas(aoEntrar) {
@@ -78,6 +79,7 @@ export function telaInicio() {
     </section>
     ${pipoca(frasePipoca())}
     ${cartaoContinuar()}
+    ${cartaoTarefas()}
     ${cartaoInstalar()}
     <h2 class="sec">Trilhas</h2>
     <div class="lista">

@@ -2,6 +2,7 @@
 import { hoje, ontem, plain, fmt } from './util.js';
 export { plain };
 import { NIVEIS, TRILHAS } from './content/index.js';
+import { paraRelatorio } from './tarefas.js';
 
 const KEY = 'conta-comigo-v1';
 
@@ -21,6 +22,7 @@ const base = () => ({
   games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 }, ordem: { best: 0, plays: 0 },
     espaco: { best: 0, plays: 0 }, sorte: { plays: 0, lanc: 0 } },
   chefao: [],          // Modo Chefão: [{ t: data em ms, a: acertos, n: total, s: segundos, tr: { fatorial: [certas, total] } }]
+  tarefas: [],         // tarefas do professor (js/tarefas.js)
   medals: {},
   run: 0,
   bestRun: 0,
@@ -177,7 +179,9 @@ export const MEDALHAS = [
   { id: 'ordem13', icon: '🔀', nome: 'Olho clínico', desc: '13+ acertos no Importa a ordem?' },
   { id: 'espaco5', icon: '🧺', nome: 'Nada escapa', desc: '5 rodadas sem erro no Monte o Espaço Amostral' },
   { id: 'sorte1000', icon: '📊', nome: 'Grandes números', desc: 'Lançou 1.000 vezes no Simulador de Sorte' },
-  { id: 'chefao', icon: '🐉', nome: 'Chefão derrotado', desc: '9+ acertos (de 12) no Modo Chefão' },
+  { id: 'chefao', icon: '🐉', nome: 'Chefão derrotado', desc: '12+ acertos (de 15) no Modo Chefão' },
+  { id: 'tarefa1', icon: '📋', nome: 'Combinado é combinado', desc: 'Cumpriu uma tarefa do professor' },
+  { id: 'tarefa5', icon: '🏅', nome: 'Aluna exemplar', desc: 'Cumpriu 5 tarefas do professor' },
   { id: 'faxina', icon: '🧹', nome: 'Faxina', desc: 'Zerou o caderno de erros' },
   { id: 'streak3', icon: '📅', nome: 'Constância', desc: 'Estudou 3 dias seguidos' },
 ];
@@ -193,6 +197,8 @@ const REGRAS = {
   chefao: () => S.chefao.some((c) => c.a >= Math.ceil(0.75 * c.n)),
   faxina: () => S.hadErrors && S.errors.length === 0,
   streak3: () => S.streak.n >= 3,
+  tarefa1: () => S.tarefas.some((t) => t.ok),
+  tarefa5: () => S.tarefas.filter((t) => t.ok).length >= 5,
 };
 // Medalhas por trilha: leitora (todas as lições) e 7+ em cada nível.
 for (const t of TRILHAS.filter((x) => x.ativa)) {
@@ -247,6 +253,7 @@ export function montarRelatorio() {
       sl: S.games.sorte.lanc, sp: S.games.sorte.plays,
     },
     ch: S.chefao.slice(-10),
+    tf: paraRelatorio(S),
     md: Object.keys(S.medals),
     ne: S.errors.length,
     e: S.errors.slice(0, 8).map((e) => ({

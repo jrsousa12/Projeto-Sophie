@@ -21,6 +21,7 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 - 01/12/2026: Modo Chefão (Etapa C) decidido pelo dono: 12 questões (4 por trilha) em 20 min; correção só no fim; mistura dos 3 níveis (1/2/1 por trilha); resultado com histórico no painel. Feito.
 - 01/12/2026: o dono pediu mais variedade: +5 tipos de questão por nível em cada trilha (45 novos, de 54 para 99), nos arquivos `novas-<nível>.js` de cada trilha; nova habilidade `f-anagrama` (Anagramas). Treino inteligente passou para 15 questões e o Modo Chefão para 15 questões (5 por trilha: 1/2/2 por nível) em 25 minutos (vence com 12 acertos). Feito.
 - 01/12/2026: banco de questões sem repetição (plano no `PLANO.md`): Etapa 1 memória do que a aluna viu + Etapa 2 ampliar tipos com poucas versões (meta 15+). Questão vista só volta quando o tipo se esgota. Banco escrito à mão (Etapa 3) adiado para depois.
+- 01/12/2026: o dono aprovou a Proposta B como **app separado do professor**, num ramo próprio (`painel-professor`), com XP extra (+30) e medalha ao cumprir tarefa. Feito. Proposta A aprovada: **5 alternativas** (estilo ENEM) e **54 questões** no 1º lote; é a próxima.
 
 ## Para revisar com o dono
 - Fichas do motor de teoria (`ferramentas/fichas/*.json`): ideias erradas escritas pelo Claude; o dono deve conferir se batem com os erros que vê nas aulas. A de Probabilidade já está em uso.
