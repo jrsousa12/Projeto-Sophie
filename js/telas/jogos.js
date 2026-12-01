@@ -4,10 +4,6 @@ import { S, app, topbar } from './comum.js';
 
 export function telaJogos() {
   const g = S.games;
-  const embreve = [
-    ['🧺', 'Monte o Espaço Amostral', 'Encontre todos os resultados possíveis.'],
-    ['🎲', 'Simulador de Sorte', 'Jogue dados mil vezes e veja a probabilidade aparecer.'],
-  ];
   app.innerHTML = `
     ${topbar('Jogos')}
     <div class="lista">
@@ -23,11 +19,13 @@ export function telaJogos() {
         <span class="game-icon sm">🔀</span>
         <div><b>Importa a ordem?</b><span class="muted">Arranjo ou combinação? Decida em cada situação.</span><span class="small">Recorde: ${g.ordem.best}/15</span></div>
       </a>
-      ${embreve.map(([i, n, d]) => `
-        <div class="card jogo bloqueada">
-          <span class="game-icon sm">${i}</span>
-          <div><b>${n}</b><span class="muted">${d}</span></div>
-          <span class="tag">em breve</span>
-        </div>`).join('')}
+      <a class="card jogo" href="#/jogo/espaco">
+        <span class="game-icon sm">🧺</span>
+        <div><b>Monte o Espaço Amostral</b><span class="muted">Encontre todos os resultados possíveis.</span><span class="small">Recorde: ${g.espaco.best}/5 rodadas sem erro</span></div>
+      </a>
+      <a class="card jogo" href="#/jogo/sorte">
+        <span class="game-icon sm">🎲</span>
+        <div><b>Simulador de Sorte</b><span class="muted">Jogue dados mil vezes e veja a probabilidade aparecer.</span><span class="small">${g.sorte.lanc.toLocaleString('pt-BR')} lançamentos até agora</span></div>
+      </a>
     </div>`;
 }

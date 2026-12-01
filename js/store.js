@@ -18,7 +18,8 @@ const base = () => ({
   errors: [],          // [{ q, dada, at, hits }]
   vistos: {},          // { 'f-calculo': data em ms da última vez } (treino inteligente)
   hadErrors: false,
-  games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 }, ordem: { best: 0, plays: 0 } },
+  games: { relampago: { best: 0, plays: 0 }, memoria: { best: null, plays: 0 }, ordem: { best: 0, plays: 0 },
+    espaco: { best: 0, plays: 0 }, sorte: { plays: 0, lanc: 0 } },
   medals: {},
   run: 0,
   bestRun: 0,
@@ -167,6 +168,8 @@ export const MEDALHAS = [
   { id: 'relampago15', icon: '⚡', nome: 'Raio', desc: '15+ pontos no Fatorial Relâmpago' },
   { id: 'memoria', icon: '🧠', nome: 'Memória de elefante', desc: 'Jogo da Memória em até 12 jogadas' },
   { id: 'ordem13', icon: '🔀', nome: 'Olho clínico', desc: '13+ acertos no Importa a ordem?' },
+  { id: 'espaco5', icon: '🧺', nome: 'Nada escapa', desc: '5 rodadas sem erro no Monte o Espaço Amostral' },
+  { id: 'sorte1000', icon: '📊', nome: 'Grandes números', desc: 'Lançou 1.000 vezes no Simulador de Sorte' },
   { id: 'faxina', icon: '🧹', nome: 'Faxina', desc: 'Zerou o caderno de erros' },
   { id: 'streak3', icon: '📅', nome: 'Constância', desc: 'Estudou 3 dias seguidos' },
 ];
@@ -177,6 +180,8 @@ const REGRAS = {
   relampago15: () => S.games.relampago.best >= 15,
   memoria: () => S.games.memoria.best != null && S.games.memoria.best <= 12,
   ordem13: () => S.games.ordem.best >= 13,
+  espaco5: () => S.games.espaco.best >= 5,
+  sorte1000: () => S.games.sorte.lanc >= 1000,
   faxina: () => S.hadErrors && S.errors.length === 0,
   streak3: () => S.streak.n >= 3,
 };
@@ -229,6 +234,8 @@ export function montarRelatorio() {
       r: S.games.relampago.best, rp: S.games.relampago.plays,
       m: S.games.memoria.best, mp: S.games.memoria.plays,
       o: S.games.ordem.best, op: S.games.ordem.plays,
+      e: S.games.espaco.best, ep: S.games.espaco.plays,
+      sl: S.games.sorte.lanc, sp: S.games.sorte.plays,
     },
     md: Object.keys(S.medals),
     ne: S.errors.length,

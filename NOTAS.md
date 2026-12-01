@@ -20,4 +20,4 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 
 ## Para revisar com o dono
 - Fichas do motor de teoria (`ferramentas/fichas/*.json`): ideias erradas escritas pelo Claude; o dono deve conferir se batem com os erros que vê nas aulas. A de Probabilidade já está em uso.
-- Etapa A da Fase 3: o dono testa a trilha de Probabilidade antes da Etapa B (jogos).
+- Etapa B da Fase 3: o dono testa os 2 jogos novos (Espaço Amostral e Simulador de Sorte) antes da Etapa C (Modo Chefão).

@@ -1,4 +1,4 @@
-/* Jogos: Relâmpago, Memória e Importa a ordem? */
+/* Jogos: Relâmpago, Memória, Importa a ordem?, Espaço Amostral e Simulador de Sorte */
 /* jogos */
 .jogo { display: flex !important; align-items: center; gap: 14px; }
 .jogo b, .jogo span.muted, .jogo span.small { display: block; }
@@ -55,3 +55,40 @@
 .ordem-botoes .btn.certo { background: var(--ok); border-color: var(--ok); color: #fff; }
 .ordem-botoes .btn.errado { background: var(--bad); border-color: var(--bad); color: #fff; }
 .ordem-botoes .btn:disabled { opacity: 1; }
+
+/* jogo Monte o Espaço Amostral */
+.esp-exp { display: flex; align-items: center; gap: 12px; }
+.esp-exp p { margin: 0; font-size: 18px; line-height: 1.4; }
+.esp-pos { margin-bottom: 12px; }
+.esp-nome { display: block; font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.esp-ops, .esp-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.esp-op, .esp-res {
+  font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink); min-height: 44px;
+}
+.esp-op.sel { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
+.esp-res { background: var(--pri-soft); border-color: transparent; }
+.esp-res span { opacity: .6; margin-left: 4px; }
+.esp-op:disabled, .esp-res:disabled { cursor: default; opacity: .7; }
+
+/* jogo Simulador de Sorte */
+.sim-abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.sim-aba {
+  font: inherit; font-weight: 700; font-size: 15px; padding: 8px 6px; border-radius: 14px; cursor: pointer; line-height: 1.2;
+  border: 2px solid var(--line); background: var(--card); color: var(--ink);
+}
+.sim-aba.sel { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
+.sim-vezes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.sim-legenda { display: flex; gap: 16px; margin-bottom: 8px; }
+.sim-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.sim-cor { width: 14px; height: 10px; border-radius: 3px; background: var(--pri); display: inline-block; }
+.sim-linha { width: 2px; height: 14px; background: var(--ink); display: inline-block; }
+.sim-graf { display: grid; gap: 6px; }
+.sim-linha-g { display: grid; grid-template-columns: 52px 1fr 104px; align-items: center; gap: 8px; }
+.sim-rot { font-weight: 700; font-size: 14px; text-align: right; }
+.sim-trilho { position: relative; height: 18px; border-left: 1px solid var(--line); }
+.sim-barra { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--pri); border-radius: 0 4px 4px 0; transition: width .4s; }
+.sim-marca { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--ink); }
+.sim-val { white-space: nowrap; }
+.sim-hist { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sim-hist th, .sim-hist td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }

@@ -122,6 +122,8 @@ function render(nome) {
         <p style="margin-top:0">⚡ Relâmpago: recorde <b>${r.g?.r ?? 0}</b> pontos · ${r.g?.rp ?? 0} partidas<br>
         🧠 Memória: recorde <b>${r.g?.m ?? '—'}</b> jogadas · ${r.g?.mp ?? 0} partidas<br>
         🔀 Importa a ordem?: recorde <b>${r.g?.o ?? 0}/15</b> · ${r.g?.op ?? 0} partidas<br>
+        🧺 Espaço Amostral: recorde <b>${r.g?.e ?? 0}/5</b> rodadas sem erro · ${r.g?.ep ?? 0} partidas<br>
+        🎲 Simulador de Sorte: <b>${(r.g?.sl ?? 0).toLocaleString('pt-BR')}</b> lançamentos · ${r.g?.sp ?? 0} simulações<br>
         🔥 Maior sequência de acertos: <b>${r.br ?? 0}</b></p>
         <div class="medalhas-p">${MEDALHAS.filter((m) => r.md?.includes(m.id)).map((m) => `<span>${m.icon} ${m.nome}</span>`).join('') || '<span class="muted">Nenhuma ainda</span>'}</div>
       </section>

@@ -5,6 +5,7 @@
     "combinacoes.test.js",
     "probabilidade.test.js",
     "fracao.test.js",
+    "jogos-probabilidade.test.js",
     "recursos.test.js",
     "teoria.test.js",
     "estrutura.test.js",
@@ -98,6 +99,14 @@
       "navegador.test.cjs",
       "recursos-navegador.test.cjs",
       "recursos.test.js"
+    ],
+    "js/games/espaco-dados.js": [
+      "jogos-probabilidade.test.js",
+      "navegador.test.cjs"
+    ],
+    "js/games/sorte-calc.js": [
+      "jogos-probabilidade.test.js",
+      "navegador.test.cjs"
     ],
     "js/games/": [
       "ferramentas.test.js",

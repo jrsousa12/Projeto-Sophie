@@ -30,6 +30,11 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **Respostas em fração:** tipo `frac` (`js/fracao.js`): aceita equivalentes, decimal e % arredondados.
 - Medalhas e testes da trilha.
 
+### ✅ Fase 3, Etapa B — Probabilidade (jogos)
+- **Monte o Espaço Amostral** (`js/games/espaco.js` + `espaco-dados.js`): 5 rodadas sorteadas entre 9 experimentos (moedas, dado, filhos, roleta, presidente e vice, sorvete, urna); avisa repetido, impossível e quantos faltam (dica a partir da 2ª conferida); no fim mostra Ω e o porquê do total.
+- **Simulador de Sorte** (`js/games/sorte.js` + `sorte-calc.js`): moeda, dado e soma de 2 dados, 10/100/1.000 vezes; gráfico obtido × teórico e histórico da maior diferença (Lei dos Grandes Números).
+- Medalhas "Nada escapa" e "Grandes números"; recordes no relatório e no painel; teste `tests/jogos-probabilidade.test.js` e navegador com os 5 jogos.
+
 ### ✅ Projeto (ferramentas e processo)
 - Protocolo-token: arquivos pequenos, testes guardados e seletivos (`tests/mapa.json`), barra de contexto, trava dos gerados.
 - Motores: teoria, lista offline, catálogo, ícones, molde de trilha nova, comando único `npm run preparar`.

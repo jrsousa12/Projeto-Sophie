@@ -1,4 +1,4 @@
-// Teste no navegador (celular simulado): todas as telas, os 3 jogos, o relatório e o painel.
+// Teste no navegador (celular simulado): todas as telas, os 5 jogos, o relatório e o painel.
 // Rodar: npm run test:navegador   (FOTOS=pasta salva capturas de tela)
 const { servidor, abrir } = require('./ajudantes/navegador.cjs');
 
@@ -89,6 +89,36 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   }
   await p.waitForSelector('text=Fim de jogo!');
 
+  // Jogo: Monte o Espaço Amostral (repetido, falta e completo, nas 5 rodadas)
+  await p.goto(BASE + '#/jogo/espaco');
+  await p.click('#comecar');
+  for (let r = 0; r < 5; r++) {
+    await p.waitForSelector('#conferir');
+    const etapas = await p.locator('.esp-pos').count();
+    const ops = [];
+    for (let k = 0; k < etapas; k++) ops.push(await p.locator(`.esp-op[data-p="${k}"]`).allTextContents());
+    let combos = [[]];
+    for (const o of ops) combos = combos.flatMap((c) => o.map((x) => [...c, x]));
+    if (r === 0) { await p.click('#conferir'); await p.waitForSelector('text=/faltam?/'); }
+    for (const c of combos) {
+      for (let k = 0; k < c.length; k++) await p.click(`.esp-op[data-p="${k}"][data-o="${c[k]}"]`);
+      await p.click('#add');
+    }
+    if (r === 0) await foto(p, '07-espaco');
+    await p.click('#conferir');
+    await p.click('#prox');
+  }
+  await p.waitForSelector('text=Fim de jogo!');
+
+  // Jogo: Simulador de Sorte (3 simulações e troca de experimento)
+  await p.goto(BASE + '#/jogo/sorte');
+  for (const n of ['10', '100', '1000']) await p.click(`.sim-vezes [data-n="${n}"]`);
+  await p.click('.sim-aba[data-s="soma"]');
+  await p.click('.sim-vezes [data-n="1000"]');
+  if ((await p.locator('.sim-linha-g').count()) !== 11) throw new Error('soma de 2 dados deveria ter 11 barras');
+  await nav.semRolagemLateral(p, '#/jogo/sorte');
+  await foto(p, '08-sorte');
+
   // Perfil e relatório
   for (const rota of ['#/', '#/jogos', '#/perfil']) {
     await p.goto(BASE + rota);
@@ -117,5 +147,5 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     console.log('FALHOU navegador:\n- ' + erros.join('\n- '));
     process.exit(1);
   }
-  console.log(`OK navegador: telas, 3 jogos, relatório (${link.length} caracteres) e painel.`);
+  console.log(`OK navegador: telas, 5 jogos, relatório (${link.length} caracteres) e painel.`);
 })().catch((e) => { console.error('FALHOU navegador:', e.message); process.exit(1); });

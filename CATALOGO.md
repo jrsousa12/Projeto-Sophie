@@ -135,9 +135,13 @@
 
 ## Jogos
 
+- `js/games/espaco-dados.js` — // Monte o Espaço Amostral: experimentos e regras (funções puras, testadas no Node).
+- `js/games/espaco.js` — Monte o Espaço Amostral — marque todos os resultados possíveis.
 - `js/games/memoria.js` — Memória do Fatorial — encontre os pares expressão ↔ valor.
 - `js/games/ordem.js` — Importa a ordem? — arranjo ou combinação, decida rápido.
 - `js/games/relampago.js` — Fatorial Relâmpago — 60 segundos de contas rápidas.
+- `js/games/sorte-calc.js` — // Simulador de Sorte: sorteios e contas (funções puras, testadas no Node).
+- `js/games/sorte.js` — Simulador de Sorte — lançar muitas vezes e comparar com a probabilidade teórica.
 
 ## Medalhas
 
@@ -158,5 +162,7 @@
 - ⚡ `relampago15` Raio — 15+ pontos no Fatorial Relâmpago
 - 🧠 `memoria` Memória de elefante — Jogo da Memória em até 12 jogadas
 - 🔀 `ordem13` Olho clínico — 13+ acertos no Importa a ordem?
+- 🧺 `espaco5` Nada escapa — 5 rodadas sem erro no Monte o Espaço Amostral
+- 📊 `sorte1000` Grandes números — Lançou 1.000 vezes no Simulador de Sorte
 - 🧹 `faxina` Faxina — Zerou o caderno de erros
 - 📅 `streak3` Constância — Estudou 3 dias seguidos

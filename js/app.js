@@ -14,6 +14,8 @@ import { registrarServiceWorker } from './atualizar.js';
 import { jogoRelampago } from './games/relampago.js';
 import { jogoMemoria } from './games/memoria.js';
 import { jogoOrdem } from './games/ordem.js';
+import { jogoEspaco } from './games/espaco.js';
+import { jogoSorte } from './games/sorte.js';
 
 const nav = document.getElementById('nav');
 let cleanup = null;
@@ -29,6 +31,8 @@ const rotas = [
   [/^#\/jogo\/relampago$/, () => jogoRelampago(ctx)],
   [/^#\/jogo\/memoria$/, () => jogoMemoria(ctx)],
   [/^#\/jogo\/ordem$/, () => jogoOrdem(ctx)],
+  [/^#\/jogo\/espaco$/, () => jogoEspaco(ctx)],
+  [/^#\/jogo\/sorte$/, () => jogoSorte(ctx)],
   [/^#\/erros$/, telaErros],
   [/^#\/revisar$/, telaRevisao],
   [/^#\/perfil$/, telaPerfil],
