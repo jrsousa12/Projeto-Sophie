@@ -9,13 +9,13 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 ## 🗂️ Banco de questões sem repetição (decidido em 01/12/2026)
 Medição: ~5.700 enunciados no total, mas 35 dos 99 tipos geram 8 ou menos (Fatorial básico inteiro: 56). E o app não lembra o que a aluna já viu entre uma rodada e outra.
 
-### Etapa 1 — Memória do que ela viu
+### Etapa 1 — Memória do que ela viu (✅ feita em 01/12/2026; falta o dono testar)
 - Módulo novo `js/memoria.js` (o `store.js` já tem 262 linhas). Chave própria `conta-comigo-vistas`, fora do progresso (não vai no relatório nem na cópia). Guarda impressão digital curta do enunciado → data; limite de ~2.000 (sai a mais antiga).
 - Marca como vista ao responder (prática, Treino) e ao entregar o Chefão.
 - `criarSessao` recebe a memória: para cada tipo sorteado, tenta até 10 versões e fica com uma inédita; se todas já foram vistas, usa a vista há mais tempo (repete só ao esgotar). Continua função pura, testada no Node.
 - Vale para prática por nível, Treino e Chefão. Fora: caderno de erros (repete de propósito) e lista para imprimir (é do professor).
 - Teste `tests/memoria.test.js` (simula várias rodadas e confere que não repete enquanto houver inéditas) + entrada no `tests/mapa.json`.
-- ⏸️ Parar para o dono testar.
+- ⏸️ Dono testa: fazer 3 ou 4 rodadas do mesmo nível e ver se as questões mudam.
 
 ### Etapa 2 — Ampliar os tipos pobres
 - Motor `npm run variedade` (`ferramentas/variedade.js`): conta as versões de cada tipo; detalhes em `relatorios/variedade.md`. Meta: todo tipo com **15+ versões**; depois de cumprida, vira conferência (o teste falha se algum tipo cair abaixo).

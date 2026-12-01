@@ -5,6 +5,7 @@ import { montarQuestao } from '../quiz.js';
 import { St, S, app, checar, pipoca, topbar, barra, definirGuarda } from './comum.js';
 import { salvarRodada, lerRodada, limparRodada } from '../ondeparou.js';
 import { avisar } from '../sons.js';
+import { lerMemoria, marcarVistas } from '../memoria.js';
 
 
 const MSG_SAIR = 'Sair do exercício? Pode ficar tranquila: <b>eu guardo onde você parou</b> e dá para continuar depois. 🐾';
@@ -36,6 +37,7 @@ export function rodarSessao({ id, titulo, qs, voltar, aoFim, refazer, inicio }) 
       (ok, dada) => {
         if (ok) acertos++;
         const xp = St.registrarResposta(q, ok, dada);
+        marcarVistas([q.prompt]);
         xpTotal += xp;
         avisar(ok);
         guardar(i + 1);
@@ -103,7 +105,7 @@ export function telaPratica(tid, nivel, novo) {
     refazer: () => telaPratica(tid, nivel, true),
   };
   const id = `pratica/${tid}/${nivel}`;
-  const comecar = () => rodarSessao({ ...opcoes, id, qs: t.sessao(nivel, 10) });
+  const comecar = () => rodarSessao({ ...opcoes, id, qs: t.sessao(nivel, 10, lerMemoria()) });
   if (novo || !oferecerContinuar(id, opcoes, comecar)) comecar();
 }
 

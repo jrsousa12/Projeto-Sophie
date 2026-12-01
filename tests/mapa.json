@@ -11,7 +11,8 @@
     "teoria.test.js",
     "estrutura.test.js",
     "ferramentas.test.js",
-    "varrer.test.js"
+    "varrer.test.js",
+    "memoria.test.js"
   ],
   "mapa": {
     "js/fracao.js": [
@@ -44,7 +45,8 @@
     "js/content/sessao.js": [
       "fatorial.test.js",
       "combinacoes.test.js",
-      "probabilidade.test.js"
+      "probabilidade.test.js",
+      "memoria.test.js"
     ],
     "js/content/index.js": [
       "fatorial.test.js",
@@ -141,7 +143,8 @@
     ],
     "js/treino.js": [
       "recursos.test.js",
-      "recursos-navegador.test.cjs"
+      "recursos-navegador.test.cjs",
+      "memoria.test.js"
     ],
     "js/telas/": [
       "navegador.test.cjs",
@@ -183,7 +186,8 @@
     ],
     "js/chefao.js": [
       "chefao.test.js",
-      "chefao-navegador.test.cjs"
+      "chefao-navegador.test.cjs",
+      "memoria.test.js"
     ],
     "js/telas/chefao": [
       "chefao-navegador.test.cjs"
@@ -198,6 +202,12 @@
       "combinacoes.test.js",
       "fatorial.test.js",
       "navegador.test.cjs"
+    ],
+    "js/memoria.js": [
+      "memoria.test.js",
+      "navegador.test.cjs",
+      "recursos-navegador.test.cjs",
+      "chefao-navegador.test.cjs"
     ]
   }
 }

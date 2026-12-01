@@ -34,7 +34,7 @@ export function prioridade(S, skill, agora = Date.now(), sorte = Math.random()) 
   return 0.8 * erro + 0.4 * (dias / 14) + 0.3 * sorte;
 }
 
-export function escolherTreino(S, trilhas, niveis, n = TAMANHO, sorte = Math.random) {
+export function escolherTreino(S, trilhas, niveis, n = TAMANHO, sorte = Math.random, memoria = null) {
   const doCaderno = [...S.errors]
     .sort((a, b) => a.hits - b.hits || a.at - b.at)
     .slice(0, Math.min(4, Math.floor(n / 2)))
@@ -42,7 +42,7 @@ export function escolherTreino(S, trilhas, niveis, n = TAMANHO, sorte = Math.ran
 
   const pool = [];
   for (const t of trilhasDoTreino(S, trilhas)) {
-    for (const nv of niveisLiberados(S, t.id, niveis)) pool.push(...t.sessao(nv, n));
+    for (const nv of niveisLiberados(S, t.id, niveis)) pool.push(...t.sessao(nv, n, memoria));
   }
   const vistos = new Set(doCaderno.map((q) => q.prompt));
   const porSkill = {};

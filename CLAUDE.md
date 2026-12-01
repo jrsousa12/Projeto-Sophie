@@ -25,7 +25,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 
 ### Arquitetura
 - Funciona **offline**, com `sw.js` usando a estratégia "rede primeiro".
-- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-chefao` (prova do Modo Chefão em andamento), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
+- O **progresso** fica no `localStorage` da aluna (chave `conta-comigo-v1`). Fora do progresso (não vão na cópia nem no relatório): `conta-comigo-sessao` (continuar de onde parou), `conta-comigo-chefao` (prova do Modo Chefão em andamento), `conta-comigo-vistas` (enunciados já vistos, `js/memoria.js`), `conta-comigo-ajustes` e `conta-comigo-instalar-fechado`. Campos novos precisam continuar funcionando com dados salvos antigos: o `load()` em `js/store.js` mescla o estado salvo com `base()`.
 - **Painel sem servidor**: a aluna envia pelo WhatsApp o link `painel.html#r=<relatório em base64url>`. O painel guarda o histórico no `localStorage` do professor (chave `conta-comigo-painel-v1`) e aceita vários alunos.
 - **Exercícios gerados por funções**, com números sorteados, para evitar que a aluna decore respostas.
 
@@ -41,6 +41,7 @@ js/fracao.js                 respostas em fração (equivalentes, decimal e %)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
 js/backup.js, ondeparou.js   cópia de segurança (código CC…) / rodada em andamento
+js/memoria.js                questões já vistas (o sorteio prefere inéditas; prática, Treino e Chefão)
 js/treino.js                 escolha do treino inteligente: TAMANHO = 15 questões (função pura, testada no Node)
 js/chefao.js                 Modo Chefão: 15 questões (5 por trilha, 1/2/2 por nível) em 25 min, vence com 75%; sorteio, correção no fim e relógio (telas: telas/chefao*.js; painel: painel-chefao.js)
 js/ajustes.js, sons.js       letra, tema, sons e vibração (preferências do aparelho)
@@ -58,7 +59,7 @@ sw.js, manifest.json, icons/
 ## Planejamento
 - **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
 - **A fazer**: `PLANO.md` — banco de questões sem repetição:
-  - Etapa 1: `js/memoria.js`, chave `conta-comigo-vistas` (fora do progresso); `criarSessao` prefere inéditas e só repete ao esgotar o tipo; vale para prática, Treino e Chefão (não para caderno de erros nem impressão). ⏸️ dono testa.
+  - Etapa 1 ✅ feita: `js/memoria.js`, chave `conta-comigo-vistas`; `criarSessao` prefere inéditas (prática, Treino e Chefão). ⏸️ dono testa.
   - Etapa 2: motor `npm run variedade` (`relatorios/variedade.md`); 35 tipos com ≤8 versões sobem para 15+ (Fatorial primeiro, ⏸️, depois Combinações e Probabilidade).
   - Depois: banco escrito à mão (adiado).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.

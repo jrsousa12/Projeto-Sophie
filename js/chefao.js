@@ -11,12 +11,13 @@ export const XP_BONUS = 50;
 
 // Sorteia a prova: em cada trilha ativa, 1 básica, 2 intermediárias e 2 difíceis.
 // Questões passo a passo ficam de fora (elas corrigem cada passo na hora).
+// Com `memoria`, prefere questões que a aluna ainda não viu.
 // As alternativas já saem embaralhadas, para a ordem não mudar ao voltar na questão.
-export function montarProva(trilhas) {
+export function montarProva(trilhas, memoria = null) {
   const qs = [];
   for (const t of trilhas.filter((x) => x.ativa)) {
     for (const [nivel, n] of Object.entries(POR_NIVEL)) {
-      const simples = t.sessao(nivel, n + 6).filter((q) => q.type !== 'steps');
+      const simples = t.sessao(nivel, n + 6, memoria).filter((q) => q.type !== 'steps');
       qs.push(...simples.slice(0, n));
     }
   }
