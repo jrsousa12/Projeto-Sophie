@@ -41,4 +41,44 @@ export const BANCO_DIFICIL = [
     answer: '1/42',
     solution: `Senhas possíveis: 10 · 9 · 8 · 7 = 5.040. Só com pares (0, 2, 4, 6, 8): 5 · 4 · 3 · 2 = 120.<br>P = ${frac(120, 5040)} = <b>${frac(1, 42)}</b>.`,
   },
+  // ---------- 2º lote (aguarda revisão do dono) ----------
+  {
+    id: 'prb-d7', revisada: false, skill: 'p-comb', type: 'frac',
+    prompt: 'Cinco cartões numerados de <b>1 a 5</b> estão virados para baixo. Sophie pega <b>2 cartões ao mesmo tempo</b>. Qual é a probabilidade de a <b>soma</b> dos números ser <b>par</b>?',
+    answer: '2/5',
+    solution: `Pares de cartões: C(5, 2) = 10.<br>Soma par = dois ímpares ou dois pares. Ímpares (1, 3, 5): C(3, 2) = 3. Pares (2, 4): C(2, 2) = 1.<br>P = ${frac(4, 10)} = <b>${frac(2, 5)}</b>.`,
+  },
+  {
+    id: 'prb-d8', revisada: false, skill: 'p-comb', type: 'mc',
+    prompt: 'Um aplicativo sorteia ao acaso um anagrama da palavra <b>AMIGO</b>. Qual é a probabilidade de o anagrama <b>começar e terminar com vogal</b>?',
+    options: ['3/10', '9/25', '3/5', '1/10', '6/25'],
+    answer: '3/10',
+    solution: `Total: 5! = 120 anagramas. Vogais: A, I, O (3).<br>1ª letra vogal: 3; última vogal: 2; meio: 3! = 6 → 3 · 2 · 6 = 36.<br>P = ${frac(36, 120)} = <b>${frac(3, 10)}</b>.<br>Armadilha: (${frac(3, 5)})² = ${frac(9, 25)} esquece que a vogal usada no começo não pode voltar no fim.`,
+  },
+  {
+    id: 'prb-d9', revisada: false, skill: 'p-comb', type: 'mc',
+    prompt: 'Para uma apresentação, serão sorteados <b>4 alunos</b> entre <b>5 meninos e 3 meninas</b>. Qual é a probabilidade de serem sorteadas <b>exatamente 2 meninas</b>?',
+    options: ['3/7', '3/8', '1/2', '3/14', '2/7'],
+    answer: '3/7',
+    solution: `Grupos possíveis: C(8, 4) = 70.<br>2 meninas e 2 meninos: C(3, 2) · C(5, 2) = 3 · 10 = 30.<br>P = ${frac(30, 70)} = <b>${frac(3, 7)}</b>.`,
+  },
+  {
+    id: 'prb-d10', revisada: false, skill: 'p-reposicao', type: 'frac',
+    prompt: 'Uma urna tem 5 bolas numeradas de <b>1 a 5</b>. Retiram-se <b>3 bolas</b>, uma após a outra, sem reposição. Qual é a probabilidade de os números saírem em <b>ordem crescente</b>?',
+    answer: '1/6',
+    solution: `Sequências possíveis: 5 · 4 · 3 = 60.<br>Cada grupo de 3 números (C(5, 3) = 10 grupos) aparece em 3! = 6 ordens, e só uma é crescente → 10 casos.<br>P = ${frac(10, 60)} = <b>${frac(1, 6)}</b>.`,
+  },
+  {
+    id: 'prb-d11', revisada: false, skill: 'p-comb', type: 'mc',
+    prompt: 'Três amigas lançam, cada uma, um dado comum. Qual é a probabilidade de as três tirarem <b>números diferentes</b>?',
+    options: ['5/9', '4/9', '5/54', '1/2', '2/3'],
+    answer: '5/9',
+    solution: `Resultados: 6 · 6 · 6 = 216. Todos diferentes: 6 · 5 · 4 = 120.<br>P = ${frac(120, 216)} = <b>${frac(5, 9)}</b>.<br>Cuidado: C(6, 3) = 20 casos daria ${frac(20, 216)} = ${frac(5, 54)}, mas aqui a ordem importa (quem tirou o quê).`,
+  },
+  {
+    id: 'prb-d12', revisada: false, skill: 'p-complementar', type: 'frac',
+    prompt: 'Num grupo de <b>3 pessoas</b>, cada uma nasceu num dia da semana qualquer (os 7 dias com a mesma chance). Qual é a probabilidade de <b>pelo menos duas</b> terem nascido no <b>mesmo dia da semana</b>?',
+    answer: '19/49',
+    solution: `Total: 7 · 7 · 7 = 343. Todos em dias diferentes: 7 · 6 · 5 = 210.<br>P(pelo menos duas iguais) = 1 − ${frac(210, 343)} = 1 − ${frac(30, 49)} = <b>${frac(19, 49)}</b>.`,
+  },
 ];

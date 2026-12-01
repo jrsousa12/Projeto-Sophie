@@ -27,4 +27,23 @@ export const CONFERE = {
   'prb-d4': () => chance(permutacoes(de(1, 5)), (f) => juntos(f, 1, 2)),
   'prb-d5': () => chance(sequencias(['V', 'F'], 5, true), (s) => s.filter((x) => x === 'V').length >= 4), // gabarito: tudo V
   'prb-d6': () => chance(sequencias(de(0, 9), 4), (s) => s.every((x) => x % 2 === 0)),
+  // 2º lote
+  'prb-b7': () => ['C', 'K'].flatMap((m) => dado.map((d) => [m, d])).length,
+  'prb-b8': () => chance([...Array(4).fill('morango'), ...Array(5).fill('uva'), ...Array(3).fill('limão')], (x) => x === 'limão'),
+  'prb-b9': () => chance(dado, (x) => x !== 6),
+  'prb-b10': () => chance(de(1, 8), (x) => x > 5),
+  'prb-b11': () => dado.filter((x) => x % 2 === 0 && x > 2).length,
+  'prb-b12': () => chance([...'MATEMATICA'], (c) => c === 'A'),
+  'prb-i7': () => chance(doisDados, ([a, b]) => a !== b),
+  'prb-i8': () => chance(moedas(4), (m) => m.includes('K')),
+  'prb-i9': () => chance(sequencias(de(1, 5), 2, true), (s) => s.every((x) => x > 3)), // 4–5 pretas
+  'prb-i10': () => chance([...Array(9).fill('óculos'), ...Array(21).fill('sem')], (x) => x === 'óculos'), // só o 2º B
+  'prb-i11': () => chance(de(1, 20), (x) => x % 2 === 0 || x % 5 === 0),
+  'prb-i12': () => chance(sequencias(de(1, 6), 2), ([a, b]) => (a <= 4) === (b <= 4)), // 1–4 pretas
+  'prb-d7': () => chance(grupos(de(1, 5), 2), ([a, b]) => (a + b) % 2 === 0),
+  'prb-d8': () => chance(permutacoes([...'AMIGO']), (a) => 'AIO'.includes(a[0]) && 'AIO'.includes(a[4])),
+  'prb-d9': () => chance(grupos(de(1, 8), 4), (g) => g.filter((x) => x > 5).length === 2), // 6–8 meninas
+  'prb-d10': () => chance(sequencias(de(1, 5), 3), ([a, b, c]) => a < b && b < c),
+  'prb-d11': () => chance(sequencias(dado, 3, true), ([a, b, c]) => a !== b && b !== c && a !== c),
+  'prb-d12': () => chance(sequencias(de(1, 7), 3, true), ([a, b, c]) => a === b || b === c || a === c),
 };

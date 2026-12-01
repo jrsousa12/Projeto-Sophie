@@ -73,7 +73,7 @@ for (const t of TRILHAS.filter((x) => x.ativa)) {
   }
 }
 assert.deepEqual(Object.keys(CONFERE).filter((id) => !ids.has(id)), [], 'conferência de questão que não existe');
-assert.ok(conferidas >= 54, `só ${conferidas} questões conferidas`);
+assert.ok(conferidas >= 108, `só ${conferidas} questões conferidas`);
 
 /* ---------------- sorteio: só as revisadas, inéditas primeiro ---------------- */
 const fake = (n) => Array.from({ length: n }, (_, i) => ({ id: `x${i}`, revisada: i % 2 === 0, prompt: `Banco ${i}`, type: 'num', answer: i }));

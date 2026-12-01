@@ -42,4 +42,46 @@ export const BANCO_BASICO = [
     answer: 240,
     solution: 'Número de ordens: 4! = 24.<br>Tempo: 24 · 10 = <b>240 segundos</b> (4 minutos).',
   },
+  // ---------- 2º lote (aguarda revisão do dono) ----------
+  {
+    id: 'fat-b7', revisada: false, skill: 'f-calculo', type: 'mc',
+    prompt: 'No jogo de perguntas da turma, a pergunta-relâmpago foi: <b>quanto vale 6!</b>? Qual resposta ganha o ponto?',
+    options: ['720', '21', '36', '120', '5.040'],
+    answer: '720',
+    solution: '6! = 6 · 5 · 4 · 3 · 2 · 1 = <b>720</b>.<br>Armadilhas: somar (6 + 5 + 4 + 3 + 2 + 1 = 21), fazer 6 · 6 = 36, ou parar antes (5! = 120) ou passar do ponto (7! = 5.040).',
+  },
+  {
+    id: 'fat-b8', revisada: false, skill: 'f-operacoes', type: 'mc',
+    prompt: 'Na lista de revisão, Sophie encontrou a conta <b>5! − 3!</b>. Qual é o resultado?',
+    options: ['114', '2', '126', '20', '6'],
+    answer: '114',
+    solution: '5! = 120 e 3! = 6.<br>120 − 6 = <b>114</b>.<br>Cuidado: (5 − 3)! = 2! = 2 não é a mesma coisa que 5! − 3!.',
+  },
+  {
+    id: 'fat-b9', revisada: false, skill: 'f-zero', type: 'mc',
+    prompt: 'Joana disse que “0! é zero, então <b>3! · 0!</b> dá zero”. Qual é o valor certo de 3! · 0!?',
+    options: ['6', '0', '3', '7', '1'],
+    answer: '6',
+    solution: 'Por definição, 0! = 1. Então 3! · 0! = 6 · 1 = <b>6</b>.<br>Joana errou porque achou que 0! = 0.',
+  },
+  {
+    id: 'fat-b10', revisada: false, skill: 'f-aplicacao', type: 'num',
+    prompt: 'Sophie tem <b>6 tarefas de casa diferentes</b> e vai fazer uma depois da outra. Em quantas ordens diferentes ela pode fazer as tarefas?',
+    answer: 720,
+    solution: '1ª tarefa: 6 opções; 2ª: 5; depois 4, 3, 2 e 1.<br>6! = 6 · 5 · 4 · 3 · 2 · 1 = <b>720</b>.',
+  },
+  {
+    id: 'fat-b11', revisada: false, skill: 'f-anagrama', type: 'mc',
+    prompt: 'Quantos anagramas (contando a própria palavra) podem ser formados com as letras da palavra <b>PRATO</b>?',
+    options: ['120', '25', '3.125', '60', '5'],
+    answer: '120',
+    solution: 'As 5 letras são diferentes: 5! = 5 · 4 · 3 · 2 · 1 = <b>120</b>.<br>Cuidado: 5⁵ = 3.125 deixaria repetir letras, e 5 · 5 = 25 não conta as ordens.',
+  },
+  {
+    id: 'fat-b12', revisada: false, skill: 'f-recursiva', type: 'mc',
+    prompt: 'Sabendo que <b>8! = 40.320</b>, Sophie quer descobrir 7! sem refazer a conta toda. Usando 8! = 8 · 7!, qual é o valor de 7!?',
+    options: ['5.040', '40.312', '4.480', '322.560', '5.760'],
+    answer: '5.040',
+    solution: '8! = 8 · 7!, então 7! = 40.320 ÷ 8 = <b>5.040</b>.<br>Erros comuns: subtrair 8 (40.312), dividir por 9 (4.480) ou por 7 (5.760), ou multiplicar por 8 (322.560).',
+  },
 ];

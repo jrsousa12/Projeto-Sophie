@@ -44,4 +44,45 @@ export const BANCO_BASICO = [
     answer: '1/2',
     solution: `Espaço amostral: {CC, CK, KC, KK} (C = cara, K = coroa), 4 casos.<br>Exatamente uma cara: CK e KC → P = ${frac(2, 4)} = <b>${frac(1, 2)}</b>.<br>Armadilha: pensar em “0, 1 ou 2 caras” como 3 casos igualmente prováveis (${frac(1, 3)}).`,
   },
+  // ---------- 2º lote (aguarda revisão do dono) ----------
+  {
+    id: 'prb-b7', revisada: false, skill: 'p-espaco', type: 'mc',
+    prompt: 'Num jogo, Sophie lança <b>uma moeda e um dado</b> ao mesmo tempo e anota os dois resultados (por exemplo, cara e 4). Quantos elementos tem o espaço amostral?',
+    options: ['12', '8', '36', '6', '2'],
+    answer: '12',
+    solution: 'A moeda tem 2 resultados e o dado tem 6. Cada resultado da moeda combina com cada um do dado.<br>2 · 6 = <b>12</b>.<br>Cuidado: somar (2 + 6 = 8) não lista os pares.',
+  },
+  {
+    id: 'prb-b8', revisada: false, skill: 'p-simples', type: 'frac',
+    prompt: 'Num saquinho há <b>4 balas de morango</b>, <b>5 de uva</b> e <b>3 de limão</b>, todas do mesmo tamanho. Sophie pega uma sem olhar. Qual é a probabilidade de ser de <b>limão</b>?',
+    answer: '1/4',
+    solution: `Total: 4 + 5 + 3 = 12 balas. De limão: 3.<br>P = ${frac(3, 12)} = <b>${frac(1, 4)}</b>.`,
+  },
+  {
+    id: 'prb-b9', revisada: false, skill: 'p-complementar', type: 'mc',
+    prompt: 'No jogo de tabuleiro, Sophie lança um dado comum e <b>perde a vez</b> se sair 6. Qual é a probabilidade de ela <b>não perder</b> a vez?',
+    options: ['5/6', '1/6', '1/5', '2/3', '1/2'],
+    answer: '5/6',
+    solution: `P(sair 6) = ${frac(1, 6)}. O complementar é não sair 6:<br>P = 1 − ${frac(1, 6)} = <b>${frac(5, 6)}</b>.<br>Cuidado: ${frac(1, 5)} compara “6” com “não 6” (1 contra 5), e não com o total.`,
+  },
+  {
+    id: 'prb-b10', revisada: false, skill: 'p-simples', type: 'mc',
+    prompt: 'Uma roleta tem <b>8 partes iguais</b>, numeradas de 1 a 8. Girando a roleta, qual é a probabilidade de parar num número <b>maior que 5</b>?',
+    options: ['3/8', '5/8', '1/2', '3/5', '1/8'],
+    answer: '3/8',
+    solution: `Maiores que 5: 6, 7 e 8 → 3 casos em 8.<br>P = <b>${frac(3, 8)}</b>.<br>Cuidado: ${frac(5, 8)} conta os números até 5; ${frac(3, 5)} divide pelos que não servem.`,
+  },
+  {
+    id: 'prb-b11', revisada: false, skill: 'p-eventos', type: 'mc',
+    prompt: 'No lançamento de um dado comum, considere o evento “sair um número <b>par e maior que 2</b>”. Quantos resultados formam esse evento?',
+    options: ['2', '3', '4', '1', '6'],
+    answer: '2',
+    solution: 'Pares: 2, 4, 6. Maiores que 2: 3, 4, 5, 6.<br>Os dois ao mesmo tempo (“e”): {4, 6} → <b>2</b> resultados.<br>Cuidado: o 2 é par, mas não é maior que 2.',
+  },
+  {
+    id: 'prb-b12', revisada: false, skill: 'p-simples', type: 'frac',
+    prompt: 'As letras da palavra <b>MATEMATICA</b> foram escritas em fichas, uma letra em cada ficha, e colocadas num saco. Sorteando uma ficha, qual é a probabilidade de sair a letra <b>A</b>?',
+    answer: '3/10',
+    solution: `São 10 fichas (uma por letra) e a letra A aparece 3 vezes.<br>P = <b>${frac(3, 10)}</b>.`,
+  },
 ];
