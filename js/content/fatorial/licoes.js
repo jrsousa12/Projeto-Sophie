@@ -7,7 +7,7 @@ export const LICOES = [
     titulo: 'O que é fatorial?',
     resumo: 'A definição de n! e de onde ela vem.',
     html: `
-<p>O <b>fatorial</b> de um número natural <i>n</i>, escrito <b>n!</b>, é a multiplicação de todos os números naturais de <i>n</i> até 1.</p>
+<p>O <b>fatorial</b> de um número natural <i>n</i>, escrito <b>n!</b>, é a multiplicação de todos os números naturais de <i>n</i> até 1 (para <i>n</i> ≥ 2). Os casos <b>0! = 1</b> e <b>1! = 1</b> são especiais: a gente vê por que na próxima lição.</p>
 <div class="formula">n! = n · (n − 1) · (n − 2) · … · 3 · 2 · 1</div>
 <h3>De onde vem essa ideia?</h3>
 <p>Imagine 3 livros (A, B e C) para arrumar em fila na estante. De quantas formas dá para fazer isso?</p>
