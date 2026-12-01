@@ -1,8 +1,18 @@
 /* App do professor: abas e formulário de tarefas (o resto vem de painel.css). */
-.abas { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; justify-content: center; padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--line); }
-.abas a { flex: 1; max-width: 200px; text-align: center; padding: 10px 8px; border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--muted); white-space: nowrap; }
-.abas a.ativo { background: #0f8a7e; color: #fff; }
-.form-tarefa fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 10px; margin: 0 0 12px; }
+/* identidade do professor: o mesmo tema da aluna, com o verde-azulado como cor de ação (versão sóbria) */
+.app-professor { --acao: #0f8a7e; --acao-2: #22b3a2; --acao-fundo: #0a5f57; --grade: rgba(15, 138, 126, .05); }
+.abas {
+  position: sticky; top: 8px; z-index: 5; display: flex; gap: 4px; justify-content: center;
+  width: min(calc(100% - 24px), 560px); margin: 8px auto 0; padding: 6px; border-radius: 20px;
+  background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--line); box-shadow: 0 10px 26px -12px rgba(20, 40, 60, .35);
+}
+.abas a {
+  flex: 1; max-width: 200px; text-align: center; padding: 10px 8px; border-radius: 15px;
+  font: 700 14px var(--display); text-decoration: none; color: var(--muted); white-space: nowrap; transition: background .2s, color .2s;
+}
+.abas a.ativo { background: linear-gradient(180deg, var(--acao-2), var(--acao)); color: #fff; box-shadow: 0 3px 0 var(--acao-fundo); }
+.form-tarefa fieldset { border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px 10px; margin: 0 0 12px; }
 .form-tarefa legend { font-weight: 700; padding: 0 4px; }
 .form-tarefa .opcao { display: inline-flex; align-items: center; gap: 6px; margin: 6px 14px 6px 0; }
 .form-tarefa .campo { display: block; font-weight: 700; margin-bottom: 12px; }
@@ -11,7 +21,7 @@
   border: 1px solid var(--line); background: var(--card); color: var(--ink); box-sizing: border-box; }
 .form-tarefa input[hidden] { display: none !important; }
 .form-tarefa textarea { min-height: 70px; resize: vertical; }
-.pronto { border: 2px solid var(--ok); }
+.pronto { border: 2px solid var(--ok); box-shadow: 0 14px 28px -18px var(--ok); }
 .pronto .link-tarefa { margin: 12px 0 8px; font-size: 13px; }
 .tarefas-p { list-style: none; padding: 0; margin: 0; }
 .tarefa-p { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
@@ -22,3 +32,4 @@
 .selo.ok { background: var(--ok-soft); } .selo.pend { background: var(--pri-soft); }
 .selo.atraso { background: var(--warn-soft); } .selo.env { background: var(--line); }
 .btn.mini { padding: 4px 10px; min-height: 0; font-size: 13px; }
+.app-professor input { accent-color: var(--acao); }

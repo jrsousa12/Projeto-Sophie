@@ -14,24 +14,54 @@
       location.replace('painel-professor/index.html' + location.hash);
     }
   </script>
+  <link rel="stylesheet" href="app-conta-comigo/css/tema.css">
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f5f3fb; color: #1f1a33; }
-    main { max-width: 520px; margin: 0 auto; padding: 32px 16px; }
-    h1 { font-size: 1.6rem; margin: 0 0 8px; }
-    p { color: #5b5670; }
-    a.cartao { display: flex; gap: 16px; align-items: center; margin: 16px 0; padding: 18px; background: #fff; border: 1px solid #e3def2; border-radius: 16px; color: inherit; text-decoration: none; }
-    a.cartao:hover, a.cartao:focus-visible { border-color: #6c4cf1; outline: 2px solid #6c4cf1; }
-    a.cartao img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
-    a.cartao strong { display: block; font-size: 1.1rem; margin-bottom: 2px; }
-    a.cartao span { color: #5b5670; font-size: .95rem; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--texto); color: var(--ink); background-color: var(--bg); min-height: 100vh;
+      background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    main { max-width: 540px; margin: 0 auto; padding: 24px 16px 40px; }
+    .lousa {
+      position: relative; overflow: hidden; color: #fff; text-align: center; padding: 30px 18px 24px; border-radius: 28px;
+      background: radial-gradient(120% 90% at 100% 0%, rgba(110, 80, 255, .55), transparent 55%), linear-gradient(160deg, var(--lousa2), var(--lousa1));
+      box-shadow: var(--shadow-forte);
+    }
+    .giz { position: absolute; white-space: nowrap; pointer-events: none; font-family: var(--mat); font-style: italic; color: rgba(255, 255, 255, .07); }
+    .logo {
+      position: relative; width: 80px; height: 80px; margin: 0 auto 12px; border-radius: 24px; display: grid; place-items: center;
+      font: italic 800 34px var(--mat); color: var(--ouro-ink);
+      background: linear-gradient(145deg, #fff4d6, var(--ouro-2) 55%, var(--ouro));
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, .15), 0 14px 30px -10px rgba(246, 185, 59, .8), inset 0 -4px 0 rgba(0, 0, 0, .12);
+    }
+    h1 { position: relative; font: 800 30px/1.2 var(--display); margin: 0 0 6px; letter-spacing: -.01em; }
+    .lousa p { position: relative; margin: 0; opacity: .85; }
+    a.cartao {
+      position: relative; display: flex; gap: 16px; align-items: center; margin: 14px 0; padding: 16px 18px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; color: inherit; text-decoration: none;
+      box-shadow: var(--shadow); transition: transform .12s;
+    }
+    a.cartao::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cor); }
+    a.cartao:active { transform: scale(.98); }
+    a.cartao:hover, a.cartao:focus-visible { border-color: var(--cor); outline: 2px solid var(--cor); }
+    a.cartao img { width: 60px; height: 60px; border-radius: 18px; flex: none; box-shadow: 0 8px 16px -8px var(--cor); }
+    a.cartao strong { display: block; font: 700 18px var(--display); margin-bottom: 2px; }
+    a.cartao span { color: var(--muted); font-size: .93rem; }
+    .seta { margin-left: auto; flex: none; font: 800 20px var(--display); color: var(--cor); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Conta Comigo</h1>
-    <p>Fatorial, combinações e probabilidade. Escolha o que deseja abrir.</p>
-    <a class="cartao" href="app-conta-comigo/"><img src="app-conta-comigo/icons/icon-192.png" alt=""><div><strong>App da aluna</strong><span>Lições, exercícios nos 3 níveis, jogos, Modo Chefão e tarefas do professor. Funciona sem internet depois do primeiro acesso.</span></div></a>
-    <a class="cartao" href="painel-professor/"><img src="painel-professor/icons/professor-192.png" alt=""><div><strong>App do professor</strong><span>Relatórios da aluna, tarefas pelo WhatsApp e lista ou prova para imprimir.</span></div></a>
+    <section class="lousa">
+      <span class="giz" style="top:10px;left:18px;font-size:16px">P(A) = n(A) / n(Ω)</span>
+      <span class="giz" style="bottom:-4px;right:-6px;font-size:30px;transform:rotate(-6deg)">n! = n·(n−1)!</span>
+      <div class="logo">n!</div>
+      <h1>Conta Comigo</h1>
+      <p>Fatorial, combinações e probabilidade. Escolha o que deseja abrir.</p>
+    </section>
+    <a class="cartao" href="app-conta-comigo/" style="--cor: #6c4cf1"><img src="app-conta-comigo/icons/icon-192.png" alt=""><div><strong>App da aluna</strong><span>Lições, exercícios nos 3 níveis, jogos, Modo Chefão e tarefas do professor. Funciona sem internet depois do primeiro acesso.</span></div><b class="seta" aria-hidden="true">›</b></a>
+    <a class="cartao" href="painel-professor/" style="--cor: #0f8a7e"><img src="painel-professor/icons/professor-192.png" alt=""><div><strong>App do professor</strong><span>Relatórios da aluna, tarefas pelo WhatsApp e lista ou prova para imprimir.</span></div><b class="seta" aria-hidden="true">›</b></a>
   </main>
 </body>
 </html>
