@@ -19,7 +19,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Varredura do código: `npm run varrer` (segredos, e-mails, conflitos, `console.log`, links quebrados, espaços; `-- --corrigir` arruma espaços e última linha; detalhes em `relatorios/varredura.md`)
   - Build: não há (o site publicado é montado por `ferramentas/montar-site.sh`)
 - **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` do `sw.js`, `CATALOGO.md`, `icons/*.png` e `icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
-- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`.
+- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Em andamento: **banco de questões sem repetição** (Etapa 1: memória do que a aluna viu; Etapa 2: ampliar tipos com poucas versões, meta 15+).
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
@@ -41,14 +41,14 @@ js/fracao.js                 respostas em fração (equivalentes, decimal e %)
 js/store.js                  estado, XP, medalhas, caderno de erros, relatório
 js/util.js                   fatorial, combinação, frações em HTML, base64url…
 js/backup.js, ondeparou.js   cópia de segurança (código CC…) / rodada em andamento
-js/treino.js                 escolha do treino inteligente (função pura, testada no Node)
-js/chefao.js                 Modo Chefão: sorteio, correção no fim e relógio (telas: telas/chefao*.js; painel: painel-chefao.js)
+js/treino.js                 escolha do treino inteligente: TAMANHO = 15 questões (função pura, testada no Node)
+js/chefao.js                 Modo Chefão: 15 questões (5 por trilha, 1/2/2 por nível) em 25 min, vence com 75%; sorteio, correção no fim e relógio (telas: telas/chefao*.js; painel: painel-chefao.js)
 js/ajustes.js, sons.js       letra, tema, sons e vibração (preferências do aparelho)
 js/instalar.js, atualizar.js botão Instalar / service worker e aviso de versão nova
 js/imprimir.js               folha para imprimir
-js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (+ CLAUDE.md)
+js/content/                  trilhas: index.js, sessao.js, <trilha>.js + pasta <trilha>/ (exercicios-*.js e novas-*.js; + CLAUDE.md)
 js/games/*.js                jogos (recebem ctx = { app, St, toast, checar, setCleanup })
-tests/                       um teste por assunto, ajudantes/, mapa.json e rodar.js
+tests/                       um teste por assunto, ajudantes/ (conferePorGerador, avaliar, anagramas…), mapa.json e rodar.js
 ferramentas/                 motores: teoria (+ fichas/), offline, catalogo, icones, varrer, preparar, montar-site.sh
 .github/workflows/           conferência a cada envio e publicação no Pages
 HISTORICO.md / PLANO.md      feito / a fazer (NOTAS.md: decisões)
@@ -56,8 +56,11 @@ sw.js, manifest.json, icons/
 ```
 
 ## Planejamento
-- **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais e ferramentas do projeto).
-- **A fazer**: `PLANO.md` (por ora, só ideias para depois).
+- **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
+- **A fazer**: `PLANO.md` — banco de questões sem repetição:
+  - Etapa 1: `js/memoria.js`, chave `conta-comigo-vistas` (fora do progresso); `criarSessao` prefere inéditas e só repete ao esgotar o tipo; vale para prática, Treino e Chefão (não para caderno de erros nem impressão). ⏸️ dono testa.
+  - Etapa 2: motor `npm run variedade` (`relatorios/variedade.md`); 35 tipos com ≤8 versões sobem para 15+ (Fatorial primeiro, ⏸️, depois Combinações e Probabilidade).
+  - Depois: banco escrito à mão (adiado).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
 ---
