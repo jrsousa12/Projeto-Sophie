@@ -28,7 +28,7 @@ const item = (id, q, explicacao) => ({
   explicacao: plain(explicacao || ''),
 });
 
-// Junta as questões de múltipla escolha: teste rápido das lições + amostras dos geradores.
+// Junta as questões de múltipla escolha: teste rápido das lições + amostras dos geradores + banco à mão.
 export function coletar(trilha) {
   const itens = [];
   for (const l of trilha.licoes) itens.push(item(`${trilha.id}/${l.id}`, l.check, l.check.solution));
@@ -45,6 +45,10 @@ export function coletar(trilha) {
         }
       }
     }
+  }
+  // Banco à mão (Proposta A): todas as de múltipla escolha, aprovadas ou não.
+  for (const nivel of ['basico', 'intermediario', 'dificil']) {
+    for (const q of trilha.banco?.[nivel] || []) if (q.type === 'mc') itens.push(item(`${trilha.id}/banco/${q.id}`, q, q.solution));
   }
   return itens;
 }

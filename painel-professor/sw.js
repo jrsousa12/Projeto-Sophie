@@ -1,6 +1,6 @@
 // Service worker do app do professor: guarda os arquivos para funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'cc-professor-v2';
+const CACHE = 'cc-professor-v3';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -20,6 +20,9 @@ const ARQUIVOS = [
   'icons/professor.svg',
   '../app-conta-comigo/css/base.css',
   '../app-conta-comigo/js/content/combinacoes.js',
+  '../app-conta-comigo/js/content/combinacoes/banco-basico.js',
+  '../app-conta-comigo/js/content/combinacoes/banco-dificil.js',
+  '../app-conta-comigo/js/content/combinacoes/banco-intermediario.js',
   '../app-conta-comigo/js/content/combinacoes/exercicios-base.js',
   '../app-conta-comigo/js/content/combinacoes/exercicios-dificil.js',
   '../app-conta-comigo/js/content/combinacoes/licoes.js',
@@ -28,6 +31,9 @@ const ARQUIVOS = [
   '../app-conta-comigo/js/content/combinacoes/novas-intermediario.js',
   '../app-conta-comigo/js/content/combinacoes/situacoes.js',
   '../app-conta-comigo/js/content/fatorial.js',
+  '../app-conta-comigo/js/content/fatorial/banco-basico.js',
+  '../app-conta-comigo/js/content/fatorial/banco-dificil.js',
+  '../app-conta-comigo/js/content/fatorial/banco-intermediario.js',
   '../app-conta-comigo/js/content/fatorial/exercicios-base.js',
   '../app-conta-comigo/js/content/fatorial/exercicios-dificil.js',
   '../app-conta-comigo/js/content/fatorial/jogos.js',
@@ -37,6 +43,9 @@ const ARQUIVOS = [
   '../app-conta-comigo/js/content/fatorial/novas-intermediario.js',
   '../app-conta-comigo/js/content/index.js',
   '../app-conta-comigo/js/content/probabilidade.js',
+  '../app-conta-comigo/js/content/probabilidade/banco-basico.js',
+  '../app-conta-comigo/js/content/probabilidade/banco-dificil.js',
+  '../app-conta-comigo/js/content/probabilidade/banco-intermediario.js',
   '../app-conta-comigo/js/content/probabilidade/exercicios-base.js',
   '../app-conta-comigo/js/content/probabilidade/exercicios-dificil.js',
   '../app-conta-comigo/js/content/probabilidade/licoes.js',

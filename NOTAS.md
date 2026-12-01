@@ -32,4 +32,4 @@ Memória do projeto (protocolo-token, seção 8): decisões tomadas e pendência
 
 ## Dicas e alertas guardados
 - `js/store.js` com 269 linhas (limite 300): na próxima vez que precisar crescer, propor a divisão antes de editar.
-- Banco escrito à mão (Proposta A) é outro assunto: começar numa conversa nova (`/clear` antes).
+- Banco à mão: 5 alternativas só nele (o resto do app segue com 4); não entra no Treino, nas tarefas nem na lista para imprimir, por ora. Aprovar = trocar `revisada: false` por `true` no arquivo, a pedido do dono.

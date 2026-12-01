@@ -77,3 +77,9 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 - **`app-conta-comigo/`** (aluna) e **`painel-professor/`** (professor), cada um com página, manifesto, ícone, modo offline (`sw.js`) e CSS próprios. O professor lê as trilhas da pasta da aluna (uma cópia só do conteúdo).
 - **Página de entrada** na raiz com os dois cartões. Endereços antigos continuam valendo: `painel.html`, `professor/` e `imprimir.html` levam ao professor; links de tarefa e o app da aluna já instalado abrem direto o app dela; o `sw.js` da raiz só apaga o cache antigo.
 - Motores e testes ajustados às duas pastas (lista offline por app, ícones por app, montagem do site). O `tests/professor-navegador.test.cjs` confere também os endereços antigos, a página de entrada e os 2 apps abrindo sem internet.
+
+### ✅ Banco de questões escritas à mão — Proposta A, 1º lote (01/12/2026)
+- **54 questões fixas** no estilo ENEM (situações do dia a dia, uma com tabela): 6 por nível em cada trilha, em `js/content/<trilha>/banco-<nível>.js`. Múltipla escolha com **5 alternativas** (erradas = erros típicos) ou resposta numérica/fração, sempre com resolução comentada.
+- **Só entram as aprovadas** (`revisada: true`). Na prática de cada nível, **1 ou 2 por rodada** de 10; no Chefão, **1 por trilha** (`js/banco.js`). A memória prefere as inéditas.
+- **Revisão do dono**: `npm run banco` gera `relatorios/banco.md` (enunciado, alternativas A–E, gabarito e resolução). Também roda no `npm run preparar`.
+- **Conferência**: `tests/banco.test.js` refaz cada gabarito por **força bruta** (lista todos os casos, sem fórmula; `tests/banco/<trilha>.js` e `tests/ajudantes/contagem.js`), confere 5 alternativas distintas e que nenhuma errada também esteja certa. O motor de teoria passou a olhar as alternativas do banco.

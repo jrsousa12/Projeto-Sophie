@@ -1,6 +1,6 @@
 // Service worker do app da aluna: guarda os arquivos para funcionar offline.
 // Estratégia "rede primeiro": pega a versão nova quando há internet.
-const CACHE = 'cc-aluna-v2';
+const CACHE = 'cc-aluna-v3';
 const ARQUIVOS = [
   './',
   'index.html',
@@ -14,7 +14,11 @@ const ARQUIVOS = [
   'js/app.js',
   'js/atualizar.js',
   'js/backup.js',
+  'js/banco.js',
   'js/chefao.js',
+  'js/content/combinacoes/banco-basico.js',
+  'js/content/combinacoes/banco-dificil.js',
+  'js/content/combinacoes/banco-intermediario.js',
   'js/content/combinacoes/exercicios-base.js',
   'js/content/combinacoes/exercicios-dificil.js',
   'js/content/combinacoes/jogos.js',
@@ -24,6 +28,9 @@ const ARQUIVOS = [
   'js/content/combinacoes/novas-intermediario.js',
   'js/content/combinacoes/situacoes.js',
   'js/content/combinacoes.js',
+  'js/content/fatorial/banco-basico.js',
+  'js/content/fatorial/banco-dificil.js',
+  'js/content/fatorial/banco-intermediario.js',
   'js/content/fatorial/exercicios-base.js',
   'js/content/fatorial/exercicios-dificil.js',
   'js/content/fatorial/jogos.js',
@@ -33,6 +40,9 @@ const ARQUIVOS = [
   'js/content/fatorial/novas-intermediario.js',
   'js/content/fatorial.js',
   'js/content/index.js',
+  'js/content/probabilidade/banco-basico.js',
+  'js/content/probabilidade/banco-dificil.js',
+  'js/content/probabilidade/banco-intermediario.js',
   'js/content/probabilidade/exercicios-base.js',
   'js/content/probabilidade/exercicios-dificil.js',
   'js/content/probabilidade/licoes.js',

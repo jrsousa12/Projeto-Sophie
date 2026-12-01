@@ -2,6 +2,7 @@
 // e a prova em andamento, guardada fora do progresso (chave conta-comigo-chefao).
 import { shuffle } from './util.js';
 import { corrigir } from './quiz.js';
+import { umDoBanco } from './banco.js';
 
 export const TEMPO = 25 * 60; // segundos
 export const POR_NIVEL = { basico: 1, intermediario: 2, dificil: 2 }; // por trilha
@@ -11,15 +12,18 @@ export const XP_BONUS = 50;
 
 // Sorteia a prova: em cada trilha ativa, 1 básica, 2 intermediárias e 2 difíceis.
 // Questões passo a passo ficam de fora (elas corrigem cada passo na hora).
-// Com `memoria`, prefere questões que a aluna ainda não viu.
+// Com `memoria`, prefere questões que a aluna ainda não viu. 1 por trilha vem do banco à mão.
 // As alternativas já saem embaralhadas, para a ordem não mudar ao voltar na questão.
 export function montarProva(trilhas, memoria = null) {
   const qs = [];
   for (const t of trilhas.filter((x) => x.ativa)) {
+    let daTrilha = [];
     for (const [nivel, n] of Object.entries(POR_NIVEL)) {
       const simples = t.sessao(nivel, n + 6, memoria).filter((q) => q.type !== 'steps');
-      qs.push(...simples.slice(0, n));
+      daTrilha.push(...simples.slice(0, n));
     }
+    daTrilha = umDoBanco(daTrilha, t, memoria); // 1 questão do banco à mão (se houver revisadas)
+    qs.push(...daTrilha);
   }
   return shuffle(qs).map((q) => (q.options ? { ...q, options: shuffle(q.options) } : q));
 }

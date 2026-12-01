@@ -10,6 +10,7 @@
     "test:navegador": "node tests/navegador.test.cjs",
     "teoria": "node ferramentas/teoria.js",
     "variedade": "node ferramentas/variedade.js",
+    "banco": "node ferramentas/banco.js",
     "offline": "node ferramentas/offline.js",
     "catalogo": "node ferramentas/catalogo.js",
     "icones": "node ferramentas/icones.cjs",

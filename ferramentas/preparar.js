@@ -10,6 +10,7 @@ const ETAPAS = [
   ['Catálogo', so(['ferramentas/catalogo.js'])],
   ['Ícones', ['ferramentas/icones.cjs', '--conferir']],
   ['Motor de teoria', ['ferramentas/teoria.js']],
+  ['Banco à mão (relatório de revisão)', ['ferramentas/banco.js']],
   ['Varredura do código', ['ferramentas/varrer.js']],
   ['Todos os testes', ['tests/rodar.js', '--tudo']],
 ];

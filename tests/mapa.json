@@ -13,7 +13,8 @@
     "ferramentas.test.js",
     "varrer.test.js",
     "memoria.test.js",
-    "tarefas.test.js"
+    "tarefas.test.js",
+    "banco.test.js"
   ],
   "mapa": {
     "app-conta-comigo/js/fracao.js": [
@@ -29,27 +30,32 @@
       "recursos-navegador.test.cjs"
     ],
     "app-conta-comigo/js/content/probabilidade": [
+      "banco.test.js",
       "ferramentas.test.js",
       "probabilidade.test.js",
       "teoria.test.js"
     ],
     "app-conta-comigo/js/content/fatorial": [
+      "banco.test.js",
       "fatorial.test.js",
       "ferramentas.test.js",
       "teoria.test.js"
     ],
     "app-conta-comigo/js/content/combinacoes": [
+      "banco.test.js",
       "combinacoes.test.js",
       "ferramentas.test.js",
       "teoria.test.js"
     ],
     "app-conta-comigo/js/content/sessao.js": [
+      "banco.test.js",
       "combinacoes.test.js",
       "fatorial.test.js",
       "memoria.test.js",
       "probabilidade.test.js"
     ],
     "app-conta-comigo/js/content/index.js": [
+      "banco.test.js",
       "chefao.test.js",
       "combinacoes.test.js",
       "fatorial.test.js",
@@ -219,6 +225,7 @@
       "ferramentas.test.js"
     ],
     "app-conta-comigo/js/chefao.js": [
+      "banco.test.js",
       "chefao-navegador.test.cjs",
       "chefao.test.js",
       "memoria.test.js"
@@ -235,6 +242,7 @@
       "navegador.test.cjs"
     ],
     "app-conta-comigo/js/memoria.js": [
+      "banco.test.js",
       "chefao-navegador.test.cjs",
       "memoria.test.js",
       "navegador.test.cjs",
@@ -276,6 +284,20 @@
     ],
     "app-conta-comigo/manifest.json": [
       "estrutura.test.js"
+    ],
+    "app-conta-comigo/js/banco.js": [
+      "banco.test.js",
+      "chefao.test.js",
+      "chefao-navegador.test.cjs"
+    ],
+    "tests/banco": [
+      "banco.test.js"
+    ],
+    "tests/ajudantes/contagem.js": [
+      "banco.test.js"
+    ],
+    "ferramentas/banco.js": [
+      "banco.test.js"
     ]
   }
 }

@@ -6,6 +6,7 @@ import { St, S, app, checar, pipoca, topbar, barra, definirGuarda } from './comu
 import { salvarRodada, lerRodada, limparRodada } from '../ondeparou.js';
 import { avisar } from '../sons.js';
 import { lerMemoria, marcarVistas } from '../memoria.js';
+import { comBanco } from '../banco.js';
 import { conferirMetas } from './tarefas.js';
 
 
@@ -96,6 +97,12 @@ export function oferecerContinuar(id, opcoes, nova) {
   return true;
 }
 
+// 10 questões geradas, com 1 ou 2 do banco à mão (só as revisadas pelo dono).
+function comPraticaBanco(t, nivel) {
+  const mem = lerMemoria();
+  return comBanco(t.sessao(nivel, 10, mem), t, nivel, mem);
+}
+
 export function telaPratica(tid, nivel, novo) {
   const t = getTrilha(tid);
   if (!t?.ativa || !NIVEIS[nivel]) return (location.hash = '#/');
@@ -106,7 +113,7 @@ export function telaPratica(tid, nivel, novo) {
     refazer: () => telaPratica(tid, nivel, true),
   };
   const id = `pratica/${tid}/${nivel}`;
-  const comecar = () => rodarSessao({ ...opcoes, id, qs: t.sessao(nivel, 10, lerMemoria()) });
+  const comecar = () => rodarSessao({ ...opcoes, id, qs: comPraticaBanco(t, nivel) });
   if (novo || !oferecerContinuar(id, opcoes, comecar)) comecar();
 }
 

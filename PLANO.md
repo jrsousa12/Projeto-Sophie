@@ -14,13 +14,10 @@ Ao concluir uma etapa: tirar daqui e resumir no `HISTORICO.md`.
 ## ✅ Apps separados (01/12/2026, ramo `apps-separados`; falta publicar e o dono testar)
 - ⏸️ Dono testa: abrir a página de entrada, instalar os 2 apps e conferir que o ícone antigo da aluna abre o app dela.
 
-## 📝 Proposta A — Banco de questões escritas à mão (aprovada em 01/12/2026: 5 alternativas, 54 questões no 1º lote) — próxima
-Questões fixas, com contexto do dia a dia no estilo ENEM/vestibular, escritas pelo Claude e **revisadas pelo dono** antes de entrarem no app.
-1. **Arquivos**: `js/content/<trilha>/banco-<nível>.js` (9 arquivos, abaixo de 200 linhas). Cada questão no formato de sempre + `id` fixo e `revisada: false`.
-2. **Primeiro lote**: 6 por nível em cada trilha = **54 questões** (texto mais longo, com tabela ou situação; múltipla escolha com 5 alternativas como no ENEM, ou resposta numérica).
-3. **Revisão do dono**: motor `npm run banco` gera `relatorios/banco.md` (enunciado, alternativas, gabarito e resolução, fácil de ler). O dono marca o que aprova; só entram no app as `revisada: true`.
-4. **Onde aparecem**: na prática de cada nível, **1 ou 2 por rodada** de 10; no Chefão, 1 por trilha. A memória evita repetir enquanto houver inéditas.
-5. **Conferência**: o teste refaz a conta de cada resposta (força bruta), confere 5 alternativas distintas e o motor de teoria olha as erradas.
+## ✅ Proposta A — Banco à mão, 1º lote (01/12/2026; ⏸️ falta o dono revisar)
+- 54 questões prontas (6 por nível em cada trilha), todas com `revisada: false`: **ainda não aparecem no app**.
+- ⏸️ Dono revisa: abrir `relatorios/banco.md` (gerado por `npm run banco`) e dizer os códigos aprovados (ex.: "aprovo fat-b1, fat-b2") ou o que mudar. Só as aprovadas entram (1 ou 2 por rodada de prática; 1 por trilha no Chefão).
+- Depois: 2º lote, se o dono gostar.
 
 ## 💡 Ideias para depois
 - Sincronização em tempo real do painel, o que exigiria um backend.

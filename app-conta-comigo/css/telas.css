@@ -62,6 +62,8 @@
 .tabela th, .tabela td { border: 1px solid var(--line); padding: 4px 18px; text-align: center; }
 .tabela th { background: var(--pri-soft); }
 .tabela-dados th, .tabela-dados td { padding: 3px 7px; }
+.q-prompt .tabela { font-size: 16px; max-width: 100%; }
+.q-prompt .tabela th, .q-prompt .tabela td { padding: 4px 10px; }
 .check-title { margin-bottom: 10px; font-size: 17px; }
 
 /* questão */

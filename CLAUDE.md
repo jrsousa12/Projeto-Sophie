@@ -14,13 +14,14 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
   - Durante a tarefa: `npm run test:mudou` (só os testes ligados ao que mudou, pelo `tests/mapa.json`)
   - Antes de enviar: `npm run preparar` (comando único: lista offline, catálogo, ícones, motor de teoria, varredura e todos os testes, inclusive os 4 de navegador; cerca de 2 minutos). `npm run conferir` faz o mesmo sem mudar arquivos (é o que o GitHub roda). Só os testes: `npm run test:tudo` (`FOTOS=pasta` salva capturas)
   - Motor de teoria: `npm run teoria` (confere as alternativas de múltipla escolha com as fichas; resumo aqui, detalhes em `relatorios/teoria.md`)
+  - Banco à mão: `npm run banco` (relatório de revisão do dono em `relatorios/banco.md`: enunciado, alternativas, gabarito e resolução; só as `revisada: true` entram no app)
   - Motor de variedade: `npm run variedade` (quantas versões diferentes cada tipo de questão gera; meta 15+; detalhes em `relatorios/variedade.md`)
   - Gerados: `npm run offline` (lista do `sw.js` de cada app; o do professor inclui os arquivos da aluna que ele importa), `npm run catalogo` (`CATALOGO.md`), `npm run icones` (PNG de `app-conta-comigo/icons/icon.svg` e `painel-professor/icons/professor.svg`; `npm run preparar` avisa se um SVG mudou)
   - Trilha nova: `npm run nova-trilha -- <id> "Título"` (cria os arquivos a partir de `ferramentas/moldes/trilha/`, com exemplos `[MODELO]`, o teste e a entrada no mapa)
   - Varredura do código: `npm run varrer` (segredos, e-mails, conflitos, `console.log`, links quebrados, espaços; `-- --corrigir` arruma espaços e última linha; detalhes em `relatorios/varredura.md`)
   - Build: não há (o site publicado é montado por `ferramentas/montar-site.sh`)
 - **Convenções**: as regras de conteúdo (questões, lições, trilha nova, XP) ficam em `app-conta-comigo/js/content/CLAUDE.md`. **Gerados, não editar à mão**: lista `ARQUIVOS` de `app-conta-comigo/sw.js` e `painel-professor/sw.js`, `CATALOGO.md`, `<app>/icons/*.png` e `<app>/icons/origem.txt`, `relatorios/` (a trava `.claude/hooks/trava-gerados.sh` bloqueia edição à mão). Para saber o que já existe, ler `CATALOGO.md` antes de abrir os arquivos de conteúdo.
-- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); apps separados (aluna e professor) como no projeto do 9º ano; Proposta A (banco à mão) aprovada, é a próxima.
+- **Próximas tarefas**: ver `PLANO.md` e as pendências em `NOTAS.md`. Banco sem repetição feito (aguarda o dono testar); apps separados (aluna e professor) como no projeto do 9º ano; Proposta A (banco à mão): 1º lote de 54 pronto, aguarda a revisão do dono.
 - **Público**: o dono é professor e não programa; explicar em português simples.
 - **Idioma**: responder sempre em português do Brasil (PT-BR), inclusive resumos, avisos e mensagens de commit. Todo o texto do app também é em PT-BR, com tom leve e encorajador e o mascote Pipoca 🐶.
 
@@ -43,6 +44,7 @@ app-conta-comigo/            APP DA ALUNA: index.html, manifest.json, sw.js, ico
   js/backup.js, ondeparou.js cópia de segurança (código CC…) / rodada em andamento
   js/memoria.js              questões já vistas (o sorteio prefere inéditas; prática, Treino e Chefão)
   js/treino.js               treino inteligente: TAMANHO = 15 questões (função pura, testada no Node)
+  js/banco.js                banco à mão: 1–2 por rodada de prática, 1 por trilha no Chefão (só as revisadas)
   js/chefao.js               Modo Chefão: 15 questões (5 por trilha, 1/2/2) em 25 min, vence com 75% (telas: telas/chefao*.js)
   js/tarefas.js              tarefas do professor (lista ou meta, link #t=...): lógica pura usada pelos dois apps
   js/ajustes.js, sons.js     letra, tema, sons e vibração
@@ -59,7 +61,7 @@ HISTORICO.md / PLANO.md      feito / a fazer (NOTAS.md: decisões)
 
 ## Planejamento
 - **Feito**: `HISTORICO.md` (Fases 1, 2 e 3 — inclusive o Modo Chefão —, recursos gerais, ferramentas e, em 01/12/2026, mais variedade: 99 tipos de questão, 33/32/34 por trilha; Treino e Chefão com 15).
-- **A fazer**: `PLANO.md` — testes do dono (app do professor e apps separados); depois, banco escrito à mão (Proposta A, aprovada).
+- **A fazer**: `PLANO.md` — testes do dono (app do professor e apps separados) e revisão do banco à mão (1º lote, 54 questões).
 - **Decisões**: `NOTAS.md`. Ler só o arquivo que a tarefa pede.
 
 ---
@@ -103,7 +105,7 @@ HISTORICO.md / PLANO.md      feito / a fazer (NOTAS.md: decisões)
 
 ## 8. Motores e Automações
 Motor = script que faz o trabalho pesado e devolve só um resumo curto. Propor ao dono antes, registrar em "Comandos úteis" (seção 0) e manter pequeno (seção 1).
-- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de variedade** (`ferramentas/variedade.js`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados (com conferência); **molde de trilha nova** (`ferramentas/nova-trilha.js` + `ferramentas/moldes/trilha/`); **trava dos gerados**; **comando único** `npm run preparar` (e `npm run conferir`); **varredura do código** (`ferramentas/varrer.js`); **conferência e publicação no GitHub** (`.github/workflows/publicar.yml` + `ferramentas/montar-site.sh`, versão do cache pela impressão digital do site); **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
+- **Já existem**: validador de conteúdo por trilha (`tests/<trilha>.test.js`, com conferência independente das respostas); validador de estrutura (`tests/estrutura.test.js`); teste de navegador (`tests/navegador.test.cjs`); testes seletivos (`tests/mapa.json` + `tests/rodar.js`); **motor de variedade** (`ferramentas/variedade.js`); **motor do banco à mão** (`ferramentas/banco.js` + conferência por força bruta em `tests/banco/`); **motor de teoria** (`ferramentas/teoria.js` + `ferramentas/fichas/<trilha>.json`; calibrar = editar a ficha; o app embaralha as alternativas); **lista offline**, **catálogo** e **ícones** gerados (com conferência); **molde de trilha nova** (`ferramentas/nova-trilha.js` + `ferramentas/moldes/trilha/`); **trava dos gerados**; **comando único** `npm run preparar` (e `npm run conferir`); **varredura do código** (`ferramentas/varrer.js`); **conferência e publicação no GitHub** (`.github/workflows/publicar.yml` + `ferramentas/montar-site.sh`, versão do cache pela impressão digital do site); **barra de contexto** (`.claude/settings.json` + `.claude/hooks/barra-contexto.sh`).
 - **Não precisa (por ora)**: motor de item único e trava de leitura, porque não há dados em linhas enormes.
 - **Tipos que valem a pena**: comando único de build; validador/auditor; gerador de conteúdo; motor de teoria e de cálculo com uma ficha por área (`motor-teoria.md`); moldes e kit de peças; catálogo/índice; extrator de dados; motor de item único (`motor-questao.md`); correção em lote; gerados automáticos (nunca editar à mão); revisão em lote (capturas de muitas telas de uma vez); memória do projeto (`NOTAS.md`; acima de ~150 linhas, mover o que já foi feito para um histórico).
 - **Testes guardados**: todo teste criado numa tarefa vira arquivo permanente, um por assunto (ex.: `tests/<assunto>.test.js`). Antes de criar, procurar um teste existente e ampliá-lo.

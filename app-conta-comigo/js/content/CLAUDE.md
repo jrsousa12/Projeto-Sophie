@@ -16,6 +16,12 @@ Os caminhos `js/...` daqui são dentro de `app-conta-comigo/` (o app do professo
 - Além de `exercicios-base.js` e `exercicios-dificil.js`, cada trilha tem `novas-basico.js`, `novas-intermediario.js` e `novas-dificil.js` (5 tipos cada). O `js/content/<trilha>.js` junta tudo em `GERADORES`.
 - Tipo novo: conferência independente em `tests/<trilha>.test.js` via `conferePorGerador()` (o teste falha se um gerador ficar sem conferência).
 
+## Banco à mão (Proposta A)
+- Arquivos `<trilha>/banco-basico.js`, `banco-intermediario.js`, `banco-dificil.js`; o `<trilha>.js` exporta `BANCO` e o `index.js` o liga à trilha (`banco`).
+- Questão fixa: `{ id: 'fat-b1', revisada: false, skill, type: 'mc' | 'num' | 'frac', prompt, options?, answer, solution }`. Prefixos `fat`/`cmb`/`prb` + `b`/`i`/`d`.
+- Múltipla escolha com **5 alternativas** (estilo ENEM), erradas = erros típicos. Tabela no enunciado: `<table class="tabela">`.
+- Questão nova precisa de conferência por força bruta em `tests/banco/<trilha>.js` (o teste falha sem ela). Só aparece no app com `revisada: true` (aprovação do dono via `npm run banco`).
+
 ## Lição
 ```js
 { id, titulo, resumo, html, check }
