@@ -84,4 +84,13 @@ try {
   assert.ok(wf.includes('npm run conferir') && wf.includes('montar-site.sh') && wf.includes('playwright@'), 'workflow sem conferir, montar-site ou Playwright');
 } finally { rmSync(site, { recursive: true, force: true }); }
 
-console.log('OK ferramentas: barra, trava dos gerados, lista offline, catálogo, ícones, molde de trilha e site publicado em dia.');
+// Relatório das lições: roda, conta as 18 e mostra cartões, perguntas e colinha.
+{
+  const r = rodar('node', ['ferramentas/licoes.js']);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Lições: 18,/);
+  const md = readFileSync(join(raiz, 'relatorios/licoes.md'), 'utf8');
+  for (const trecho of ['### f1 ·', '**Cartão 1', '← **certa**', '**📌 Colinha**', '✅ Teste rápido']) assert.ok(md.includes(trecho), `licoes.md sem ${trecho}`);
+}
+
+console.log('OK ferramentas: relatório das lições, barra, trava dos gerados, lista offline, catálogo, ícones, molde de trilha e site publicado em dia.');

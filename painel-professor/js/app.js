@@ -9,9 +9,9 @@ function rota() {
   if (h.startsWith('#r=')) {
     abrirRelatorios(h);
     history.replaceState(null, '', '#/relatorios');
-  } else if (h === '#/tarefas') telaTarefas();
+  } else if (h.startsWith('#/tarefas')) telaTarefas(h);
   else render();
-  const aba = location.hash === '#/tarefas' ? 'tarefas' : 'relatorios';
+  const aba = location.hash.startsWith('#/tarefas') ? 'tarefas' : 'relatorios';
   abas.forEach((a) => a.classList.toggle('ativo', a.dataset.aba === aba));
   window.scrollTo(0, 0);
 }

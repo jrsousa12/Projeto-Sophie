@@ -32,6 +32,7 @@ const item = (id, q, explicacao) => ({
 export function coletar(trilha) {
   const itens = [];
   for (const l of trilha.licoes) itens.push(item(`${trilha.id}/${l.id}`, l.check, l.check.solution));
+  for (const l of trilha.licoes) (l.cartoes || []).filter((c) => c.pergunta).forEach((c, i) => itens.push(item(`${trilha.id}/${l.id}/p${i + 1}`, c.pergunta, c.pergunta.solution)));
   const vistos = new Set();
   for (const nivel of ['basico', 'intermediario', 'dificil']) {
     for (let i = 0; i < AMOSTRAS; i++) {

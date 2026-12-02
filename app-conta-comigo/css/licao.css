@@ -1,0 +1,75 @@
+/* Lição em cartões (js/telas/licao.js). Cores em tema.css. */
+.lc-topo { margin: 4px 2px 12px; }
+.lc-titulo { font-size: 22px; margin-bottom: 10px; }
+.lc-barra { display: flex; gap: 4px; }
+.lc-barra span { flex: 1; height: 8px; border-radius: 99px; background: var(--line); transition: background .25s; }
+.lc-barra span.on { background: var(--pri); }
+.lc-conta { margin: 6px 0 0; }
+
+.lc-cartao { min-height: 220px; }
+.lc-cartao.entra { animation: lc-entra .28s ease-out; }
+@keyframes lc-entra { from { opacity: 0; transform: translateX(18px); } }
+.lc-cartao > :first-child { margin-top: 0; }
+.lc-rotulo { font-size: 18px; margin: 0 0 10px; color: var(--pri); }
+
+.lc-nav { justify-content: space-between; margin: 12px 0; }
+.lc-nav .btn { flex: 1; }
+.lc-nav[hidden], .lc-nav .btn[hidden] { display: none; }
+
+.colinha {
+  background: var(--warn-soft); border: 2px dashed var(--ouro); border-radius: 14px;
+  padding: 12px 16px; line-height: 1.8; overflow-x: auto;
+}
+.colinha ul { margin: 0; padding-left: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-cartao.entra { animation: none; }
+}
+
+/* Peças interativas (js/pecas/) */
+.peca { margin: 14px 0 4px; padding: 14px; border-radius: 14px; background: var(--card-2); border: 2px solid var(--pri-soft); }
+.peca .row { gap: 8px; margin-top: 10px; }
+.peca .btn[hidden] { display: none; }
+
+.pf-rotulo { margin: 0 0 6px; }
+.pf-range { width: 100%; accent-color: var(--pri); height: 32px; }
+.pf-itens { font-size: 24px; letter-spacing: 2px; min-height: 36px; word-break: break-all; text-align: center; }
+.pf-conta { background: var(--pri-soft); border-radius: 12px; padding: 10px; text-align: center; font-weight: 700; font-size: 17px; overflow-x: auto; }
+.pf-frase { text-align: center; margin: 8px 0 0; }
+
+.arv ul { list-style: none; margin: 0; padding-left: 16px; border-left: 2px solid var(--line); }
+.arv > ul { padding-left: 0; border-left: 0; }
+.arv li { margin: 4px 0; }
+.arv ul.folhas { display: flex; flex-wrap: wrap; gap: 0 6px; }
+.arv-no {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px;
+  background: var(--pri-soft); font-weight: 600; font-size: 15px; animation: lc-entra .25s ease-out;
+}
+.arv-no.fim { background: var(--ok-soft); }
+.arv-no i { font-style: normal; font-size: 12px; color: var(--muted); }
+.arv-conta { margin: 10px 0 0; font-size: 16px; }
+
+.pd-desafio { margin: 0 0 8px; }
+.pd-tabela { border-collapse: separate; border-spacing: 3px; margin: 0 auto; width: 100%; max-width: 360px; table-layout: fixed; }
+.pd-tabela th { font-size: 22px; font-weight: 400; color: var(--muted); }
+.pd-tabela td { padding: 0; }
+.pd-casa {
+  width: 100%; aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card);
+  color: var(--muted); font: inherit; font-size: 11px; padding: 0; cursor: pointer;
+}
+.pd-casa.on { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); font-weight: 700; }
+.pd-casa.falta { background: var(--ok-soft); border-color: var(--ok); animation: pisca-lc 1s 3; }
+.pd-casa.sobra { background: var(--bad-soft); border-color: var(--bad); animation: pisca-lc 1s 3; }
+@keyframes pisca-lc { 50% { opacity: .45; } }
+.pd-conta { margin: 10px 0 0; line-height: 2; }
+
+/* Minhas colinhas (js/telas/colinhas.js) */
+.col-filtro { flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.col-filtro .btn { padding: 6px 12px; font-size: .9rem; }
+.col-item { display: flex; flex-direction: column; gap: 10px; }
+.col-topo { display: flex; align-items: center; gap: 10px; }
+.col-imprimir { margin: 16px 0; }
+@media print {
+  #nav, .topbar, .mascote, .col-filtro, .col-imprimir, .col-item > a { display: none !important; }
+  .col-item { break-inside: avoid; box-shadow: none; }
+}

@@ -1,7 +1,6 @@
-// Telas de trilha e de lição.
-import { getTrilha, getLicao, NIVEIS } from '../content/index.js';
-import { montarQuestao } from '../quiz.js';
-import { St, S, app, checar, topbar, barra } from './comum.js';
+// Tela da trilha (a lição fica em licao.js).
+import { getTrilha, NIVEIS } from '../content/index.js';
+import { St, S, app, topbar, barra } from './comum.js';
 
 
 export function telaTrilha(tid) {
@@ -27,6 +26,7 @@ export function telaTrilha(tid) {
           <div><b>${l.titulo}</b><span class="muted">${l.resumo}</span></div>
         </a>`).join('')}
     </div>
+    <a class="card atalho largo" href="#/colinhas/${tid}"><span>📌</span><b>Colinhas deste mundo</b><small class="muted">Os resumos das ${t.licoes.length} lições, para reler antes da prova</small></a>
     <h2 class="sec">⚔️ Desafios por nível</h2>
     <div class="lista">
       ${Object.entries(NIVEIS).map(([k, n]) => {
@@ -39,42 +39,4 @@ export function telaTrilha(tid) {
         </a>`;
       }).join('')}
     </div>`;
-}
-
-/* ------------------------------ lição ------------------------------- */
-
-export function telaLicao(tid, lid) {
-  const t = getTrilha(tid);
-  const l = getLicao(tid, lid);
-  if (!l) return (location.hash = `#/trilha/${tid}`);
-  const idx = t.licoes.indexOf(l);
-  const prox = t.licoes[idx + 1];
-  app.innerHTML = `
-    ${topbar(`Lição ${idx + 1}`, `#/trilha/${tid}`)}
-    <article class="card licao">
-      <h2>${l.titulo}</h2>
-      ${l.html}
-    </article>
-    <section class="card">
-      <h3 class="check-title">✅ Teste rápido</h3>
-      <div id="check"></div>
-    </section>
-    <div id="fim"></div>`;
-  montarQuestao(
-    app.querySelector('#check'),
-    l.check,
-    (ok, dada) => St.registrarResposta({ ...l.check, level: 'licao', trilha: tid }, ok, dada),
-    () => {
-      const xp = St.concluirLicao(tid, lid);
-      checar();
-      app.querySelector('#fim').innerHTML = `
-        <div class="card center">
-          <p><b>Lição concluída!</b> ${xp ? `<span class="xp-pill">+${xp} XP</span>` : ''}</p>
-          <div class="row">
-            ${prox ? `<a class="btn primary" href="#/licao/${tid}/${prox.id}">Próxima lição →</a>` : `<a class="btn primary" href="#/praticar/${tid}/basico">Praticar agora →</a>`}
-            <a class="btn" href="#/trilha/${tid}">Voltar à trilha</a>
-          </div>
-        </div>`;
-    }
-  );
 }

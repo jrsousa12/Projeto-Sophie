@@ -1,0 +1,118 @@
+/* Mesas dos jogos: Jogo da Memória (cartas 4 × 4 + espiada) e Simulador de Sorte (dados e moeda em 3D) */
+
+/* ---------- Jogo da Memória ---------- */
+.mem-placar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 4px 0 10px; }
+.mem-chip {
+  padding: 5px 11px; border-radius: 999px; font: 700 13px var(--display);
+  background: var(--card); border: 1px solid var(--line); color: var(--ink);
+}
+.mem-chip b { color: var(--pri); }
+.mem-mesa {
+  position: relative; padding: 12px; border-radius: 24px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, .16), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .05) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, #0e9fb5, #0b6f86);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .18), 0 16px 30px -18px rgba(8, 60, 80, .8);
+}
+.memoria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.carta {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 14px; border: none; padding: 0; cursor: pointer;
+  background: transparent; perspective: 700px; font: inherit; color: var(--ink);
+}
+.carta > span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px;
+  backface-visibility: hidden; transition: transform .45s cubic-bezier(.3, .7, .3, 1.2); font-weight: 800; padding: 4px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .18), 0 8px 14px -8px rgba(0, 0, 0, .5);
+}
+.carta .verso {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .22) 0 30%, transparent 31%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .12) 0 6px, transparent 6px 12px),
+    linear-gradient(145deg, var(--acao-2), var(--acao-fundo));
+  border: 3px solid rgba(255, 255, 255, .85);
+}
+.carta .verso span { font-size: clamp(22px, 7vw, 32px); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
+.carta .frente { background: var(--card); border: 3px solid var(--line); transform: rotateY(180deg); flex-direction: column; gap: 2px; }
+.mem-tag {
+  position: absolute; top: 5px; left: 0; right: 0; font: 700 9px var(--display); text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); font-style: normal;
+}
+.mem-txt { font-size: clamp(14px, 4.4vw, 20px); line-height: 1.15; }
+.carta .frente.val { color: var(--pri); }
+.carta .frente.val .mem-txt { font-size: clamp(18px, 5.6vw, 26px); }
+.carta .frente.expr { border-color: color-mix(in srgb, var(--acao) 45%, var(--line)); }
+.carta.virada .verso { transform: rotateY(-180deg); }
+.carta.virada .frente { transform: rotateY(0); }
+.carta.certa .frente { border-color: var(--ok); background: var(--ok-soft); animation: achou .5s; }
+.carta.certa { cursor: default; }
+.carta.errada .frente { border-color: var(--bad); background: var(--bad-soft); animation: shake .3s; }
+@keyframes achou { 40% { transform: scale(1.1); } }
+
+/* contagem da espiada: faixa acima das cartas (não tampa nenhuma) */
+.mem-contagem {
+  display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; margin: -2px 0 10px;
+  border-radius: 14px; color: #fff; background: rgba(20, 12, 60, .55); font: 800 16px var(--display);
+}
+.mem-contagem b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--acao-fundo); font-size: 22px; }
+.mem-contagem b.pulo { animation: pulo .45s; }
+@keyframes pulo { from { transform: scale(1.6); opacity: .3; } }
+.mem-mesa.jogando .mem-contagem { background: rgba(255, 255, 255, .18); }
+
+/* ---------- Simulador de Sorte: a mesa ---------- */
+.sim-mesa {
+  position: relative; height: 230px; margin-bottom: 12px; border-radius: 28px; overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(255, 255, 255, .14), transparent 70%),
+    repeating-radial-gradient(circle at 30% 30%, rgba(0, 0, 0, .04) 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, #1f9d5c, #0f6b3c);
+  border: 10px solid #8a5a2b;
+  box-shadow: inset 0 0 0 3px #c08a4e, inset 0 10px 24px rgba(0, 0, 0, .35), 0 16px 28px -18px rgba(40, 20, 0, .8);
+}
+.mesa-placa {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 800 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .55);
+}
+.mesa-palco { position: absolute; inset: 30px 0 34px; display: flex; align-items: center; justify-content: center; gap: 34px; perspective: 800px; }
+.mesa-espera { color: rgba(255, 255, 255, .85); font-weight: 700; }
+.mesa-legenda {
+  position: absolute; bottom: 9px; left: 0; right: 0; text-align: center; color: #fff; font-size: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+.mesa-obj { position: relative; width: 64px; height: 64px; transform-style: preserve-3d; }
+.mesa-sombra {
+  position: absolute; left: 6px; right: 6px; bottom: -14px; height: 12px; border-radius: 50%;
+  background: rgba(0, 0, 0, .4); filter: blur(4px); opacity: .4; transform: translateZ(-40px);
+}
+
+/* dado: cubo 3D com pontos */
+.dado3d { position: absolute; inset: 0; transform-style: preserve-3d; }
+.dado-face {
+  position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 9px; gap: 2px;
+  border-radius: 12px; background: radial-gradient(circle at 30% 25%, #fff, #e9e6f5); box-shadow: inset 0 0 0 2px #d4cfe6;
+  backface-visibility: hidden;
+}
+.dado-face i { display: block; border-radius: 50%; }
+.dado-face i.p { background: radial-gradient(circle at 35% 35%, #4a3a8a, #1e1440); margin: 2px; }
+.dado-face.f { transform: translateZ(32px); }
+.dado-face.t { transform: rotateY(180deg) translateZ(32px); }
+.dado-face.d { transform: rotateY(90deg) translateZ(32px); }
+.dado-face.e { transform: rotateY(-90deg) translateZ(32px); }
+.dado-face.c { transform: rotateX(90deg) translateZ(32px); }
+.dado-face.b { transform: rotateX(-90deg) translateZ(32px); }
+
+/* moeda: disco com duas faces */
+.moeda-voa { width: 92px; height: 92px; }
+.moeda3d { position: absolute; inset: 0; transform-style: preserve-3d; }
+.moeda-face {
+  position: absolute; inset: 0; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 34px; line-height: 1; backface-visibility: hidden; color: #6b4300;
+  background: radial-gradient(circle at 35% 30%, #fff4c2, #f3c23c 55%, #c98d12);
+  box-shadow: inset 0 0 0 5px #e0a91f, inset 0 0 0 7px #fff0b0;
+}
+.moeda-face small { font: 800 11px var(--display); text-transform: uppercase; margin-top: 3px; }
+.moeda-face.coroa { transform: rotateX(180deg); }
+
+.sim-res { transition: opacity .35s; }
+.sim-res.espera { opacity: 0; }
+.sim-aba:disabled, .sim-vezes .btn:disabled { opacity: .6; cursor: default; }

@@ -1,5 +1,6 @@
 // Ajudantes comuns dos testes de conteúdo.
 import assert from 'node:assert/strict';
+import { TIPOS, caminhos, casasDoEvento } from '../../app-conta-comigo/js/pecas/logica.js';
 import { plain } from '../../app-conta-comigo/js/util.js';
 import { lerFracao, mdc } from '../../app-conta-comigo/js/fracao.js';
 
@@ -48,10 +49,35 @@ export function verificaGeradores(GERADORES, vezes = 300) {
 // Lições: o teste rápido de cada uma segue as regras de múltipla escolha.
 export function verificaLicoes(LICOES) {
   for (const l of LICOES) {
-    assert.ok(l.id && l.titulo && l.html, `lição ${l.id}: campos faltando`);
-    for (const c of ['formula', 'exemplo', 'armadilha']) assert.ok(l.html.includes(`class="${c}"`), `lição ${l.id}: falta .${c}`);
+    assert.ok(l.id && l.titulo && l.resumo && (l.html || l.cartoes), `lição ${l.id}: campos faltando`);
+    const html = l.cartoes ? verificaCartoes(l) : l.html;
+    for (const c of ['formula', 'exemplo', 'armadilha']) assert.ok(html.includes(`class="${c}"`), `lição ${l.id}: falta .${c}`);
     verificaMC(l.check, `lição ${l.id}`);
   }
+}
+
+// Peça interativa: tipo conhecido e dados que fazem sentido.
+function verificaPeca(peca, onde) {
+  assert.ok(TIPOS.includes(peca.tipo), `${onde}: peça desconhecida ${peca.tipo}`);
+  if (peca.tipo === 'arvore') {
+    assert.ok(peca.etapas.length >= 2 && peca.etapas.length <= 3, `${onde}: árvore com 2 ou 3 etapas`);
+    assert.ok(caminhos(peca.etapas).length <= 24, `${onde}: árvore grande demais para o celular`);
+  }
+  if (peca.tipo === 'dados') {
+    for (const d of peca.desafios) assert.ok(d.texto && casasDoEvento(d.teste).length > 0, `${onde}: desafio "${d.texto}" sem casas`);
+  }
+}
+
+// Lição em cartões: 4 a 10 cartões, cada um com texto ou pergunta rápida (ao menos uma), e colinha.
+function verificaCartoes(l) {
+  assert.ok(l.cartoes.length >= 4 && l.cartoes.length <= 10, `lição ${l.id}: use de 4 a 10 cartões`);
+  const perguntas = l.cartoes.filter((c) => c.pergunta);
+  assert.ok(perguntas.length >= 1, `lição ${l.id}: falta pergunta rápida`);
+  l.cartoes.forEach((c, i) => assert.ok(c.html || c.pergunta, `lição ${l.id}, cartão ${i + 1}: vazio`));
+  l.cartoes.filter((c) => c.peca).forEach((c) => verificaPeca(c.peca, `lição ${l.id}`));
+  perguntas.forEach((c, i) => verificaMC(c.pergunta, `lição ${l.id}, pergunta ${i + 1}`));
+  assert.ok(l.colinha && l.colinha.length < 600, `lição ${l.id}: colinha faltando ou longa demais`);
+  return l.cartoes.map((c) => c.html || '').join('');
 }
 
 // Sessões de 10 questões sem repetição em cada nível.

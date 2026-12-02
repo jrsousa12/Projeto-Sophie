@@ -31,6 +31,7 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     await nav.semRolagemLateral(p, `trilha ${trilha}`);
     for (const id of ids) {
       await p.goto(BASE + `#/licao/${trilha}/${id}`);
+      await passarCartoes(p, nav, id);
       await p.locator('#check .opt').first().click();
       await p.click('#check .verificar');
       await p.waitForSelector('#fim .btn');
@@ -38,6 +39,16 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
     }
   }
   await foto(p, '02-licao');
+
+  // Minhas colinhas: as 18, todas com ✓ (lições concluídas acima), e o filtro por mundo
+  await p.goto(BASE + '#/colinhas');
+  if ((await p.locator('.col-item.feita').count()) !== 18) erros.push('Minhas colinhas: deveria mostrar 18 colinhas com ✓');
+  await nav.semRolagemLateral(p, '#/colinhas');
+  await foto(p, '02-colinhas');
+  await p.goto(BASE + '#/trilha/combinacoes');
+  await p.click('a[href="#/colinhas/combinacoes"]');
+  await p.waitForSelector('.col-item');
+  if ((await p.locator('.col-item').count()) !== 6) erros.push('Colinhas de um mundo: deveria mostrar 6');
 
   // Uma sessão de cada nível em cada trilha
   for (const trilha of ['fatorial', 'combinacoes', 'probabilidade']) {
@@ -64,7 +75,9 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   await p.goto(BASE + '#/jogo/memoria');
   await p.click('[data-modo="comb"]');
   await p.waitForSelector('[data-modo="comb"][aria-pressed="true"]');
+  if ((await p.locator('.carta.virada').count()) !== 16) throw new Error('memória: as 16 cartas deveriam começar abertas (espiada)');
   await foto(p, '04b-memoria-comb');
+  await p.waitForSelector('.mem-mesa.jogando', { timeout: 5000 });
   const cartas = () => p.locator('.carta');
   const n = await cartas().count();
   fora: for (let i = 0; i < n; i++) {
@@ -152,3 +165,48 @@ const { servidor, abrir } = require('./ajudantes/navegador.cjs');
   }
   console.log(`OK navegador: telas, 5 jogos, relatório (${link.length} caracteres) e painel.`);
 })().catch((e) => { console.error('FALHOU navegador:', e.message); process.exit(1); });
+
+// Lição em cartões: responde as perguntas rápidas e avança até o teste rápido (no 2º cartão, testa o Voltar).
+async function passarCartoes(p, nav, id) {
+  if (!(await p.locator('.lc-cartao').count())) return;
+  for (let n = 0; n < 15 && !(await p.locator('#check').count()); n++) {
+    if (await p.locator('.lc-q .verificar').count()) {
+      if (!(await p.locator('.lc-prox').isDisabled())) throw new Error(`lição ${id}: Próximo liberado antes de responder`);
+      await p.locator('.lc-q .opt').first().click();
+      await p.click('.lc-q .verificar');
+    }
+    await mexerNaPeca(p, nav, id);
+    await nav.semRolagemLateral(p, `lição ${id}, cartão ${n + 1}`);
+    if (n === 0 || (await p.locator('.colinha, .lc-q .feedback').count())) await p.waitForTimeout(350), await nav.foto(p, `02-licao-${id}-cartao${n + 1}`);
+    await p.click('.lc-prox');
+    if (n === 0) {
+      await p.click('.lc-volta');
+      await p.click('.lc-prox');
+    }
+  }
+  if (!(await p.locator('#check').count())) throw new Error(`lição ${id}: não chegou ao teste rápido`);
+}
+
+// Peças interativas: mexe em cada uma e confere a resposta na tela.
+async function mexerNaPeca(p, nav, id) {
+  if (await p.locator('.pf-range').count()) {
+    await p.locator('.pf-range').evaluate((r) => { r.value = '5'; r.dispatchEvent(new Event('input')); });
+    if (!(await p.textContent('.pf-conta')).includes('120')) throw new Error(`lição ${id}: 5! não mostrou 120`);
+  }
+  if (await p.locator('.arv-abrir').count()) {
+    while (await p.locator('.arv-abrir').isVisible()) await p.click('.arv-abrir');
+    const folhas = await p.locator('.arv-no.fim').count();
+    if (!(await p.textContent('.arv-conta')).includes(`= ${folhas}`)) throw new Error(`lição ${id}: árvore com conta errada`);
+  }
+  if (await p.locator('.pd-casa').count()) {
+    // Marca as casas do 1º desafio da lição (lido do próprio conteúdo).
+    const trilha = { f: 'fatorial', c: 'combinacoes', p: 'probabilidade' }[id[0]];
+    const licao = (await import(`../app-conta-comigo/js/content/${trilha}/licoes/${id}.js`)).default;
+    const desafio = licao.cartoes.find((c) => c.peca && c.peca.tipo === 'dados').peca.desafios[0];
+    const { casasDoEvento } = await import('../app-conta-comigo/js/pecas/logica.js');
+    for (const c of casasDoEvento(desafio.teste)) await p.click(`.pd-casa[data-c="${c}"]`);
+    await p.click('.pd-conferir');
+    if (!(await p.textContent('.pd-conta')).includes('Certinho')) throw new Error(`lição ${id}: "${desafio.texto}" não conferiu`);
+  }
+  if (await p.locator('.peca').count()) await p.waitForTimeout(350), await nav.foto(p, `02-licao-${id}-peca`);
+}

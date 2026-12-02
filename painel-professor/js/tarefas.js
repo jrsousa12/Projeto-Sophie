@@ -4,6 +4,7 @@ import { TRILHAS, NIVEIS, SKILLS } from '../../app-conta-comigo/js/content/index
 import { validar, novoId, linkTarefa, descrever, textoPrazo, habilidades, QTD, META } from '../../app-conta-comigo/js/tarefas.js';
 import { alunos, ultimoRelatorio } from './relatorios.js';
 import { guardarEnviada, removerEnviada, juntar, linhaTarefa } from './tarefas-lista.js';
+import { lerLink, ondeEsta } from './assuntos.js';
 
 const el = document.getElementById('painel');
 const ativas = TRILHAS.filter((t) => t.ativa);
@@ -31,7 +32,9 @@ function campos(tipo) {
       : `<label class="campo">Acertar quantas de 10? <select name="a">${Array.from({ length: META.max - META.min + 1 }, (_, k) => META.min + k).map((x) => `<option ${x === 7 ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`}`;
 }
 
-export function telaTarefas() {
+export function telaTarefas(hash) {
+  const pre = lerLink(hash);
+  if (pre?.al) aluno = pre.al;
   const nomes = alunos();
   el.innerHTML = `
     <header class="p-top"><div><p class="muted" style="margin:0">App do professor</p><h1>📋 Mandar tarefa</h1></div></header>
@@ -61,7 +64,21 @@ export function telaTarefas() {
   form.novo.addEventListener('input', () => { aluno = nomeAluno(); mostrarLista(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); gerar(form, nomeAluno()); });
   atualizarAssuntos();
+  if (pre) preencher(form, pre, atualizarAssuntos);
   mostrarLista();
+}
+
+// Veio do botão "Mandar tarefa sobre isso": marca trilha(s), níveis e o assunto.
+function preencher(form, { al, sk }, atualizarAssuntos) {
+  const { tr, nv } = ondeEsta(sk, HAB);
+  if (!tr.length) return;
+  if (al && !alunos().includes(al)) { form.novo.value = al; if (form.al) { form.al.value = ''; form.novo.hidden = false; } }
+  form.querySelectorAll('[name="tr"]').forEach((c) => (c.checked = tr.includes(c.value)));
+  form.querySelectorAll('[name="nv"]').forEach((c) => (c.checked = nv.includes(c.value)));
+  atualizarAssuntos();
+  form.querySelectorAll('[name="sk"]').forEach((c) => (c.checked = c.value === sk));
+  form.r.value = `Vamos reforçar: ${SKILLS[sk] || sk}. Você consegue! 💪`;
+  form.insertAdjacentHTML('afterbegin', `<p class="alerta ok">🎯 Tarefa preparada sobre <b>${esc(SKILLS[sk] || sk)}</b>. Confira e toque em "Gerar link da tarefa".</p>`);
 }
 
 function gerar(form, nome) {

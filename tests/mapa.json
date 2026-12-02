@@ -14,7 +14,10 @@
     "varrer.test.js",
     "memoria.test.js",
     "tarefas.test.js",
-    "banco.test.js"
+    "banco.test.js",
+    "pecas.test.js",
+    "semanas.test.js",
+    "assuntos.test.js"
   ],
   "mapa": {
     "app-conta-comigo/js/fracao.js": [
@@ -91,11 +94,13 @@
       "recursos-navegador.test.cjs"
     ],
     "painel-professor/js/": [
+      "assuntos.test.js",
       "chefao-navegador.test.cjs",
       "estrutura.test.js",
       "navegador.test.cjs",
       "professor-navegador.test.cjs",
-      "recursos-navegador.test.cjs"
+      "recursos-navegador.test.cjs",
+      "semanas.test.js"
     ],
     "app-conta-comigo/css/": [
       "estrutura.test.js",
@@ -298,6 +303,29 @@
     ],
     "ferramentas/banco.js": [
       "banco.test.js"
+    ],
+    "app-conta-comigo/js/pecas/": [
+      "combinacoes.test.js",
+      "fatorial.test.js",
+      "navegador.test.cjs",
+      "pecas.test.js",
+      "probabilidade.test.js"
+    ],
+    "tests/pecas.test.js": [
+      "pecas.test.js"
+    ],
+    "ferramentas/licoes.js": [
+      "ferramentas.test.js"
+    ],
+    "ferramentas/texto-md.js": [
+      "banco.test.js",
+      "ferramentas.test.js"
+    ],
+    "tests/semanas.test.js": [
+      "semanas.test.js"
+    ],
+    "tests/assuntos.test.js": [
+      "assuntos.test.js"
     ]
   }
 }

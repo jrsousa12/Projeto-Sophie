@@ -79,9 +79,9 @@ conferidas += novas;
 for (let i = 0; i < 500; i++) {
   const r = relampagoQ();
   assert.ok(Number.isInteger(r.a) && r.a > 0);
-  const p = memoriaPares(6);
-  assert.equal(p.length, 6);
-  assert.equal(new Set(p.map((x) => x.val)).size, 6, 'memória com valores repetidos');
+  const p = memoriaPares(8);
+  assert.equal(p.length, 8);
+  assert.equal(new Set(p.map((x) => x.val)).size, 8, 'memória com valores repetidos');
 }
 
 // Banco sem repetição (PLANO.md, Etapa 2): todo tipo do Fatorial gera pelo menos META versões diferentes.
