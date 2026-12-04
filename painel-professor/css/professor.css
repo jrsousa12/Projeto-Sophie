@@ -33,3 +33,8 @@
 .selo.atraso { background: var(--warn-soft); } .selo.env { background: var(--line); }
 .btn.mini { padding: 4px 10px; min-height: 0; font-size: 13px; }
 .app-professor input { accent-color: var(--acao); }
+
+/* tablet e telas grandes: tudo um pouco maior */
+@media (min-width: 700px) {
+  #painel, #abas { zoom: 1.15; }
+}

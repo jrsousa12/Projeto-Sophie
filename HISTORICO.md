@@ -103,3 +103,7 @@ Ao concluir uma etapa, ela sai do `PLANO.md` e entra aqui (resumida).
 ### ✅ Jogo da Memória e Simulador de Sorte repaginados (01/12/2026)
 - **Memória**: 8 pares (16 cartas, grade 4 × 4) sobre uma mesa; espiada com todas as cartas abertas e contagem 3, 2, 1 antes de valer; placar (pares, jogadas, recorde); verso com o Pipoca; etiqueta "conta" ou "valor" em cada carta. Recorde recomeça (era de 6 pares); medalha "Memória de elefante" passa a ser em até 16 jogadas.
 - **Simulador de Sorte**: "Mesa da Sorte" de feltro onde a moeda é jogada e os dados rolam em 3D (`js/games/sorte-mesa.js`, `css/jogos-mesa.css`); contador de lançamentos; o gráfico aparece quando param; o último lançamento mostrado também entra na contagem.
+
+### ✅ Tablet e telas grandes (04/12/2026)
+- `app-conta-comigo/css/tablet.css` (vem por último; o celular não muda): a partir de 700px tudo fica 20% maior (soma com a letra dos Ajustes); tablet deitado ganha coluna mais larga, mundos, lições, desafios e alternativas em duas colunas, "Mais jeitos de treinar" em 4 colunas, Fliperama 2 por linha, medalhas 3 (em pé) ou 4 (deitado) por linha e Jogo da Memória com cartas que cabem na altura.
+- App do professor (`professor.css`) e página de entrada também ficam maiores no tablet. No Início, "Caderno de erros" foi para o lado do "Fliperama" (sem buraco na grade).

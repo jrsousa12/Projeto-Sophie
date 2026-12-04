@@ -37,7 +37,7 @@ Segue o **protocolo-token** (economia de contexto e tokens), de cumprimento obri
 ### Estrutura
 ```
 index.html                   página de entrada (2 cartões); painel.html, professor/, imprimir.html, sw.js: endereços antigos
-app-conta-comigo/            APP DA ALUNA: index.html, manifest.json, sw.js, icons/, css/ (tema = cores dos dois apps, base, telas, inicio, trilha, questao, jogos, extras, chefao)
+app-conta-comigo/            APP DA ALUNA: index.html, manifest.json, sw.js, icons/, css/ (tema = cores dos dois apps, base, telas, inicio, trilha, questao, jogos, extras, chefao; tablet = telas grandes, vem por último)
   js/app.js                  rotas (hash) e inicialização
   js/telas/*.js              telas (comum.js: toast, medalhas, trechos de HTML e guarda de saída; janela.js: perguntar(); tarefas.js; lousa.js e rodada.js: peças do visual)
   js/quiz.js, fracao.js      componente de questão (mc, num, frac, steps) / respostas em fração

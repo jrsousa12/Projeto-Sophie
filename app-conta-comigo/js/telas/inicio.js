@@ -74,13 +74,13 @@ export function telaInicio() {
     ${cartaoTarefas()}
     ${cartaoInstalar()}
     <div class="sec-linha"><h2 class="sec">Seus mundos</h2><span>${TRILHAS.filter((t) => t.ativa).length} trilhas</span></div>
-    <div class="lista">${TRILHAS.map(mundo).join('')}</div>
+    <div class="lista colunas">${TRILHAS.map(mundo).join('')}</div>
     <h2 class="sec">Mais jeitos de treinar</h2>
-    <div class="grid2">
+    <div class="grid2 atalhos">
       <a class="card atalho largo" href="#/treino"><span>🧠</span><b>Treino inteligente</b><small class="muted">${TAMANHO} questões escolhidas para você</small></a>
       ${cartaoChefao()}
       <a class="card atalho" href="#/jogos"><span>🕹️</span><b>Fliperama</b></a>
-      <a class="card atalho largo" href="#/colinhas"><span>📌</span><b>Minhas colinhas</b><small class="muted">Os resumos de todas as lições num lugar só</small></a>
       <a class="card atalho" href="#/erros"><span>📒</span><b>Caderno de erros</b>${S.errors.length ? `<em class="badge">${S.errors.length}</em>` : ''}</a>
+      <a class="card atalho largo" href="#/colinhas"><span>📌</span><b>Minhas colinhas</b><small class="muted">Os resumos de todas as lições num lugar só</small></a>
     </div>`;
 }
